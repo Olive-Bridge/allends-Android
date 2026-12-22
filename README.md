@@ -69,6 +69,35 @@ ALLENDS_LIVE=1 ./gradlew :core:data:testDebugUnitTest --tests '*LiveServerTest' 
 CI(`.github/workflows/ci.yml`)가 PR 과 `main` 푸시마다 같은 검사를 `lint`, `build-test`, `release-build` 세 잡으로 돌린다.
 컴파일러와 Android Lint 의 경고도 실패로 다룬다.
 
+## 스토어에 올리기
+
+구글은 앱을 두 번 서명한다. 우리는 **업로드 키**로 서명해 올리고, 구글이 보관하는 앱 서명 키로 다시 서명해 나눠 준다(Play App Signing).
+업로드 키를 잃어버리면 Play Console 에서 새 키로 바꿔 달라고 할 수 있지만 며칠이 걸리니, 키 파일과 비밀번호는 비밀번호 관리자에 따로 보관한다.
+
+처음 한 번만 키를 만든다. 비밀번호와 이름을 물어본다.
+
+```bash
+"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/keytool" -genkeypair -keystore ~/allends-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+
+저장소 맨 위에 `keystore.properties` 를 만든다. git 이 무시하는 파일이고, 없으면 서명하지 않은 채 빌드된다.
+
+```properties
+storeFile=/Users/<이름>/allends-upload.jks
+storePassword=<비밀번호>
+keyAlias=upload
+```
+
+올릴 때마다 `app/build.gradle.kts` 의 `versionCode` 를 1 올리고(필요하면 `versionName` 도) 번들을 만든다.
+결과는 `app/build/outputs/bundle/release/app-release.aab` 다.
+
+```bash
+./gradlew :app:bundleRelease
+```
+
+스토어 문구와 양식의 답은 `../Product/PlayStoreMetadata.md`, 그림은 `../Product/PlayStoreScreenshots/Store` 에 있다.
+화면이 바뀌면 에뮬레이터를 켜고 `Scripts/play-store/capture.sh`, `compose.py` 를 차례로 돌려 다시 만든다.
+
 ## Git
 
 `main` 에 직접 커밋하지 않는다. `feat/…`, `fix/…`, `chore/…`, `docs/…` 브랜치에서 작업하고 PR 을 스쿼시 머지한다.

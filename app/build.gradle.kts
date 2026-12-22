@@ -1,6 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// 스토어에 올릴 때 쓰는 업로드 키. 저장소에 없는 파일이라, 없으면 서명하지 않은 채 빌드한다. 만드는 법은 README.
+val uploadKey = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { file ->
+    Properties().apply { file.inputStream().use(::load) }
 }
 
 android {
@@ -16,9 +23,19 @@ android {
         applicationId = "com.olivebridge.allends"
         minSdk = catalogInt("minSdk")
         targetSdk = catalogInt("targetSdk")
+        // 스토어에 올릴 때마다 1 씩 올린다. 한 번 올린 번호는 다시 쓸 수 없다.
         versionCode = 1
         // 서버의 업데이트 정책과 비교하므로 항상 major.minor.patch 세 자리로 쓴다.
         versionName = "1.0.0"
+    }
+
+    if (uploadKey != null) {
+        signingConfigs.create("upload") {
+            storeFile = rootProject.file(uploadKey.getProperty("storeFile"))
+            storePassword = uploadKey.getProperty("storePassword")
+            keyAlias = uploadKey.getProperty("keyAlias")
+            keyPassword = uploadKey.getProperty("storePassword")
+        }
     }
 
     buildTypes {
@@ -28,6 +45,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("upload")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }

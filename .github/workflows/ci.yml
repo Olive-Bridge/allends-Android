@@ -41,5 +41,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      TASKS: :app:assembleRelease
+      TASKS: :app:assembleRelease :app:bundleRelease
     steps: *steps
