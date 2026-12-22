@@ -60,6 +60,12 @@ adb shell am start -n com.olivebridge.allends.dev/com.olivebridge.allends.core.d
 ./gradlew ktlintFormat    # 코드 스타일 고치기
 ```
 
+운영 서버의 실제 응답이 모두 해석되는지는 따로 확인한다(읽기만 하고, 평소와 CI 에서는 건너뛴다).
+
+```bash
+ALLENDS_LIVE=1 ./gradlew :core:data:testDebugUnitTest --tests '*LiveServerTest' --rerun
+```
+
 CI(`.github/workflows/ci.yml`)가 PR 과 `main` 푸시마다 같은 검사를 `lint`, `build-test`, `release-build` 세 잡으로 돌린다.
 컴파일러와 Android Lint 의 경고도 실패로 다룬다.
 

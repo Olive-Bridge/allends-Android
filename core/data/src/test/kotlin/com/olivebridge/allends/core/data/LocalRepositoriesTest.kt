@@ -1,0 +1,62 @@
+package com.olivebridge.allends.core.data
+
+import com.olivebridge.allends.core.domain.PrayerRecord
+import java.time.LocalDate
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
+import kotlinx.coroutines.plus
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+class LocalRepositoriesTest {
+    @get:Rule
+    val fixture = DataFixture()
+
+    private val record = PrayerRecord("KR", LocalDate.parse("2026-11-28"))
+
+    private fun records(scope: CoroutineScope) =
+        LocalPrayerRecordRepository(fixture.file("records"), scope, fixture.reporter)
+
+    /** 앱을 껐다 켠 것처럼 저장소를 닫고 다시 연다. */
+    private suspend fun <T> TestScope.session(block: suspend (CoroutineScope) -> T): T {
+        val scope = backgroundScope + Job(backgroundScope.coroutineContext.job)
+        return block(scope).also { scope.coroutineContext.job.cancelAndJoin() }
+    }
+
+    @Test
+    fun `기도 기록은 앱을 다시 켜도 남고 같은 기록은 하나다`() = runTest {
+        val next = record.copy(date = record.date.plusDays(1))
+        session { scope ->
+            val repository = records(scope)
+            assertEquals(emptySet<PrayerRecord>(), repository.records.first())
+            assertTrue(repository.add(record) && repository.add(record) && repository.add(next))
+        }
+        assertEquals(setOf(record, next), session { records(it).records.first() })
+        assertTrue(fixture.reported.isEmpty())
+    }
+
+    @Test
+    fun `읽지 못하는 기도 기록은 덮어쓰지 않는다`() = runTest {
+        val file = fixture.file("records").apply { writeText("""[{"iso2":"KR","date":"x"}]""") }
+        val repository = records(backgroundScope)
+        assertEquals(emptySet<PrayerRecord>(), repository.records.first())
+        assertFalse(repository.add(record))
+        assertEquals("""[{"iso2":"KR","date":"x"}]""", file.readText())
+        assertTrue(fixture.reported.isNotEmpty() && fixture.reported.none { "KR" in it.toString() })
+    }
+
+    @Test
+    fun `고정한 나라는 순서대로 남고 중복은 처음 것만 남는다`() = runTest {
+        session { LocalPinnedCountryRepository(fixture.settings(it)).setPinned(listOf("MM", "KR", "MM")) }
+        val pinned = session { LocalPinnedCountryRepository(fixture.settings(it)).pinned.first() }
+        assertEquals(listOf("MM", "KR"), pinned)
+    }
+}
