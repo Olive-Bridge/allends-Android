@@ -1,0 +1,72 @@
+package com.olivebridge.allends.core.domain
+
+import java.time.LocalDate
+import kotlinx.coroutines.flow.MutableStateFlow
+
+fun countryDetail(iso2: String, language: AppLanguage = AppLanguage.KOREAN, body: String = "본문") = CountryDetail(
+    iso2 = iso2,
+    continent = Continent.ASIA,
+    subregion = "eastern_asia",
+    stats = null,
+    content = CountryContent(language, body, listOf("기도"), LocalDate.of(2026, 11, 26), null),
+    sources = emptyList(),
+    photo = null,
+    map = CountryMap(emptyMap(), emptyMap()),
+    attribution = DataAttribution("", ""),
+)
+
+/** [server] 와 [saved] 에 넣은 나라를 준다. 서버에 없으면 받지 못한 것이다. */
+class FakeTodayRepository : TodayRepository {
+    val server = mutableMapOf<LocalDate, String>()
+    val saved = mutableMapOf<LocalDate, String>()
+    val requests = mutableListOf<LocalDate>()
+
+    /** 서버가 답하기 전에 기다릴 일. */
+    var beforeReply: suspend () -> Unit = {}
+
+    override suspend fun cachedCountry(date: LocalDate) = saved[date]?.let { TodayCountry(date, it, 1, false) }
+
+    override suspend fun refreshCountry(date: LocalDate): Outcome<TodayCountry, FetchError> {
+        requests += date
+        beforeReply()
+        val iso2 = server[date] ?: return Outcome.Failure(FetchError.UNAVAILABLE)
+        return Outcome.Success(TodayCountry(date, iso2, 1, false))
+    }
+}
+
+class FakeCountryRepository : CountryRepository {
+    val server = mutableMapOf<Pair<String, AppLanguage>, CountryDetail>()
+    val saved = mutableMapOf<Pair<String, AppLanguage>, CountryDetail>()
+    val requests = mutableListOf<Pair<String, AppLanguage>>()
+    var beforeReply: suspend () -> Unit = {}
+
+    override suspend fun cachedCountries(): List<CountrySummary>? = null
+
+    override suspend fun refreshCountries() = Outcome.Failure(FetchError.UNAVAILABLE)
+
+    override suspend fun cachedDetail(iso2: String, language: AppLanguage) = saved[iso2 to language]
+
+    override suspend fun refreshDetail(iso2: String, language: AppLanguage): Outcome<CountryDetail, FetchError> {
+        requests += iso2 to language
+        beforeReply()
+        return server[iso2 to language]?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
+    }
+}
+
+class FakePrayerRecordRepository : PrayerRecordRepository {
+    override val records = MutableStateFlow(emptySet<PrayerRecord>())
+    var canSave = true
+
+    override suspend fun add(record: PrayerRecord): Boolean {
+        if (canSave) records.value += record
+        return canSave
+    }
+}
+
+class FakePinnedCountryRepository(vararg iso2s: String) : PinnedCountryRepository {
+    override val pinned = MutableStateFlow(iso2s.toList())
+
+    override suspend fun setPinned(iso2s: List<String>) {
+        pinned.value = iso2s
+    }
+}

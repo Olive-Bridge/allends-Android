@@ -2,7 +2,8 @@
 
     python3 Scripts/strings.py
 
-옮길 문구와 안드로이드 이름은 Scripts/strings.json 에 적는다. 이름은 앱 전체에서 겹치면 덮어쓰이므로 모듈마다 접두사를 붙인다.
+옮길 문구와 안드로이드 이름은 Scripts/strings.json 에 적는다. 다른 모듈의 문구는
+["카탈로그", "문구"] 로 가져온다. 이름은 앱 전체에서 겹치면 덮어쓰이므로 모듈마다 접두사를 붙인다.
 번역이 빠졌거나 검토 전이면 아무 파일도 쓰지 않고 멈춘다. 번역은 iOS 에서 고치고 이 스크립트를 다시 돌린다.
 """
 
@@ -60,16 +61,22 @@ def unit(node):
     return to_android(node["stringUnit"]["value"])
 
 
+def string(name, value):
+    # "5% or less" 의 % 를 Lint 가 변수로 읽지 않게 한다.
+    plain = ' formatted="false"' if "%" in value and not re.search(r"%\d+\$", value) else ""
+    return f'    <string name="{name}"{plain}>{value}</string>'
+
+
 def render(name, key, entry, language):
     localization = entry.get("localizations", {}).get(language)
     if localization is None:
         if language != SOURCE:
             raise ValueError("번역이 없습니다")
-        return f'    <string name="{name}">{to_android(key)}</string>'
+        return string(name, to_android(key))
     if "substitutions" in localization:
         raise ValueError("substitutions 는 지원하지 않습니다")
     if "variations" not in localization:
-        return f'    <string name="{name}">{unit(localization)}</string>'
+        return string(name, unit(localization))
     plural = localization["variations"]["plural"]
     items = [
         f'        <item quantity="{quantity}">{unit(plural.get(quantity, plural["other"]))}</item>'
@@ -78,17 +85,27 @@ def render(name, key, entry, language):
     return "\n".join([f'    <plurals name="{name}">', *items, "    </plurals>"])
 
 
+def load(catalog):
+    return json.loads((IOS / catalog / "Resources/Localizable.xcstrings").read_text())["strings"]
+
+
 def main():
     modules = json.loads((ROOT / "Scripts/strings.json").read_text())
     outputs, errors = {}, []
     for module, config in modules.items():
-        catalog = json.loads((IOS / config["catalog"] / "Resources/Localizable.xcstrings").read_text())["strings"]
+        catalog = load(config["catalog"])
         # 한 언어라도 단수·복수가 나뉘면 모든 언어를 plurals 로 써야 같은 이름으로 읽을 수 있다.
         for language, folder in FOLDERS.items():
             lines = []
-            for name, key in config["strings"].items():
+            for name, source in config["strings"].items():
+                key = source if isinstance(source, str) else source[1]
                 try:
-                    entry = catalog[key]
+                    entry = (catalog if isinstance(source, str) else load(source[0]))[key]
+                    if entry.get("shouldTranslate") is False:
+                        # 고유명사처럼 모든 언어에서 같은 문구. 기본 리소스에만 둔다.
+                        if folder == "values":
+                            lines.append(f'    <string name="{name}" translatable="false">{to_android(key)}</string>')
+                        continue
                     plural = any("variations" in value for value in entry.get("localizations", {}).values())
                     line = render(name, key, entry, language)
                     if plural and "<plurals" not in line:

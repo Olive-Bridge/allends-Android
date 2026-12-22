@@ -14,8 +14,10 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.launch
 
 /** 되돌릴 수 없는 일을 하기 전에 묻는 대화상자. [onDismiss] 는 확인을 누른 뒤에도 불린다. */
 @Composable
@@ -50,17 +52,19 @@ fun AppDialog(
     )
 }
 
-/** 내용 높이만큼 올라오는 시트. 내용이 화면보다 길면 스크롤된다. */
+/** 내용 높이만큼 올라오는 시트. 내용이 화면보다 길면 스크롤된다. 안의 버튼으로 닫을 때는 content 가 받는 함수를 부른다. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppBottomSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun AppBottomSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
+    // 반만 올라온 상태로 멈추면 내용이 잘려 보인다.
+    val sheetState = rememberBottomSheetState(
+        SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+    val scope = rememberCoroutineScope()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        // 반만 올라온 상태로 멈추면 내용이 잘려 보인다.
-        sheetState = rememberBottomSheetState(
-            SheetValue.Hidden,
-            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-        ),
+        sheetState = sheetState,
         shape = RoundedCornerShape(topStart = Radius.xl, topEnd = Radius.xl),
         containerColor = AllEndsTheme.colors.backgroundElevated,
         contentColor = AllEndsTheme.colors.textPrimary,
@@ -72,7 +76,8 @@ fun AppBottomSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() ->
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = Spacing.screenHorizontal)
                 .padding(bottom = Spacing.xl),
-            content = content,
-        )
+        ) {
+            content { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
+        }
     }
 }

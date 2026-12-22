@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="cp_today_badge">Today’s Country · %1$s</string>
+    <string name="cp_region">%1$s · %2$s</string>
+    <string name="cp_population">Population</string>
+    <string name="cp_people_count">%1$s people</string>
+    <string name="cp_primary_religion">Main Religion</string>
+    <string name="cp_unreached_population">Unreached Population</string>
+    <string name="cp_unreached_groups">Unreached People Groups</string>
+    <string name="cp_fraction">%1$s / %2$s %3$s</string>
+    <string name="cp_unit_people">people</string>
+    <string name="cp_unit_groups">people groups</string>
+    <string name="cp_show_definition">What counts as unreached</string>
+    <string name="cp_situation">About the Country</string>
+    <string name="cp_prayer_topics">Prayer Points</string>
+    <string name="cp_pray_eul">I prayed for %1$s</string>
+    <string name="cp_pray_reul">I prayed for %1$s</string>
+    <string name="cp_prayed">Prayed</string>
+    <string name="cp_pray_failed">Couldn’t save your prayer</string>
+    <string name="cp_source">Source: %1$s</string>
+    <string name="cp_source_date">Source: %1$s · Written %2$s</string>
+    <string name="cp_date">Written %1$s</string>
+    <string name="cp_others">%1$s and others</string>
+    <string name="cp_data_provided_by" translatable="false">"Data provided by "</string>
+    <string name="cp_joshua_project" translatable="false">Joshua Project</string>
+    <string name="cp_estimates">" · All figures are estimates"</string>
+    <string name="cp_definition_title">What is an unreached people group?</string>
+    <string name="cp_definition_body">A people group without a local church community able to share the gospel on its own.</string>
+    <string name="cp_definition_criteria">A people group is unreached if both are true</string>
+    <string name="cp_christians">Christians</string>
+    <string name="cp_christians_limit" formatted="false">5% or less</string>
+    <string name="cp_evangelicals">Evangelicals</string>
+    <string name="cp_evangelicals_limit" formatted="false">2% or less</string>
+    <string name="cp_christians_definition">Everyone who identifies as Christian, including Catholic and Orthodox believers.</string>
+    <string name="cp_evangelicals_definition">Christians who emphasize the authority of the Bible, salvation through Christ alone, personal conversion, and evangelism.</string>
+    <string name="cp_unreached_population_formula">people in unreached groups ÷ total population</string>
+    <string name="cp_unreached_groups_formula">unreached people groups ÷ all people groups</string>
+    <string name="cp_definition_note">Even a country with many Christians can have a high share of unreached people groups if its minority groups are unreached.</string>
+    <string name="cp_definition_source">"Definition: "</string>
+    <string name="cp_ok">OK</string>
+    <string name="cp_religion_christianity">Christianity</string>
+    <string name="cp_religion_islam">Islam</string>
+    <string name="cp_religion_buddhism">Buddhism</string>
+    <string name="cp_religion_hinduism">Hinduism</string>
+    <string name="cp_religion_ethnic">Ethnic Religions</string>
+    <string name="cp_religion_nonreligious">Non-religious</string>
+    <string name="cp_religion_other">Other</string>
+    <string name="cp_religion_unknown">Unknown</string>
+    <string name="cp_asia">Asia</string>
+    <string name="cp_africa">Africa</string>
+    <string name="cp_europe">Europe</string>
+    <string name="cp_americas">Americas</string>
+    <string name="cp_oceania">Oceania</string>
+    <string name="cp_northern_africa">North Africa</string>
+    <string name="cp_eastern_africa">East Africa</string>
+    <string name="cp_middle_africa">Central Africa</string>
+    <string name="cp_southern_africa">Southern Africa</string>
+    <string name="cp_western_africa">West Africa</string>
+    <string name="cp_caribbean">Caribbean</string>
+    <string name="cp_central_america">Central America</string>
+    <string name="cp_south_america">South America</string>
+    <string name="cp_northern_america">North America</string>
+    <string name="cp_central_asia">Central Asia</string>
+    <string name="cp_eastern_asia">East Asia</string>
+    <string name="cp_south_eastern_asia">Southeast Asia</string>
+    <string name="cp_southern_asia">South Asia</string>
+    <string name="cp_western_asia">West Asia</string>
+    <string name="cp_eastern_europe">Eastern Europe</string>
+    <string name="cp_northern_europe">Northern Europe</string>
+    <string name="cp_southern_europe">Southern Europe</string>
+    <string name="cp_western_europe">Western Europe</string>
+    <string name="cp_australia_and_new_zealand">Australia &amp; New Zealand</string>
+    <string name="cp_melanesia">Melanesia</string>
+    <string name="cp_micronesia">Micronesia</string>
+    <string name="cp_polynesia">Polynesia</string>
+</resources>

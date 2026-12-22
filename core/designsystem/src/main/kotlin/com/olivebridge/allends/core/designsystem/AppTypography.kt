@@ -4,6 +4,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
@@ -48,6 +49,7 @@ private fun text(size: TextUnit, lineHeight: Float, weight: FontWeight = FontWei
     fontWeight = weight,
     lineHeight = size * lineHeight,
     lineHeightStyle = BetweenLines,
+    lineBreak = ByWord,
 )
 
 // Noto Serif 는 글자 위아래 여백이 커서 한 줄 높이가 글자 크기의 1.44배다. 이보다 좁히면 줄이 겹친다.
@@ -58,7 +60,11 @@ private fun title(size: TextUnit, tracking: TextUnit = TextUnit.Unspecified) = T
     lineHeight = size * 1.45f,
     lineHeightStyle = BetweenLines,
     letterSpacing = tracking,
+    lineBreak = ByWord,
 )
+
+/** 한국어를 낱말 중간에서 끊지 않는다. 이 기능이 없는 이전 안드로이드에서는 글자 단위로 끊긴다. */
+private val ByWord = LineBreak(LineBreak.Strategy.Simple, LineBreak.Strictness.Normal, LineBreak.WordBreak.Phrase)
 
 /** 행간을 줄 사이에만 넣는다. 첫 줄 위와 마지막 줄 아래에도 넣으면 간격 토큰보다 넓어 보인다. */
 private val BetweenLines = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both)

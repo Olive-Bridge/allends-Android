@@ -2,6 +2,8 @@ package com.olivebridge.allends.navigation
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -10,45 +12,58 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.olivebridge.allends.AppContainer
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.navigation.Route
+import com.olivebridge.allends.feature.today.TodayScreen
+import com.olivebridge.allends.feature.today.TodayViewModel
+import com.olivebridge.allends.feature.world.CountryDetailScreen
+import com.olivebridge.allends.feature.world.CountryDetailViewModel
 
 /** 탭 막대와 지금 고른 탭의 화면. Route 를 실제 화면으로 바꾸는 곳은 여기뿐이다. */
 @Composable
-fun AllEndsRoot() {
+fun AllEndsRoot(container: AppContainer) {
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.TODAY) }
     val backStacks = AppTab.entries.associateWith { rememberNavBackStack(it.root) }
     val backStack = backStacks.getValue(selectedTab)
-    // 다른 탭에 갔다 와도 스크롤 위치 같은 화면 상태를 지킨다.
-    val stateHolder = rememberSaveableStateHolder()
+    // 보이지 않는 탭의 화면도 기억해 두어야 다른 탭에 갔다 와도 ViewModel 과 스크롤 위치가 남는다.
+    val entries = backStacks.mapValues { (tab, stack) -> rememberTabEntries(tab, stack, container) }
 
     Scaffold(
         bottomBar = { TabBar(selectedTab, onSelect = { selectedTab = it }) },
     ) { padding ->
-        stateHolder.SaveableStateProvider(selectedTab) {
+        // 탭을 바꿀 때는 화면 전환 효과 없이 바로 바꾼다.
+        key(selectedTab) {
             NavDisplay(
-                backStack = backStack,
-                modifier = Modifier.padding(padding),
+                entries = entries.getValue(selectedTab),
+                // 위쪽은 화면마다 맡는다. 나라 화면의 사진은 상태 표시줄 뒤까지 올라간다.
+                modifier = Modifier
+                    .padding(bottom = padding.calculateBottomPadding())
+                    .consumeWindowInsets(PaddingValues(bottom = padding.calculateBottomPadding())),
                 onBack = { backStack.removeLastOrNull() },
-                entryProvider = entryProvider<NavKey> {
-                    entry<Route.Today> { TabPlaceholder(AppTab.TODAY) }
-                    entry<Route.World> { TabPlaceholder(AppTab.WORLD) }
-                    entry<Route.MyPrayer> { TabPlaceholder(AppTab.MY_PRAYER) }
-                    entry<Route.Settings> { TabPlaceholder(AppTab.SETTINGS) }
-                },
             )
         }
     }
@@ -60,18 +75,64 @@ fun AllEndsRoot() {
 }
 
 @Composable
+private fun rememberTabEntries(
+    tab: AppTab,
+    backStack: NavBackStack<NavKey>,
+    container: AppContainer,
+): List<NavEntry<NavKey>> = rememberDecoratedNavEntries(
+    backStack = backStack,
+    entryDecorators = listOf(
+        rememberSaveableStateHolderNavEntryDecorator(),
+        // 화면이 스택에서 빠질 때 그 화면의 ViewModel 도 정리한다.
+        rememberViewModelStoreNavEntryDecorator(),
+    ),
+    entryProvider = entryProvider {
+        entry<Route.Today> {
+            TodayScreen(
+                viewModel {
+                    with(container) { TodayViewModel(today, countries, prayerRecords, dates) }
+                },
+            )
+        }
+        entry<Route.World> { TabPlaceholder(AppTab.WORLD) }
+        entry<Route.MyPrayer> { TabPlaceholder(AppTab.MY_PRAYER) }
+        entry<Route.Settings> { TabPlaceholder(AppTab.SETTINGS) }
+        // 같은 나라를 두 탭에서 열어도 ViewModel 을 나눠 쓰지 않게 탭까지 넣어 구분한다.
+        entry<Route.Country>(clazzContentKey = { "$tab/${it.iso2}" }) { route ->
+            CountryDetailScreen(
+                viewModel {
+                    with(container) {
+                        CountryDetailViewModel(route.iso2, countries, prayerRecords, pinnedCountries, dates)
+                    }
+                },
+                onBack = { backStack.removeLastOrNull() },
+            )
+        }
+    },
+)
+
+@Composable
 private fun TabBar(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
+    // 폭이 정해진 칸이라 글자를 끝까지 키우면 이름이 낱말 중간에서 끊긴다.
+    val density = LocalDensity.current
+    val limited = Density(density.density, minOf(density.fontScale, MAX_TAB_FONT_SCALE))
     NavigationBar {
         AppTab.entries.forEach { tab ->
             NavigationBarItem(
                 selected = tab == selectedTab,
                 onClick = { onSelect(tab) },
                 icon = { Icon(painterResource(tab.icon), contentDescription = null) },
-                label = { Text(stringResource(tab.title)) },
+                label = {
+                    CompositionLocalProvider(LocalDensity provides limited) {
+                        Text(stringResource(tab.title), textAlign = TextAlign.Center)
+                    }
+                },
             )
         }
     }
 }
+
+private const val MAX_TAB_FONT_SCALE = 1.2f
 
 /** 피처 화면이 생기기 전까지 쓰는 자리. */
 @Composable

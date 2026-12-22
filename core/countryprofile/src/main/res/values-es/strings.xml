@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="cp_today_badge">País de hoy · %1$s</string>
+    <string name="cp_region">%1$s · %2$s</string>
+    <string name="cp_population">Población</string>
+    <string name="cp_people_count">%1$s personas</string>
+    <string name="cp_primary_religion">Religión principal</string>
+    <string name="cp_unreached_population">Población no alcanzada</string>
+    <string name="cp_unreached_groups">Pueblos no alcanzados</string>
+    <string name="cp_fraction">%1$s / %2$s %3$s</string>
+    <string name="cp_unit_people">personas</string>
+    <string name="cp_unit_groups">pueblos</string>
+    <string name="cp_show_definition">Qué significa no alcanzado</string>
+    <string name="cp_situation">Situación del país</string>
+    <string name="cp_prayer_topics">Motivos de oración</string>
+    <string name="cp_pray_eul">Oré por %1$s</string>
+    <string name="cp_pray_reul">Oré por %1$s</string>
+    <string name="cp_prayed">Ya oré</string>
+    <string name="cp_pray_failed">No se pudo guardar tu oración</string>
+    <string name="cp_source">Fuente: %1$s</string>
+    <string name="cp_source_date">Fuente: %1$s · Redactado el %2$s</string>
+    <string name="cp_date">Redactado el %1$s</string>
+    <string name="cp_others">%1$s y otros</string>
+    <string name="cp_estimates">" · Todas las cifras son estimaciones"</string>
+    <string name="cp_definition_title">¿Qué es un pueblo no alcanzado?</string>
+    <string name="cp_definition_body">Un pueblo que aún no tiene una comunidad de iglesia local capaz de compartir el evangelio por sí misma.</string>
+    <string name="cp_definition_criteria">Un pueblo no está alcanzado si cumple ambas condiciones</string>
+    <string name="cp_christians">Cristianos</string>
+    <string name="cp_christians_limit" formatted="false">5 % o menos</string>
+    <string name="cp_evangelicals">Evangélicos</string>
+    <string name="cp_evangelicals_limit" formatted="false">2 % o menos</string>
+    <string name="cp_christians_definition">Todas las personas que se declaran cristianas, incluidos católicos y ortodoxos.</string>
+    <string name="cp_evangelicals_definition">Cristianos que destacan la autoridad de la Biblia, la salvación solo por medio de Cristo, la conversión personal y la evangelización.</string>
+    <string name="cp_unreached_population_formula">personas en pueblos no alcanzados ÷ población total</string>
+    <string name="cp_unreached_groups_formula">pueblos no alcanzados ÷ total de pueblos</string>
+    <string name="cp_definition_note">Incluso un país con muchos cristianos puede tener un alto porcentaje de pueblos no alcanzados si sus grupos minoritarios no han sido alcanzados.</string>
+    <string name="cp_definition_source">"Criterio: "</string>
+    <string name="cp_ok">Aceptar</string>
+    <string name="cp_religion_christianity">Cristianismo</string>
+    <string name="cp_religion_islam">Islam</string>
+    <string name="cp_religion_buddhism">Budismo</string>
+    <string name="cp_religion_hinduism">Hinduismo</string>
+    <string name="cp_religion_ethnic">Religiones étnicas</string>
+    <string name="cp_religion_nonreligious">Sin religión</string>
+    <string name="cp_religion_other">Otras</string>
+    <string name="cp_religion_unknown">Desconocida</string>
+    <string name="cp_asia">Asia</string>
+    <string name="cp_africa">África</string>
+    <string name="cp_europe">Europa</string>
+    <string name="cp_americas">América</string>
+    <string name="cp_oceania">Oceanía</string>
+    <string name="cp_northern_africa">África del Norte</string>
+    <string name="cp_eastern_africa">África oriental</string>
+    <string name="cp_middle_africa">África central</string>
+    <string name="cp_southern_africa">África austral</string>
+    <string name="cp_western_africa">África occidental</string>
+    <string name="cp_caribbean">Caribe</string>
+    <string name="cp_central_america">Centroamérica</string>
+    <string name="cp_south_america">Sudamérica</string>
+    <string name="cp_northern_america">Norteamérica</string>
+    <string name="cp_central_asia">Asia central</string>
+    <string name="cp_eastern_asia">Asia oriental</string>
+    <string name="cp_south_eastern_asia">Sudeste asiático</string>
+    <string name="cp_southern_asia">Asia meridional</string>
+    <string name="cp_western_asia">Asia occidental</string>
+    <string name="cp_eastern_europe">Europa oriental</string>
+    <string name="cp_northern_europe">Europa del Norte</string>
+    <string name="cp_southern_europe">Europa meridional</string>
+    <string name="cp_western_europe">Europa occidental</string>
+    <string name="cp_australia_and_new_zealand">Australia y Nueva Zelanda</string>
+    <string name="cp_melanesia">Melanesia</string>
+    <string name="cp_micronesia">Micronesia</string>
+    <string name="cp_polynesia">Polinesia</string>
+</resources>

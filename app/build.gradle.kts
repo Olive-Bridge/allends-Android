@@ -68,6 +68,7 @@ dependencies {
     implementation(project(":core:diagnostics"))
     implementation(project(":core:navigation"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:countryprofile"))
     implementation(project(":feature:today"))
     implementation(project(":feature:world"))
     implementation(project(":feature:myprayer"))
@@ -75,6 +76,9 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core)
+    implementation(libs.androidx.lifecycle.process)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.navigation3.ui)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)

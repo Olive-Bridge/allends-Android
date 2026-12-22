@@ -11,9 +11,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        val container = (application as AllEndsApplication).container
         setContent {
             AllEndsTheme {
-                AllEndsRoot()
+                AllEndsRoot(container)
             }
         }
     }

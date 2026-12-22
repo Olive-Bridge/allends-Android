@@ -7,4 +7,8 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:navigation"))
     implementation(project(":core:designsystem"))
+    implementation(catalogLibrary("androidx-lifecycle-runtime-compose"))
+    implementation(catalogLibrary("androidx-lifecycle-viewmodel-compose"))
+    testImplementation(testFixtures(project(":core:domain")))
+    testImplementation(catalogLibrary("kotlinx-coroutines-test"))
 }

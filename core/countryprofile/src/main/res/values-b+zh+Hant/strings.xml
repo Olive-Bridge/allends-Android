@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="cp_today_badge">今日國家 · %1$s</string>
+    <string name="cp_region">%1$s · %2$s</string>
+    <string name="cp_population">人口</string>
+    <string name="cp_people_count">%1$s 人</string>
+    <string name="cp_primary_religion">主要宗教</string>
+    <string name="cp_unreached_population">未得之民人口</string>
+    <string name="cp_unreached_groups">未得之民族群</string>
+    <string name="cp_fraction">%1$s / %2$s %3$s</string>
+    <string name="cp_unit_people">人</string>
+    <string name="cp_unit_groups">個族群</string>
+    <string name="cp_show_definition">查看未得之民標準</string>
+    <string name="cp_situation">國家概況</string>
+    <string name="cp_prayer_topics">代禱事項</string>
+    <string name="cp_pray_eul">我已為%1$s禱告</string>
+    <string name="cp_pray_reul">我已為%1$s禱告</string>
+    <string name="cp_prayed">已禱告</string>
+    <string name="cp_pray_failed">無法儲存禱告</string>
+    <string name="cp_source">來源：%1$s</string>
+    <string name="cp_source_date">來源：%1$s · 撰寫於 %2$s</string>
+    <string name="cp_date">撰寫於 %1$s</string>
+    <string name="cp_others">%1$s等</string>
+    <string name="cp_estimates">" · 所有數據皆為估計值"</string>
+    <string name="cp_definition_title">什麼是未得之民？</string>
+    <string name="cp_definition_body">尚未有能獨立傳福音的本地教會群體的族群。</string>
+    <string name="cp_definition_criteria">同時符合兩個條件即為未得之民</string>
+    <string name="cp_christians">基督徒</string>
+    <string name="cp_christians_limit" formatted="false">5% 以下</string>
+    <string name="cp_evangelicals">福音派</string>
+    <string name="cp_evangelicals_limit" formatted="false">2% 以下</string>
+    <string name="cp_christians_definition">所有自稱基督徒的人，包括天主教、東正教等。</string>
+    <string name="cp_evangelicals_definition">基督徒中重視聖經權威、唯獨藉著基督得救、個人歸信和傳福音的人。</string>
+    <string name="cp_unreached_population_formula">未得之民族群人數 ÷ 總人口</string>
+    <string name="cp_unreached_groups_formula">未得之民族群數 ÷ 全部族群數</string>
+    <string name="cp_definition_note">即使基督徒很多的國家，若其中的少數族群尚未得著福音，未得之民的比例也可能很高。</string>
+    <string name="cp_definition_source">計算方式：</string>
+    <string name="cp_ok">好</string>
+    <string name="cp_religion_christianity">基督教</string>
+    <string name="cp_religion_islam">伊斯蘭教</string>
+    <string name="cp_religion_buddhism">佛教</string>
+    <string name="cp_religion_hinduism">印度教</string>
+    <string name="cp_religion_ethnic">民族宗教</string>
+    <string name="cp_religion_nonreligious">無宗教</string>
+    <string name="cp_religion_other">其他</string>
+    <string name="cp_religion_unknown">不詳</string>
+    <string name="cp_asia">亞洲</string>
+    <string name="cp_africa">非洲</string>
+    <string name="cp_europe">歐洲</string>
+    <string name="cp_americas">美洲</string>
+    <string name="cp_oceania">大洋洲</string>
+    <string name="cp_northern_africa">北非</string>
+    <string name="cp_eastern_africa">東部非洲</string>
+    <string name="cp_middle_africa">中部非洲</string>
+    <string name="cp_southern_africa">南部非洲</string>
+    <string name="cp_western_africa">西部非洲</string>
+    <string name="cp_caribbean">加勒比海</string>
+    <string name="cp_central_america">中美洲</string>
+    <string name="cp_south_america">南美洲</string>
+    <string name="cp_northern_america">北美洲</string>
+    <string name="cp_central_asia">中亞</string>
+    <string name="cp_eastern_asia">東亞</string>
+    <string name="cp_south_eastern_asia">東南亞</string>
+    <string name="cp_southern_asia">南亞</string>
+    <string name="cp_western_asia">西亞</string>
+    <string name="cp_eastern_europe">東歐</string>
+    <string name="cp_northern_europe">北歐</string>
+    <string name="cp_southern_europe">南歐</string>
+    <string name="cp_western_europe">西歐</string>
+    <string name="cp_australia_and_new_zealand">澳洲和紐西蘭</string>
+    <string name="cp_melanesia">美拉尼西亞</string>
+    <string name="cp_micronesia">密克羅尼西亞</string>
+    <string name="cp_polynesia">玻里尼西亞</string>
+</resources>

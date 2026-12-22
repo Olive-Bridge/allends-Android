@@ -32,6 +32,8 @@ enum class Continent(val key: String) {
 data class CountryDetail(
     val iso2: String,
     val continent: Continent?,
+    /** UN M49 하위 지역의 키(예: `eastern_asia`). */
+    val subregion: String,
     /** Joshua Project 수치. 원천과 서버 캐시가 모두 없으면 null. */
     val stats: CountryStats?,
     /** 본문과 기도제목. 게시된 글이 없으면 null. */
