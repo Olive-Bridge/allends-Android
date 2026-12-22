@@ -67,6 +67,11 @@ interface ConfigRepository {
     suspend fun visibleNotices(config: AppConfig, now: Instant): List<Notice>
 
     suspend fun dismissNotice(id: Int)
+
+    /** 권장 업데이트를 닫았을 때의 최신 버전. 닫은 적이 없으면 null. */
+    suspend fun dismissedUpdate(): AppVersion?
+
+    suspend fun dismissUpdate(latest: AppVersion)
 }
 
 interface ReportRepository {

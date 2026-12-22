@@ -31,6 +31,7 @@ import com.olivebridge.allends.core.designsystem.AppErrorView
 import com.olivebridge.allends.core.designsystem.AppLoadingView
 import com.olivebridge.allends.core.designsystem.AppOfflineView
 import com.olivebridge.allends.core.designsystem.AppTopBar
+import com.olivebridge.allends.core.designsystem.openOrIgnore
 import kotlin.math.roundToInt
 
 /** 개인정보 처리방침 웹 페이지. 다른 사이트와 메일 링크는 다른 앱이 연다. */

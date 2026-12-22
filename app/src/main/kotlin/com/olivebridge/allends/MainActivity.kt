@@ -9,10 +9,22 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.olivebridge.allends.core.designsystem.AllEndsTheme
+import com.olivebridge.allends.core.designsystem.LocalOverlaysAllowed
 import com.olivebridge.allends.core.domain.DisplayPreferences
 import com.olivebridge.allends.core.domain.NotificationPermission
+import com.olivebridge.allends.gate.AppGate
+import com.olivebridge.allends.gate.AppGateDialog
+import com.olivebridge.allends.gate.AppGateViewModel
 import com.olivebridge.allends.navigation.AllEndsRoot
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -21,6 +33,9 @@ import kotlinx.coroutines.runBlocking
 class MainActivity : ComponentActivity() {
     private lateinit var container: AppContainer
     private lateinit var overrides: Configuration
+    private val gateViewModel by viewModels<AppGateViewModel> {
+        viewModelFactory { initializer { AppGateViewModel(container.config, BuildConfig.VERSION_NAME) } }
+    }
 
     private val notificationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         container.launch { container.notificationPermission.markAsked() }
@@ -39,10 +54,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             AllEndsTheme {
-                AllEndsRoot(container)
+                val gate by gateViewModel.gate.collectAsStateWithLifecycle()
+                CompositionLocalProvider(LocalOverlaysAllowed provides (gate == AppGate.None)) {
+                    AllEndsRoot(container)
+                }
+                gate?.let { AppGateDialog(it, gateViewModel::dismiss, onLeave = { moveTaskToBack(true) }) }
             }
         }
         lifecycleScope.launch { container.display.preferences.collect(::apply) }
+        lifecycleScope.launch {
+            // 언어를 바꾸면 화면이 다시 만들어져 새 언어의 공지를 받는다.
+            repeatOnLifecycle(Lifecycle.State.STARTED) { gateViewModel.refresh(container.language()) }
+        }
         // 화면이 다시 만들어질 때는 묻는 창이 아직 떠 있을 수 있어 처음 열 때만 묻는다.
         if (savedInstanceState == null) lifecycleScope.launch { askForNotifications() }
     }
@@ -50,6 +73,8 @@ class MainActivity : ComponentActivity() {
     /** 기도 알림은 처음부터 켜져 있어, 아직 묻지 않았으면 앱을 처음 열 때 한 번 묻는다. */
     private suspend fun askForNotifications() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        // 강제 업데이트나 막는 공지 위에 묻는 창이 뜨지 않게 풀릴 때까지 기다린다.
+        gateViewModel.gate.first { it != null && !it.blocksApp }
         if (!container.reminders.settings.first().isEnabled) return
         if (container.notificationPermission.current() == NotificationPermission.NOT_ASKED) {
             notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS)

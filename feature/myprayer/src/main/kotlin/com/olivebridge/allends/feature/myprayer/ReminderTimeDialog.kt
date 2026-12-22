@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import com.olivebridge.allends.core.designsystem.AppTextButton
 import com.olivebridge.allends.core.designsystem.AppTypography
+import com.olivebridge.allends.core.designsystem.LocalOverlaysAllowed
 import com.olivebridge.allends.core.designsystem.Spacing
 import java.time.LocalTime
 
@@ -24,6 +25,7 @@ import java.time.LocalTime
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ReminderTimeDialog(time: LocalTime, onConfirm: (LocalTime) -> Unit, onDismiss: () -> Unit) {
+    if (!LocalOverlaysAllowed.current) return
     val state = rememberTimePickerState(time.hour, time.minute, DateFormat.is24HourFormat(LocalContext.current))
     TimePickerDialog(
         onDismissRequest = onDismiss,

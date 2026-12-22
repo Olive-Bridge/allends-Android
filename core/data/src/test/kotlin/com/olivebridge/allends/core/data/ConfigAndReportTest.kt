@@ -90,6 +90,14 @@ class ConfigAndReportTest {
     }
 
     @Test
+    fun `닫은 권장 업데이트의 버전을 기억한다`() = runTest {
+        val repository = config()
+        assertEquals(null, repository.dismissedUpdate())
+        repository.dismissUpdate(checkNotNull(AppVersion.parse("1.2.0")))
+        assertEquals(AppVersion.parse("1.2"), repository.dismissedUpdate())
+    }
+
+    @Test
     fun `기간 안의 공지만 보인다`() = runTest {
         val config = AppConfig(
             null,

@@ -4,6 +4,7 @@ import com.olivebridge.allends.core.diagnostics.DiagnosticFailure
 import com.olivebridge.allends.core.diagnostics.DiagnosticReporter
 import com.olivebridge.allends.core.domain.AppConfig
 import com.olivebridge.allends.core.domain.AppLanguage
+import com.olivebridge.allends.core.domain.AppVersion
 import com.olivebridge.allends.core.domain.ConfigRepository
 import com.olivebridge.allends.core.domain.FetchError
 import com.olivebridge.allends.core.domain.Notice
@@ -47,6 +48,11 @@ class RemoteConfigRepository(
 
     override suspend fun dismissNotice(id: Int) =
         settings.update { it.copy(dismissedNoticeIds = it.dismissedNoticeIds + id) }
+
+    override suspend fun dismissedUpdate(): AppVersion? = settings.current().dismissedUpdate?.let(AppVersion::parse)
+
+    override suspend fun dismissUpdate(latest: AppVersion) =
+        settings.update { it.copy(dismissedUpdate = latest.toString()) }
 
     private companion object {
         const val OPERATION = "getConfig"
