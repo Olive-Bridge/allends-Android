@@ -3,9 +3,14 @@ package com.olivebridge.allends.core.data
 import androidx.datastore.core.DataStore
 import com.olivebridge.allends.core.diagnostics.DiagnosticFailure
 import com.olivebridge.allends.core.diagnostics.DiagnosticReporter
+import com.olivebridge.allends.core.domain.AppLanguage
+import com.olivebridge.allends.core.domain.AppearanceMode
+import com.olivebridge.allends.core.domain.DisplayPreferences
+import com.olivebridge.allends.core.domain.DisplayPreferencesRepository
 import com.olivebridge.allends.core.domain.PinnedCountryRepository
 import com.olivebridge.allends.core.domain.ReminderSettings
 import com.olivebridge.allends.core.domain.ReminderSettingsRepository
+import com.olivebridge.allends.core.domain.TextSize
 import com.olivebridge.allends.core.persistence.jsonDataStore
 import java.io.File
 import java.io.IOException
@@ -28,6 +33,10 @@ internal data class SettingsValues(
     /** 알림 시각. 자정부터 센 분이다. */
     val reminderMinutes: List<Int> = ReminderSettings.DEFAULT.times.map { it.minuteOfDay },
     val isNotificationPermissionAsked: Boolean = false,
+    /** [AppearanceMode], [TextSize] 의 이름과 [AppLanguage] 의 태그. 모르는 값이면 고르지 않은 것으로 본다. */
+    val appearance: String? = null,
+    val textSize: String? = null,
+    val language: String? = null,
 )
 
 /** 읽지 못하면 보고하고 기본값으로 되돌린다. 기도 기록은 되돌리면 안 되므로 여기에 두지 않는다. */
@@ -80,6 +89,25 @@ class LocalReminderSettingsRepository(private val localSettings: LocalSettings) 
     /** 범위 밖의 시각은 버린다. */
     private fun SettingsValues.reminders() = ReminderSettings(isReminderEnabled, emptyList())
         .withTimes(reminderMinutes.filter { it in 0 until MINUTES_PER_DAY }.map { LocalTime.of(it / 60, it % 60) })
+}
+
+class LocalDisplayPreferencesRepository(private val settings: LocalSettings) : DisplayPreferencesRepository {
+    override val preferences: Flow<DisplayPreferences> = settings.values.map { it.display() }.distinctUntilChanged()
+
+    override suspend fun update(change: (DisplayPreferences) -> DisplayPreferences) = settings.update { values ->
+        val changed = change(values.display())
+        values.copy(
+            appearance = changed.appearance.name,
+            textSize = changed.textSize.name,
+            language = changed.language?.tag,
+        )
+    }
+
+    private fun SettingsValues.display() = DisplayPreferences(
+        appearance = AppearanceMode.entries.find { it.name == appearance } ?: AppearanceMode.SYSTEM,
+        textSize = TextSize.entries.find { it.name == textSize } ?: TextSize.SYSTEM,
+        language = language?.let(AppLanguage::fromTag),
+    )
 }
 
 /** 알림 권한을 물은 적이 있는지. */

@@ -1,7 +1,11 @@
 package com.olivebridge.allends.core.data
 
+import com.olivebridge.allends.core.domain.AppLanguage
+import com.olivebridge.allends.core.domain.AppearanceMode
+import com.olivebridge.allends.core.domain.DisplayPreferences
 import com.olivebridge.allends.core.domain.PrayerRecord
 import com.olivebridge.allends.core.domain.ReminderSettings
+import com.olivebridge.allends.core.domain.TextSize
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
@@ -90,5 +94,26 @@ class LocalRepositoriesTest {
             history.markAsked()
         }
         assertTrue(session { NotificationPermissionHistory(fixture.settings(it)).isAsked() })
+    }
+
+    @Test
+    fun `표시 설정은 처음에 시스템을 따르고 바꾸면 앱을 다시 켜도 남는다`() = runTest {
+        val chosen = DisplayPreferences(AppearanceMode.DARK, TextSize.LARGE, AppLanguage.SIMPLIFIED_CHINESE)
+        session { scope ->
+            val repository = LocalDisplayPreferencesRepository(fixture.settings(scope))
+            assertEquals(DisplayPreferences(), repository.preferences.first())
+            repository.update { chosen }
+        }
+        assertEquals(
+            chosen,
+            session { LocalDisplayPreferencesRepository(fixture.settings(it)).preferences.first() },
+        )
+    }
+
+    @Test
+    fun `모르는 표시 설정이 저장돼 있으면 그 값만 시스템을 따른다`() = runTest {
+        fixture.file("settings").writeText("""{"appearance":"SEPIA","textSize":"SMALL","language":"xx"}""")
+        val saved = LocalDisplayPreferencesRepository(fixture.settings(backgroundScope)).preferences.first()
+        assertEquals(DisplayPreferences(textSize = TextSize.SMALL), saved)
     }
 }

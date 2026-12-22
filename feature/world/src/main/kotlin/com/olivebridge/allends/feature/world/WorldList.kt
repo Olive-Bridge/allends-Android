@@ -1,9 +1,10 @@
 package com.olivebridge.allends.feature.world
 
+import com.olivebridge.allends.core.countryprofile.NameOrder
+import com.olivebridge.allends.core.countryprofile.searchable
 import com.olivebridge.allends.core.domain.AppLanguage
 import com.olivebridge.allends.core.domain.Continent
 import com.olivebridge.allends.core.domain.CountrySummary
-import java.util.Locale
 
 /** 이름, 색인 키, 검색할 글자를 미리 구한 나라. */
 internal data class NamedCountry(val iso2: String, val continent: Continent?, val name: String, val key: String) {
@@ -55,9 +56,6 @@ internal fun worldList(
     val order = keys + (groups.keys - keys.toSet()).sorted()
     return WorldList(pinnedCountries, order.mapNotNull { key -> groups[key]?.let { CountrySection(key, it) } })
 }
-
-/** 앞뒤 공백, 대소문자, 악센트를 가리지 않게 만든 글자. 공백만 있으면 빈 문자열이다. */
-internal fun searchable(text: String): String = text.trim().withoutMarks().lowercase(Locale.ROOT)
 
 /** 보이는 고정 나라를 [visible] 순서로 놓는다. 검색이나 대륙 탭에 가려진 나라는 순서를 지킨 채 뒤로 간다. */
 internal fun reorderPinned(pinned: List<String>, visible: List<String>): List<String> =

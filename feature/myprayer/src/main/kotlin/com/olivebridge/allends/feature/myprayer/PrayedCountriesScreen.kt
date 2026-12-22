@@ -3,18 +3,14 @@ package com.olivebridge.allends.feature.myprayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -26,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -40,6 +35,7 @@ import com.olivebridge.allends.core.countryprofile.currentAppLanguage
 import com.olivebridge.allends.core.countryprofile.locale
 import com.olivebridge.allends.core.countryprofile.monthAndDay
 import com.olivebridge.allends.core.designsystem.AllEndsTheme
+import com.olivebridge.allends.core.designsystem.AppSegmentedControl
 import com.olivebridge.allends.core.designsystem.AppTopBar
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.Radius
@@ -69,7 +65,19 @@ fun PrayedCountriesScreen(viewModel: PrayedCountriesViewModel, onBack: () -> Uni
             if (loaded.countries.isEmpty()) {
                 item("empty") { EmptyCard(rowWidth) }
             } else {
-                item("sort") { SortSegment(sort, onSelect = { sort = it }, rowWidth.padding(vertical = Spacing.xs)) }
+                item("sort") {
+                    AppSegmentedControl(
+                        PrayedCountrySort.entries,
+                        sort,
+                        onSelect = { sort = it },
+                        rowWidth.padding(vertical = Spacing.xs),
+                    ) {
+                        when (it) {
+                            PrayedCountrySort.RECENT -> stringResource(R.string.prayer_sort_recent)
+                            PrayedCountrySort.COUNT -> stringResource(R.string.prayer_sort_count)
+                        }
+                    }
+                }
                 val countries = loaded.sorted(sort)
                 itemsIndexed(countries, key = { _, it -> it.iso2 }) { index, country ->
                     val top = if (index == 0) Radius.md else 0.dp
@@ -114,45 +122,6 @@ private fun EmptyCard(modifier: Modifier) {
             textAlign = TextAlign.Center,
             style = AppTypography.bodySmall,
         )
-    }
-}
-
-@Composable
-private fun SortSegment(selected: PrayedCountrySort, onSelect: (PrayedCountrySort) -> Unit, modifier: Modifier) {
-    val colors = AllEndsTheme.colors
-    Row(
-        modifier
-            .fillMaxWidth()
-            .background(colors.controlTrack, RoundedCornerShape(Radius.md))
-            .padding(Spacing.xs)
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
-        PrayedCountrySort.entries.forEach { sort ->
-            val isSelected = sort == selected
-            Box(
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(Radius.sm))
-                    .background(if (isSelected) colors.surface else Color.Transparent)
-                    .selectable(isSelected, role = Role.RadioButton, onClick = { onSelect(sort) })
-                    .heightIn(min = 40.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    stringResource(
-                        when (sort) {
-                            PrayedCountrySort.RECENT -> R.string.prayer_sort_recent
-                            PrayedCountrySort.COUNT -> R.string.prayer_sort_count
-                        },
-                    ),
-                    color = colors.textPrimary,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    textAlign = TextAlign.Center,
-                    style = AppTypography.bodyMedium,
-                )
-            }
-        }
     }
 }
 

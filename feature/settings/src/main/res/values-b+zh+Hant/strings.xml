@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="settings_title">設定</string>
+    <string name="settings_app_name">AllEnds - 宣教代禱</string>
+    <string name="settings_appearance">外觀</string>
+    <string name="settings_system">跟隨系統</string>
+    <string name="settings_light">淺色</string>
+    <string name="settings_dark">深色</string>
+    <string name="settings_text_size">字體大小</string>
+    <string name="settings_small">小</string>
+    <string name="settings_standard">標準</string>
+    <string name="settings_large">大</string>
+    <string name="settings_language">語言</string>
+    <string name="settings_app_language">App 語言</string>
+    <string name="settings_support">支援</string>
+    <string name="settings_report">回報問題</string>
+    <string name="settings_report_hint">告訴我們 App 問題或錯誤資訊</string>
+    <string name="settings_about">關於</string>
+    <string name="settings_version">App 版本</string>
+    <string name="settings_version_current">目前 %1$s</string>
+    <string name="settings_version_latest">目前 %1$s · 最新 %2$s</string>
+    <string name="settings_update">更新</string>
+    <string name="settings_up_to_date">已是最新版本</string>
+    <string name="settings_data_source">資料來源</string>
+    <string name="settings_photo_credit">圖片來源</string>
+    <string name="settings_photographers">Unsplash 攝影師</string>
+    <string name="settings_map">地圖</string>
+    <string name="settings_privacy">隱私權政策</string>
+    <string name="settings_report_category">類型</string>
+    <string name="settings_report_app_problem">App 問題</string>
+    <string name="settings_report_wrong_info">資訊有誤</string>
+    <string name="settings_report_country">國家（選填）</string>
+    <string name="settings_report_no_country">不選擇</string>
+    <string name="settings_report_choose_country">選擇國家</string>
+    <string name="settings_report_search_country">以國家名稱搜尋</string>
+    <string name="settings_report_no_list">國家列表尚未載入。請在內容中寫上國家名稱。</string>
+    <string name="settings_report_body">內容</string>
+    <string name="settings_report_body_hint">請描述遇到的問題。</string>
+    <plurals name="settings_report_too_short">
+        <item quantity="other">請至少輸入 %1$d 個字。</item>
+    </plurals>
+    <plurals name="settings_report_remaining">
+        <item quantity="other">還可輸入 %1$d 個字</item>
+    </plurals>
+    <string name="settings_report_device">將一併送出 App 版本、Android 版本、裝置型號和語言，不會傳送個人資料。</string>
+    <string name="settings_report_send">送出</string>
+    <plurals name="settings_report_cooldown">
+        <item quantity="other">剛剛已送出。%1$d 秒後可以再次送出。</item>
+    </plurals>
+    <string name="settings_report_sent">回報已送出，謝謝！</string>
+    <string name="settings_report_retry_later">請稍後再送出</string>
+    <string name="settings_report_offline">未連線至網際網路</string>
+    <string name="settings_report_failed">無法送出回報</string>
+    <string name="settings_report_rate_limited_message">短時間內送出次數過多。已寫的內容仍會保留。</string>
+    <string name="settings_report_offline_message">請檢查網路連線後重新送出。已寫的內容仍會保留。</string>
+    <string name="settings_report_invalid_message">內容中有無法送出的字元，或無法確認國家。請修改後重新送出。</string>
+    <string name="settings_report_server_message">請稍後再送出。已寫的內容仍會保留。</string>
+    <string name="settings_discard_title">不儲存變更就離開嗎？</string>
+    <string name="settings_discard_message">已輸入的內容將會遺失。</string>
+    <string name="settings_discard">離開</string>
+    <string name="settings_keep_editing">繼續編輯</string>
+</resources>

@@ -36,6 +36,7 @@ import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.IconSize
 import com.olivebridge.allends.core.designsystem.LimitedFontScale
+import com.olivebridge.allends.core.designsystem.R as DesignR
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
 import com.olivebridge.allends.core.domain.PrayerDayStatus
@@ -130,7 +131,7 @@ private fun Day(label: String, status: PrayerDayStatus, isToday: Boolean, modifi
         ) {
             Box(Modifier.size(28.dp).background(fill, CircleShape), contentAlignment = Alignment.Center) {
                 if (status == PrayerDayStatus.PRAYED) {
-                    Mark(R.drawable.prayer_ic_check, colors.accentFill)
+                    Mark(DesignR.drawable.ds_ic_check, colors.accentFill)
                 } else if (status == PrayerDayStatus.NOT_PRAYED && !isToday) {
                     Mark(R.drawable.prayer_ic_missed, colors.onAccent)
                 }

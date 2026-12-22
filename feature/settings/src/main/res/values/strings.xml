@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_app_name">AllEnds - Mission Prayer</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_system">System</string>
+    <string name="settings_light">Light</string>
+    <string name="settings_dark">Dark</string>
+    <string name="settings_text_size">Text Size</string>
+    <string name="settings_small">Small</string>
+    <string name="settings_standard">Medium</string>
+    <string name="settings_large">Large</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_app_language">App Language</string>
+    <string name="settings_support">Support</string>
+    <string name="settings_report">Report a Problem</string>
+    <string name="settings_report_hint">Tell us about app issues or incorrect information</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">App Version</string>
+    <string name="settings_version_current">Current %1$s</string>
+    <string name="settings_version_latest">Current %1$s · Latest %2$s</string>
+    <string name="settings_update">Update</string>
+    <string name="settings_up_to_date">Up to date</string>
+    <string name="settings_data_source">Data Source</string>
+    <string name="settings_photo_credit">Photo Credits</string>
+    <string name="settings_photographers">Unsplash photographers</string>
+    <string name="settings_map">Maps</string>
+    <string name="settings_privacy">Privacy Policy</string>
+    <string name="settings_report_category">Type</string>
+    <string name="settings_report_app_problem">App Issue</string>
+    <string name="settings_report_wrong_info">Incorrect Information</string>
+    <string name="settings_report_country">Country (optional)</string>
+    <string name="settings_report_no_country">None</string>
+    <string name="settings_report_choose_country">Choose Country</string>
+    <string name="settings_report_search_country">Search by country name</string>
+    <string name="settings_report_no_list">The country list hasn’t loaded yet. Please include the country name in your message.</string>
+    <string name="settings_report_body">Details</string>
+    <string name="settings_report_body_hint">Tell us what went wrong.</string>
+    <plurals name="settings_report_too_short">
+        <item quantity="one">Please write at least %1$d character.</item>
+        <item quantity="other">Please write at least %1$d characters.</item>
+    </plurals>
+    <plurals name="settings_report_remaining">
+        <item quantity="one">%1$d character left</item>
+        <item quantity="other">%1$d characters left</item>
+    </plurals>
+    <string name="settings_report_device">Your app version, Android version, device model and language are sent along. No personal information is included.</string>
+    <string name="settings_report_send">Send</string>
+    <plurals name="settings_report_cooldown">
+        <item quantity="one">Just sent. You can send again in %1$d second.</item>
+        <item quantity="other">Just sent. You can send again in %1$d seconds.</item>
+    </plurals>
+    <string name="settings_report_sent">Report sent. Thank you!</string>
+    <string name="settings_report_retry_later">Please try again later</string>
+    <string name="settings_report_offline">You’re not connected to the internet</string>
+    <string name="settings_report_failed">Couldn’t send your report</string>
+    <string name="settings_report_rate_limited_message">You’ve sent too many reports in a short time. Your message has been kept.</string>
+    <string name="settings_report_offline_message">Check your connection and send again. Your message has been kept.</string>
+    <string name="settings_report_invalid_message">Some characters can’t be sent, or the country couldn’t be verified. Please edit and send again.</string>
+    <string name="settings_report_server_message">Please try again later. Your message has been kept.</string>
+    <string name="settings_discard_title">Leave without saving changes?</string>
+    <string name="settings_discard_message">What you’ve entered will be lost.</string>
+    <string name="settings_discard">Leave</string>
+    <string name="settings_keep_editing">Keep Editing</string>
+</resources>

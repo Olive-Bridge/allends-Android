@@ -207,5 +207,83 @@
         "취소"
       ]
     }
+  },
+  "feature/settings": {
+    "catalog": "Modules/Features/Settings",
+    "strings": {
+      "settings_title": "설정",
+      "settings_app_name": "AllEnds - 땅끝기도",
+      "settings_appearance": "화면 모드",
+      "settings_system": "시스템",
+      "settings_light": "라이트",
+      "settings_dark": "다크",
+      "settings_text_size": "글자 크기",
+      "settings_small": "작게",
+      "settings_standard": "보통",
+      "settings_large": "크게",
+      "settings_language": "언어",
+      "settings_app_language": "앱 언어",
+      "settings_support": "지원",
+      "settings_report": "오류 신고",
+      "settings_report_hint": "앱 문제나 잘못된 정보를 알려주세요",
+      "settings_about": "정보",
+      "settings_version": "앱 버전",
+      "settings_version_current": "현재 %@",
+      "settings_version_latest": "현재 %@ · 최신 %@",
+      "settings_update": "업데이트",
+      "settings_up_to_date": "최신 버전",
+      "settings_data_source": "데이터 출처",
+      "settings_photo_credit": "사진 크레딧",
+      "settings_photographers": "Unsplash 작가",
+      "settings_map": "지도",
+      "settings_privacy": "개인정보 처리방침",
+      "settings_report_category": "종류",
+      "settings_report_app_problem": "앱 문제",
+      "settings_report_wrong_info": "잘못된 정보",
+      "settings_report_country": "나라 (선택)",
+      "settings_report_no_country": "선택 안 함",
+      "settings_report_choose_country": "나라 선택",
+      "settings_report_search_country": "나라 이름으로 검색",
+      "settings_report_no_list": "나라 목록을 아직 받지 못했어요. 내용에 나라 이름을 적어 주세요.",
+      "settings_report_body": "내용",
+      "settings_report_body_hint": "어떤 문제가 있었는지 적어 주세요.",
+      "settings_report_too_short": "%lld자 이상 적어 주세요.",
+      "settings_report_remaining": "%lld자 남음",
+      "settings_report_device": {
+        "ko": "앱 버전·Android 버전·기기 모델·언어가 함께 전송돼요. 개인정보는 보내지 않아요.",
+        "en": "Your app version, Android version, device model and language are sent along. No personal information is included.",
+        "es": "Se envían también la versión de la app, la versión de Android, el modelo del dispositivo y el idioma. No se envían datos personales.",
+        "pt": "A versão do app, a versão do Android, o modelo do dispositivo e o idioma são enviados junto. Nenhuma informação pessoal é enviada.",
+        "zh-Hans": "将一并发送应用版本、Android 版本、设备型号和语言，不会发送个人信息。",
+        "zh-Hant": "將一併送出 App 版本、Android 版本、裝置型號和語言，不會傳送個人資料。",
+        "fr": "La version de l’app, la version d’Android, le modèle de l’appareil et la langue sont envoyés avec. Aucune donnée personnelle n’est transmise."
+      },
+      "settings_report_send": "보내기",
+      "settings_report_cooldown": "방금 보냈어요. %lld초 뒤에 다시 보낼 수 있어요.",
+      "settings_report_sent": "신고를 보냈어요. 고맙습니다.",
+      "settings_report_retry_later": "잠시 후 다시 보내 주세요",
+      "settings_report_offline": "인터넷에 연결되지 않았어요",
+      "settings_report_failed": "신고를 보내지 못했어요",
+      "settings_report_rate_limited_message": "짧은 시간에 많이 보냈어요. 쓴 내용은 그대로 있어요.",
+      "settings_report_offline_message": "연결을 확인하고 다시 보내 주세요. 쓴 내용은 그대로 있어요.",
+      "settings_report_invalid_message": "보낼 수 없는 글자가 있거나 나라를 확인할 수 없어요. 내용을 고쳐 다시 보내 주세요.",
+      "settings_report_server_message": "잠시 후 다시 보내 주세요. 쓴 내용은 그대로 있어요.",
+      "settings_discard_title": [
+        "Modules/Core/DesignSystem",
+        "변경 사항을 저장하지 않고 나갈까요?"
+      ],
+      "settings_discard_message": [
+        "Modules/Core/DesignSystem",
+        "지금까지 입력한 내용이 사라집니다."
+      ],
+      "settings_discard": [
+        "Modules/Core/DesignSystem",
+        "나가기"
+      ],
+      "settings_keep_editing": [
+        "Modules/Core/DesignSystem",
+        "계속 편집"
+      ]
+    }
   }
 }

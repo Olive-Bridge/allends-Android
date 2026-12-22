@@ -28,6 +28,7 @@ fun AppDialog(
     onDismiss: () -> Unit,
     message: String? = null,
     destructive: Boolean = false,
+    dismissTitle: String = stringResource(R.string.ds_cancel),
 ) {
     val colors = AllEndsTheme.colors
     AlertDialog(
@@ -42,7 +43,7 @@ fun AppDialog(
                 destructive = destructive,
             )
         },
-        dismissButton = { AppTextButton(stringResource(R.string.ds_cancel), onDismiss) },
+        dismissButton = { AppTextButton(dismissTitle, onDismiss) },
         title = { Text(title, style = AppTypography.titleSmall) },
         text = message?.let { { Text(it, style = AppTypography.bodyMedium) } },
         shape = RoundedCornerShape(Radius.xl),
@@ -52,10 +53,17 @@ fun AppDialog(
     )
 }
 
-/** 내용 높이만큼 올라오는 시트. 내용이 화면보다 길면 스크롤된다. 안의 버튼으로 닫을 때는 content 가 받는 함수를 부른다. */
+/**
+ * 내용 높이만큼 올라오는 시트. 내용이 화면보다 길면 스크롤된다. 스스로 스크롤하는 목록을 넣을 때는 [scrollable] 을 끈다.
+ * 안의 버튼으로 닫을 때는 content 가 받는 함수를 부른다.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppBottomSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
+fun AppBottomSheet(
+    onDismiss: () -> Unit,
+    scrollable: Boolean = true,
+    content: @Composable ColumnScope.(close: () -> Unit) -> Unit,
+) {
     // 반만 올라온 상태로 멈추면 내용이 잘려 보인다.
     val sheetState = rememberBottomSheetState(
         SheetValue.Hidden,
@@ -73,7 +81,7 @@ fun AppBottomSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(clos
         Column(
             Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                 .padding(horizontal = Spacing.screenHorizontal)
                 .padding(bottom = Spacing.xl),
         ) {
