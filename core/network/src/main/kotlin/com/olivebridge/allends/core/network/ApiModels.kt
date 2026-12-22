@@ -24,6 +24,7 @@ data class CountrySummaryDto(val iso2: String, @SerialName("m49_region") val reg
 data class CountryDetailDto(
     val iso2: String,
     @SerialName("m49_region") val region: String,
+    @SerialName("m49_subregion") val subregion: String,
     val stats: CountryStatsDto?,
     val content: CountryContentDto?,
     val sources: List<String>,

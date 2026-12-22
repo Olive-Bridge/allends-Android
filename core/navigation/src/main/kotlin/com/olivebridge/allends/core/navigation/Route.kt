@@ -17,4 +17,8 @@ sealed interface Route : NavKey {
 
     @Serializable
     data object Settings : Route
+
+    /** 나라 상세. */
+    @Serializable
+    data class Country(val iso2: String) : Route
 }

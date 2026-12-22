@@ -53,6 +53,7 @@ internal fun CountryListDto.toDomain() = countries.map { CountrySummary(it.iso2,
 internal fun CountryDetailDto.toDomain() = CountryDetail(
     iso2 = iso2,
     continent = Continent.fromKey(region),
+    subregion = subregion,
     stats = stats?.toDomain(),
     content = content?.toDomain(),
     sources = sources,

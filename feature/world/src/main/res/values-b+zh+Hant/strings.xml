@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="world_pin">置頂</string>
+    <string name="world_unpin">取消置頂</string>
+    <string name="world_back">返回</string>
+</resources>
