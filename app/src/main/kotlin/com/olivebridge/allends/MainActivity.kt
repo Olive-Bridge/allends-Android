@@ -2,6 +2,7 @@ package com.olivebridge.allends
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
@@ -14,6 +15,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
@@ -26,6 +28,8 @@ import com.olivebridge.allends.gate.AppGate
 import com.olivebridge.allends.gate.AppGateDialog
 import com.olivebridge.allends.gate.AppGateViewModel
 import com.olivebridge.allends.navigation.AllEndsRoot
+import com.olivebridge.allends.push.PushLinkViewModel
+import com.olivebridge.allends.push.emergencyCountry
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -35,6 +39,10 @@ class MainActivity : ComponentActivity() {
     private lateinit var overrides: Configuration
     private val gateViewModel by viewModels<AppGateViewModel> {
         viewModelFactory { initializer { AppGateViewModel(container.config, BuildConfig.VERSION_NAME) } }
+    }
+
+    private val linkViewModel by viewModels<PushLinkViewModel> {
+        viewModelFactory { initializer { PushLinkViewModel(createSavedStateHandle()) } }
     }
 
     private val notificationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -56,7 +64,9 @@ class MainActivity : ComponentActivity() {
             AllEndsTheme {
                 val gate by gateViewModel.gate.collectAsStateWithLifecycle()
                 CompositionLocalProvider(LocalOverlaysAllowed provides (gate == AppGate.None)) {
-                    AllEndsRoot(container)
+                    val linked by linkViewModel.country.collectAsStateWithLifecycle()
+                    // 판정하기 전이거나 앱을 막는 동안에는 미뤄 두었다가 풀리면 연다.
+                    AllEndsRoot(container, linked.takeIf { gate?.blocksApp == false }, linkViewModel::opened)
                 }
                 gate?.let { AppGateDialog(it, gateViewModel::dismiss, onLeave = { moveTaskToBack(true) }) }
             }
@@ -64,10 +74,28 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { container.display.preferences.collect(::apply) }
         lifecycleScope.launch {
             // 언어를 바꾸면 화면이 다시 만들어져 새 언어의 공지를 받는다.
-            repeatOnLifecycle(Lifecycle.State.STARTED) { gateViewModel.refresh(container.language()) }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                val language = container.language()
+                gateViewModel.refresh(language)
+                // 채널이 있어야 뒤에서 온 푸시가 그 채널로 뜨므로 구독보다 먼저 만든다.
+                container.emergencyNotifications.createChannel()
+                container.emergencyTopics?.sync(language)
+            }
         }
         // 화면이 다시 만들어질 때는 묻는 창이 아직 떠 있을 수 있어 처음 열 때만 묻는다.
         if (savedInstanceState == null) lifecycleScope.launch { askForNotifications() }
+        // 최근 앱 목록에서 다시 열면 예전에 누른 알림의 인텐트가 그대로 온다.
+        val isFromRecents = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        if (savedInstanceState == null && !isFromRecents) openLink(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openLink(intent)
+    }
+
+    private fun openLink(intent: Intent) {
+        intent.emergencyCountry()?.let(linkViewModel::open)
     }
 
     /** 기도 알림은 처음부터 켜져 있어, 아직 묻지 않았으면 앱을 처음 열 때 한 번 묻는다. */

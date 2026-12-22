@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 매니페스트와 코드가 함께 쓰는 채널 이름표. 바꾸면 사용자가 정한 알림 설정이 사라진다. -->
+    <string name="emergency_channel_id" translatable="false">emergency_prayer</string>
+</resources>

@@ -1,16 +1,12 @@
 package com.olivebridge.allends.reminders
 
-import android.Manifest
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
 import com.olivebridge.allends.MainActivity
 import com.olivebridge.allends.R
 import com.olivebridge.allends.core.domain.DisplayPreferencesRepository
@@ -20,6 +16,7 @@ import com.olivebridge.allends.core.domain.ReminderSettings
 import com.olivebridge.allends.core.domain.ReminderSettingsRepository
 import com.olivebridge.allends.core.domain.nextReminder
 import com.olivebridge.allends.core.domain.shouldRemind
+import com.olivebridge.allends.postNotification
 import com.olivebridge.allends.toOverrides
 import java.time.LocalDate
 import java.time.ZonedDateTime
@@ -79,12 +76,6 @@ class PrayerReminders(
     )
 
     private suspend fun show() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            return
-        }
         // Android 12 까지는 앱에서 고른 언어를 시스템이 몰라 직접 입힌다.
         val localized = context.createConfigurationContext(display.preferences.first().toOverrides())
         // 이미 있으면 이름만 지금 언어로 바뀐다.
@@ -103,7 +94,7 @@ class PrayerReminders(
             PendingIntent.FLAG_IMMUTABLE,
         )
         // 앞의 알림을 보지 않았으면 새 알림이 그 자리를 대신한다.
-        notifications.notify(
+        context.postNotification(
             NOTIFICATION_ID,
             NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)

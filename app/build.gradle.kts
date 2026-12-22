@@ -1,3 +1,4 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import java.util.Properties
 
 plugins {
@@ -41,8 +42,11 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".dev"
+            // 개발 앱은 푸시만 쓰고 오류 기록은 보내지 않는다.
+            manifestPlaceholders["crashlyticsEnabled"] = false
         }
         release {
+            manifestPlaceholders["crashlyticsEnabled"] = true
             isMinifyEnabled = true
             isShrinkResources = true
             signingConfig = signingConfigs.findByName("upload")
@@ -84,6 +88,19 @@ android {
     }
 }
 
+// Firebase 설정도 저장소에 없는 파일이다. 없으면(CI) 푸시와 오류 수집만 꺼진 채 빌드된다.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+    // 줄인 코드의 이름을 되돌릴 표를 Firebase 로 보낸다. 스토어에 올릴 빌드에서만 보낸다.
+    (android.buildTypes.getByName("release") as ExtensionAware).configure<CrashlyticsExtension> {
+        mappingFileUploadEnabled = uploadKey != null
+    }
+} else {
+    // 푸시가 빠진 앱을 모르고 스토어에 올리지 않게 멈춘다.
+    check(uploadKey == null) { "스토어에 올릴 빌드에는 app/google-services.json 이 필요합니다. README 의 Firebase 를 보세요." }
+}
+
 kotlin {
     compilerOptions {
         allWarningsAsErrors = true
@@ -114,7 +131,17 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.messaging)
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.play.services)
+
+    constraints {
+        implementation(libs.androidx.fragment) {
+            because("앱은 쓰지 않는다. Firebase 가 끌어오는 1.1.0 은 권한 요청 결과를 잘못 전달해 올린다.")
+        }
+    }
 
     testImplementation(testFixtures(project(":core:domain")))
     testImplementation(libs.junit)

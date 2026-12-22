@@ -10,6 +10,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -52,12 +53,25 @@ import com.olivebridge.allends.feature.world.CountryDetailViewModel
 import com.olivebridge.allends.feature.world.WorldScreen
 import com.olivebridge.allends.feature.world.WorldViewModel
 
-/** 탭 막대와 지금 고른 탭의 화면. Route 를 실제 화면으로 바꾸는 곳은 여기뿐이다. */
+/**
+ * 탭 막대와 지금 고른 탭의 화면. Route 를 실제 화면으로 바꾸는 곳은 여기뿐이다.
+ *
+ * @param linkedCountry 알림을 눌러 열 나라. 열고 나면 [onLinkOpened] 를 부른다.
+ */
 @Composable
-fun AllEndsRoot(container: AppContainer) {
+fun AllEndsRoot(container: AppContainer, linkedCountry: String?, onLinkOpened: () -> Unit) {
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.TODAY) }
     val backStacks = AppTab.entries.associateWith { rememberNavBackStack(it.root) }
     val backStack = backStacks.getValue(selectedTab)
+    LaunchedEffect(linkedCountry) {
+        if (linkedCountry == null) return@LaunchedEffect
+        // 세계 탭에 쌓인 화면 대신 그 나라를 연다. 뒤로 가면 나라 목록이다.
+        val world = backStacks.getValue(AppTab.WORLD)
+        while (world.size > 1) world.removeAt(world.lastIndex)
+        world.add(Route.Country(linkedCountry))
+        selectedTab = AppTab.WORLD
+        onLinkOpened()
+    }
     // 신고를 보낸 화면이 닫힌 뒤 설정 화면에 뜨는 알림이라 두 화면이 함께 쓴다.
     val reportToasts = remember { AppToastState() }
     // 보이지 않는 탭의 화면도 기억해 두어야 다른 탭에 갔다 와도 ViewModel 과 스크롤 위치가 남는다.

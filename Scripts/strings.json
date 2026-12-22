@@ -6,6 +6,15 @@
       "tab_world": "세계 현황",
       "tab_my_prayer": "나의 기도",
       "tab_settings": "설정",
+      "emergency_channel": {
+        "ko": "긴급 기도 요청",
+        "en": "Urgent prayer requests",
+        "es": "Peticiones de oración urgentes",
+        "pt": "Pedidos de oração urgentes",
+        "zh-Hans": "紧急代祷",
+        "zh-Hant": "緊急代禱",
+        "fr": "Demandes de prière urgentes"
+      },
       "reminder_channel": [
         "Modules/Features/MyPrayer",
         "기도 알림"
