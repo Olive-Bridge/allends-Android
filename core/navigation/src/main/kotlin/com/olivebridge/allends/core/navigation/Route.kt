@@ -18,6 +18,10 @@ sealed interface Route : NavKey {
     @Serializable
     data object Settings : Route
 
+    /** 기도한 나라(자세히). */
+    @Serializable
+    data object PrayedCountries : Route
+
     /** 나라 상세. */
     @Serializable
     data class Country(val iso2: String) : Route

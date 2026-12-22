@@ -12,7 +12,6 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -20,11 +19,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Density
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
@@ -37,7 +34,12 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.olivebridge.allends.AppContainer
 import com.olivebridge.allends.core.designsystem.AppTypography
+import com.olivebridge.allends.core.designsystem.LimitedFontScale
 import com.olivebridge.allends.core.navigation.Route
+import com.olivebridge.allends.feature.myprayer.MyPrayerScreen
+import com.olivebridge.allends.feature.myprayer.MyPrayerViewModel
+import com.olivebridge.allends.feature.myprayer.PrayedCountriesScreen
+import com.olivebridge.allends.feature.myprayer.PrayedCountriesViewModel
 import com.olivebridge.allends.feature.today.TodayScreen
 import com.olivebridge.allends.feature.today.TodayViewModel
 import com.olivebridge.allends.feature.world.CountryDetailScreen
@@ -102,7 +104,23 @@ private fun rememberTabEntries(
                 onOpenCountry = { backStack.add(Route.Country(it)) },
             )
         }
-        entry<Route.MyPrayer> { TabPlaceholder(AppTab.MY_PRAYER) }
+        entry<Route.MyPrayer> {
+            MyPrayerScreen(
+                viewModel {
+                    with(container) {
+                        MyPrayerViewModel(prayerRecords, countries, reminders, notificationPermission, dates)
+                    }
+                },
+                onShowCountries = { backStack.add(Route.PrayedCountries) },
+            )
+        }
+        entry<Route.PrayedCountries> {
+            PrayedCountriesScreen(
+                viewModel { with(container) { PrayedCountriesViewModel(prayerRecords, countries) } },
+                onBack = { backStack.removeLastOrNull() },
+                onOpenCountry = { backStack.add(Route.Country(it)) },
+            )
+        }
         entry<Route.Settings> { TabPlaceholder(AppTab.SETTINGS) }
         // 같은 나라를 두 탭에서 열어도 ViewModel 을 나눠 쓰지 않게 탭까지 넣어 구분한다.
         entry<Route.Country>(clazzContentKey = { "$tab/${it.iso2}" }) { route ->
@@ -120,9 +138,6 @@ private fun rememberTabEntries(
 
 @Composable
 private fun TabBar(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
-    // 폭이 정해진 칸이라 글자를 끝까지 키우면 이름이 낱말 중간에서 끊긴다.
-    val density = LocalDensity.current
-    val limited = Density(density.density, minOf(density.fontScale, MAX_TAB_FONT_SCALE))
     NavigationBar {
         AppTab.entries.forEach { tab ->
             NavigationBarItem(
@@ -130,7 +145,8 @@ private fun TabBar(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
                 onClick = { onSelect(tab) },
                 icon = { Icon(painterResource(tab.icon), contentDescription = null) },
                 label = {
-                    CompositionLocalProvider(LocalDensity provides limited) {
+                    // 폭이 정해진 칸이라 글자를 끝까지 키우면 이름이 낱말 중간에서 끊긴다.
+                    LimitedFontScale {
                         Text(stringResource(tab.title), textAlign = TextAlign.Center)
                     }
                 },
@@ -138,8 +154,6 @@ private fun TabBar(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
         }
     }
 }
-
-private const val MAX_TAB_FONT_SCALE = 1.2f
 
 /** 피처 화면이 생기기 전까지 쓰는 자리. */
 @Composable

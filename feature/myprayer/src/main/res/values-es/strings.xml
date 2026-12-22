@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="prayer_title">Mis oraciones</string>
+    <string name="prayer_streak_label">Sin faltar un día</string>
+    <plurals name="prayer_streak_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="prayer_streak_suffix">de oración</string>
+    <string name="prayer_start_label">Empecemos hoy</string>
+    <string name="prayer_start_title">Haz hoy tu primera oración</string>
+    <string name="prayer_today">Hoy</string>
+    <string name="prayer_day_prayed">Oré</string>
+    <string name="prayer_day_not_yet">Aún sin oración</string>
+    <string name="prayer_day_missed">Sin oración</string>
+    <string name="prayer_day_before">Antes del registro</string>
+    <string name="prayer_days_title">Días de oración</string>
+    <plurals name="prayer_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="prayer_count_title">Total de oraciones</string>
+    <plurals name="prayer_count">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="many">%1$d veces</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
+    <string name="prayer_countries">Países por los que oré</string>
+    <string name="prayer_details">Más</string>
+    <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d países</string>
+    <string name="prayer_local_only">Tu historial de oración se guarda solo en este dispositivo.</string>
+    <string name="prayer_no_countries">Aún no hay países</string>
+    <string name="prayer_no_countries_hint">Ora desde Hoy o la pestaña Mundo y los países aparecerán aquí</string>
+    <string name="prayer_sort_recent">Más recientes</string>
+    <string name="prayer_sort_count">Más oraciones</string>
+    <string name="prayer_last">Última oración: %1$s</string>
+    <plurals name="prayer_times">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="many">%1$d veces</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
+    <string name="prayer_reminders">Recordatorios de oración</string>
+    <string name="prayer_reminders_toggle">Recibir recordatorios</string>
+    <string name="prayer_permission_off">Las notificaciones están desactivadas</string>
+    <string name="prayer_open_settings">Abrir Ajustes</string>
+    <string name="prayer_reminder_time">Hora del recordatorio</string>
+    <string name="prayer_reminder_delete">Eliminar recordatorio</string>
+    <string name="prayer_reminder_add">+ Añadir hora</string>
+    <string name="prayer_reminder_full">Añadir hora (máx. 3)</string>
+    <string name="prayer_reminder_note">Si no has orado después de un recordatorio, te avisaremos de nuevo a la siguiente hora. Cuando ores, no sonarán los demás recordatorios de ese día.</string>
+    <string name="prayer_ok">Aceptar</string>
+    <string name="prayer_cancel">Cancelar</string>
+</resources>

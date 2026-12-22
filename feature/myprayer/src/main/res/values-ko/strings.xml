@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="prayer_title">나의 기도</string>
+    <string name="prayer_streak_label">하루도 빠짐없이</string>
+    <plurals name="prayer_streak_days">
+        <item quantity="other">%1$d일째</item>
+    </plurals>
+    <string name="prayer_streak_suffix">기도하고 있어요</string>
+    <string name="prayer_start_label">오늘부터 함께해요</string>
+    <string name="prayer_start_title">오늘 첫 기도를 시작해 보세요</string>
+    <string name="prayer_today">오늘</string>
+    <string name="prayer_day_prayed">기도함</string>
+    <string name="prayer_day_not_yet">아직 기도 안 함</string>
+    <string name="prayer_day_missed">기도 안 함</string>
+    <string name="prayer_day_before">기록 전</string>
+    <string name="prayer_days_title">기도한 날</string>
+    <plurals name="prayer_days">
+        <item quantity="other">총 %1$d일</item>
+    </plurals>
+    <string name="prayer_count_title">총 기도 횟수</string>
+    <plurals name="prayer_count">
+        <item quantity="other">총 %1$d번</item>
+    </plurals>
+    <string name="prayer_countries">기도한 나라</string>
+    <string name="prayer_details">자세히</string>
+    <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d개국</string>
+    <string name="prayer_local_only">기도 기록은 이 기기에만 저장됩니다.</string>
+    <string name="prayer_no_countries">아직 기도한 나라가 없어요</string>
+    <string name="prayer_no_countries_hint">오늘의 나라나 세계 탭에서 기도하면 여기에 쌓여요</string>
+    <string name="prayer_sort_recent">최신순</string>
+    <string name="prayer_sort_count">횟수순</string>
+    <string name="prayer_last">마지막 기도 %1$s</string>
+    <plurals name="prayer_times">
+        <item quantity="other">%1$d번</item>
+    </plurals>
+    <string name="prayer_reminders">기도 알림</string>
+    <string name="prayer_reminders_toggle">기도 알림 받기</string>
+    <string name="prayer_permission_off">알림 권한이 꺼져 있어요</string>
+    <string name="prayer_open_settings">설정 열기</string>
+    <string name="prayer_reminder_time">알림 시간</string>
+    <string name="prayer_reminder_delete">알림 삭제</string>
+    <string name="prayer_reminder_add">+ 알림 시간 추가</string>
+    <string name="prayer_reminder_full">알림 시간 추가 (최대 3개)</string>
+    <string name="prayer_reminder_note">알림을 받고도 기도하지 못했다면 다음 알림 시간에 다시 알려드려요. 기도하면 그날 남은 알림은 울리지 않아요.</string>
+    <string name="prayer_ok">확인</string>
+    <string name="prayer_cancel">취소</string>
+</resources>

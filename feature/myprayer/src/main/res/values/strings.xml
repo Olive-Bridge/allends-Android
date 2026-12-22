@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="prayer_title">My Prayers</string>
+    <string name="prayer_streak_label">Without missing a day</string>
+    <plurals name="prayer_streak_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="prayer_streak_suffix">of prayer</string>
+    <string name="prayer_start_label">Let’s start today</string>
+    <string name="prayer_start_title">Say your first prayer today</string>
+    <string name="prayer_today">Today</string>
+    <string name="prayer_day_prayed">Prayed</string>
+    <string name="prayer_day_not_yet">Not prayed yet</string>
+    <string name="prayer_day_missed">Not prayed</string>
+    <string name="prayer_day_before">Before tracking</string>
+    <string name="prayer_days_title">Days Prayed</string>
+    <plurals name="prayer_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="prayer_count_title">Total Prayers</string>
+    <plurals name="prayer_count">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <string name="prayer_countries">Countries Prayed For</string>
+    <string name="prayer_details">Details</string>
+    <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d countries</string>
+    <string name="prayer_local_only">Your prayer history is stored only on this device.</string>
+    <string name="prayer_no_countries">No countries yet</string>
+    <string name="prayer_no_countries_hint">Pray from Today or the World tab, and countries will appear here</string>
+    <string name="prayer_sort_recent">Most Recent</string>
+    <string name="prayer_sort_count">Most Prayed</string>
+    <string name="prayer_last">Last prayed %1$s</string>
+    <plurals name="prayer_times">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <string name="prayer_reminders">Prayer Reminders</string>
+    <string name="prayer_reminders_toggle">Get Prayer Reminders</string>
+    <string name="prayer_permission_off">Notifications are turned off</string>
+    <string name="prayer_open_settings">Open Settings</string>
+    <string name="prayer_reminder_time">Reminder Time</string>
+    <string name="prayer_reminder_delete">Delete Reminder</string>
+    <string name="prayer_reminder_add">+ Add Reminder Time</string>
+    <string name="prayer_reminder_full">Add Reminder Time (up to 3)</string>
+    <string name="prayer_reminder_note">If you haven’t prayed after a reminder, we’ll remind you again at the next time. Once you pray, the rest of that day’s reminders won’t go off.</string>
+    <string name="prayer_ok">OK</string>
+    <string name="prayer_cancel">Cancel</string>
+</resources>

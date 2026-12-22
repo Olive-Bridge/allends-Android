@@ -3,7 +3,6 @@
 <resources>
     <string name="world_pin">고정</string>
     <string name="world_unpin">고정 해제</string>
-    <string name="world_back">뒤로</string>
     <string name="world_title">세계 현황</string>
     <plurals name="world_country_count">
         <item quantity="other">%1$d개 나라를 위한 기도</item>

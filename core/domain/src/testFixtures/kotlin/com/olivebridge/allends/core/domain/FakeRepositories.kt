@@ -86,6 +86,29 @@ class FakePrayerRecordRepository : PrayerRecordRepository {
     }
 }
 
+class FakeReminderSettingsRepository : ReminderSettingsRepository {
+    override val settings = MutableStateFlow(ReminderSettings.DEFAULT)
+
+    override suspend fun update(change: (ReminderSettings) -> ReminderSettings) {
+        settings.value = change(settings.value)
+    }
+}
+
+class FakeNotificationPermissionRepository : NotificationPermissionRepository {
+    var isGranted = false
+    var isAsked = false
+
+    override suspend fun current() = when {
+        isGranted -> NotificationPermission.GRANTED
+        isAsked -> NotificationPermission.DENIED
+        else -> NotificationPermission.NOT_ASKED
+    }
+
+    override suspend fun markAsked() {
+        isAsked = true
+    }
+}
+
 class FakePinnedCountryRepository(vararg iso2s: String) : PinnedCountryRepository {
     override val pinned = MutableStateFlow(iso2s.toList())
 

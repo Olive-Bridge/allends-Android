@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="prayer_title">我的祷告</string>
+    <string name="prayer_streak_label">一天不落</string>
+    <plurals name="prayer_streak_days">
+        <item quantity="other">第 %1$d 天</item>
+    </plurals>
+    <string name="prayer_streak_suffix">持续祷告中</string>
+    <string name="prayer_start_label">从今天开始一起祷告</string>
+    <string name="prayer_start_title">今天就开始第一次祷告吧</string>
+    <string name="prayer_today">今天</string>
+    <string name="prayer_day_prayed">已祷告</string>
+    <string name="prayer_day_not_yet">尚未祷告</string>
+    <string name="prayer_day_missed">未祷告</string>
+    <string name="prayer_day_before">开始记录前</string>
+    <string name="prayer_days_title">祷告天数</string>
+    <plurals name="prayer_days">
+        <item quantity="other">共 %1$d 天</item>
+    </plurals>
+    <string name="prayer_count_title">祷告总次数</string>
+    <plurals name="prayer_count">
+        <item quantity="other">共 %1$d 次</item>
+    </plurals>
+    <string name="prayer_countries">已祷告的国家</string>
+    <string name="prayer_details">详情</string>
+    <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d 个国家</string>
+    <string name="prayer_local_only">祷告记录仅保存在此设备上。</string>
+    <string name="prayer_no_countries">还没有祷告过的国家</string>
+    <string name="prayer_no_countries_hint">在“今天”或“世界”标签页祷告后，国家会显示在这里</string>
+    <string name="prayer_sort_recent">最近</string>
+    <string name="prayer_sort_count">次数最多</string>
+    <string name="prayer_last">上次祷告 %1$s</string>
+    <plurals name="prayer_times">
+        <item quantity="other">%1$d 次</item>
+    </plurals>
+    <string name="prayer_reminders">祷告提醒</string>
+    <string name="prayer_reminders_toggle">接收祷告提醒</string>
+    <string name="prayer_permission_off">通知权限已关闭</string>
+    <string name="prayer_open_settings">打开设置</string>
+    <string name="prayer_reminder_time">提醒时间</string>
+    <string name="prayer_reminder_delete">删除提醒</string>
+    <string name="prayer_reminder_add">+ 添加提醒时间</string>
+    <string name="prayer_reminder_full">添加提醒时间（最多 3 个）</string>
+    <string name="prayer_reminder_note">收到提醒后如果还没祷告，会在下一个提醒时间再次提醒你。祷告后，当天剩下的提醒就不会响了。</string>
+    <string name="prayer_ok">好</string>
+    <string name="prayer_cancel">取消</string>
+</resources>

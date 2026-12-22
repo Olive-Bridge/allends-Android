@@ -29,6 +29,7 @@ import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppLoadingView
 import com.olivebridge.allends.core.designsystem.AppOfflineView
 import com.olivebridge.allends.core.designsystem.IconSize
+import com.olivebridge.allends.core.designsystem.R as DesignR
 import com.olivebridge.allends.core.designsystem.Spacing
 
 @Composable
@@ -52,7 +53,7 @@ fun CountryDetailScreen(viewModel: CountryDetailViewModel, onBack: () -> Unit) {
             Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Spacing.sm),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            OverlayButton(R.drawable.world_ic_back, stringResource(R.string.world_back), onBack)
+            OverlayButton(DesignR.drawable.ds_ic_back, stringResource(DesignR.string.ds_back), onBack)
             OverlayButton(
                 if (state.isPinned) R.drawable.world_ic_pin_filled else R.drawable.world_ic_pin,
                 stringResource(if (state.isPinned) R.string.world_unpin else R.string.world_pin),

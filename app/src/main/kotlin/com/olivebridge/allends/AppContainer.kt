@@ -6,7 +6,9 @@ import android.util.Log
 import com.olivebridge.allends.core.data.DailyContentPreparer
 import com.olivebridge.allends.core.data.LocalPinnedCountryRepository
 import com.olivebridge.allends.core.data.LocalPrayerRecordRepository
+import com.olivebridge.allends.core.data.LocalReminderSettingsRepository
 import com.olivebridge.allends.core.data.LocalSettings
+import com.olivebridge.allends.core.data.NotificationPermissionHistory
 import com.olivebridge.allends.core.data.RemoteConfigRepository
 import com.olivebridge.allends.core.data.RemoteCountryRepository
 import com.olivebridge.allends.core.data.RemoteReportRepository
@@ -18,8 +20,10 @@ import com.olivebridge.allends.core.diagnostics.DiagnosticReporter
 import com.olivebridge.allends.core.domain.ConfigRepository
 import com.olivebridge.allends.core.domain.CountryRepository
 import com.olivebridge.allends.core.domain.DateProvider
+import com.olivebridge.allends.core.domain.NotificationPermissionRepository
 import com.olivebridge.allends.core.domain.PinnedCountryRepository
 import com.olivebridge.allends.core.domain.PrayerRecordRepository
+import com.olivebridge.allends.core.domain.ReminderSettingsRepository
 import com.olivebridge.allends.core.domain.ReportDevice
 import com.olivebridge.allends.core.domain.ReportRepository
 import com.olivebridge.allends.core.domain.TodayRepository
@@ -55,6 +59,10 @@ class AppContainer(context: Context) {
     val pinnedCountries: PinnedCountryRepository by lazy { LocalPinnedCountryRepository(settings) }
     val prayerRecords: PrayerRecordRepository by lazy {
         LocalPrayerRecordRepository(File(folder, "prayer-records.json"), scope, reporter)
+    }
+    val reminders: ReminderSettingsRepository by lazy { LocalReminderSettingsRepository(settings) }
+    val notificationPermission: NotificationPermissionRepository by lazy {
+        SystemNotificationPermission(context.applicationContext, NotificationPermissionHistory(settings))
     }
     val reports: ReportRepository by lazy {
         val device = ReportDevice.of(

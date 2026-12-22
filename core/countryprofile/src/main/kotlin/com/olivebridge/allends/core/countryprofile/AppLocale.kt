@@ -12,7 +12,9 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormatSymbols
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAccessor
 import java.util.Locale
 
 /** 지금 앱 언어. 언어를 바꾸면 화면이 새 언어로 다시 그려진다. */
@@ -31,14 +33,21 @@ fun countryName(iso2: String, locale: Locale): String =
     Locale.Builder().setRegion(iso2).build().getDisplayCountry(locale)
 
 /** "12월 22일" */
-internal fun monthAndDay(date: LocalDate, locale: Locale): String = format(date, "MMMd", locale)
+fun monthAndDay(date: LocalDate, locale: Locale): String = format(date, "MMMd", locale)
+
+/** "12월 22일 화요일" */
+fun dateWithWeekday(date: LocalDate, locale: Locale): String = format(date, "MMMdEEEE", locale)
+
+/** "오후 9:00". 기기가 24시간제면 "21:00". */
+fun formatTime(time: LocalTime, locale: Locale, is24Hour: Boolean): String =
+    format(time, if (is24Hour) "Hm" else "hm", locale)
 
 /** "2026. 12. 22." */
 internal fun numericDate(date: LocalDate, locale: Locale): String = format(date, "yMd", locale)
 
-private fun format(date: LocalDate, skeleton: String, locale: Locale): String = date.format(
-    DateTimeFormatter.ofPattern(DateTimePatternGenerator.getInstance(locale).getBestPattern(skeleton), locale),
-)
+private fun format(value: TemporalAccessor, skeleton: String, locale: Locale): String =
+    DateTimeFormatter.ofPattern(DateTimePatternGenerator.getInstance(locale).getBestPattern(skeleton), locale)
+        .format(value)
 
 /** 0~100 의 비율. 1% 미만은 소수 첫째 자리까지("0.8%"), 그 이상은 끝자리 0 을 지운다("96%", "29.9%"). */
 fun formatPercent(value: BigDecimal, locale: Locale): String {

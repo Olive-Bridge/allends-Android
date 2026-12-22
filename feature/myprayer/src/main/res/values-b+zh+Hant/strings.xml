@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="prayer_title">我的禱告</string>
+    <string name="prayer_streak_label">一天不漏</string>
+    <plurals name="prayer_streak_days">
+        <item quantity="other">第 %1$d 天</item>
+    </plurals>
+    <string name="prayer_streak_suffix">持續禱告中</string>
+    <string name="prayer_start_label">從今天開始一起禱告</string>
+    <string name="prayer_start_title">今天就開始第一次禱告吧</string>
+    <string name="prayer_today">今天</string>
+    <string name="prayer_day_prayed">已禱告</string>
+    <string name="prayer_day_not_yet">尚未禱告</string>
+    <string name="prayer_day_missed">未禱告</string>
+    <string name="prayer_day_before">開始紀錄前</string>
+    <string name="prayer_days_title">禱告天數</string>
+    <plurals name="prayer_days">
+        <item quantity="other">共 %1$d 天</item>
+    </plurals>
+    <string name="prayer_count_title">禱告總次數</string>
+    <plurals name="prayer_count">
+        <item quantity="other">共 %1$d 次</item>
+    </plurals>
+    <string name="prayer_countries">已禱告的國家</string>
+    <string name="prayer_details">詳情</string>
+    <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d 個國家</string>
+    <string name="prayer_local_only">禱告紀錄僅儲存在此裝置上。</string>
+    <string name="prayer_no_countries">還沒有禱告過的國家</string>
+    <string name="prayer_no_countries_hint">在「今天」或「世界」分頁禱告後，國家會顯示在這裡</string>
+    <string name="prayer_sort_recent">最近</string>
+    <string name="prayer_sort_count">次數最多</string>
+    <string name="prayer_last">上次禱告 %1$s</string>
+    <plurals name="prayer_times">
+        <item quantity="other">%1$d 次</item>
+    </plurals>
+    <string name="prayer_reminders">禱告提醒</string>
+    <string name="prayer_reminders_toggle">接收禱告提醒</string>
+    <string name="prayer_permission_off">通知權限已關閉</string>
+    <string name="prayer_open_settings">打開設定</string>
+    <string name="prayer_reminder_time">提醒時間</string>
+    <string name="prayer_reminder_delete">刪除提醒</string>
+    <string name="prayer_reminder_add">+ 新增提醒時間</string>
+    <string name="prayer_reminder_full">新增提醒時間（最多 3 個）</string>
+    <string name="prayer_reminder_note">收到提醒後如果還沒禱告，會在下一個提醒時間再次提醒你。禱告後，當天剩下的提醒就不會響了。</string>
+    <string name="prayer_ok">好</string>
+    <string name="prayer_cancel">取消</string>
+</resources>
