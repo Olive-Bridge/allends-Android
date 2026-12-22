@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="ds_cancel">취소</string>
+    <string name="ds_retry">다시 시도</string>
+    <string name="ds_in_progress">진행 중</string>
+    <string name="ds_loading">불러오는 중</string>
+    <string name="ds_error_title">문제가 발생했습니다</string>
+    <string name="ds_no_results_title">결과 없음</string>
+    <string name="ds_no_results_message">\'%1$s\'에 해당하는 항목을 찾지 못했습니다.</string>
+    <string name="ds_offline_title">연결할 수 없습니다</string>
+    <string name="ds_offline_message">네트워크 상태를 확인한 뒤 다시 시도해 주세요.</string>
+    <string name="ds_clear_search">검색어 지우기</string>
+    <string name="ds_kind_info">알림</string>
+    <string name="ds_kind_success">완료</string>
+    <string name="ds_kind_warning">주의</string>
+    <string name="ds_kind_error">오류</string>
+</resources>

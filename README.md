@@ -40,6 +40,19 @@ gradle/libs.versions.toml   라이브러리·도구·SDK 버전
 
 피처끼리는 의존하지 않고, 피처는 `data` 와 `network` 를 모른다. 구현을 꽂는 것은 `app` 이다.
 
+## 디자인 시스템과 문구
+
+- 색·글자·간격은 `core/designsystem` 의 `AllEndsTheme.colors`, `AppTypography`, `Spacing` 을 쓴다. 화면에 값을 직접 적지 않는다.
+- 공통 컴포넌트는 디버그 앱의 카탈로그 화면에서 한눈에 본다.
+
+```bash
+adb shell am start -n com.olivebridge.allends.dev/com.olivebridge.allends.core.designsystem.catalog.CatalogActivity
+```
+
+- 문구의 원본은 iOS 의 `Localizable.xcstrings` 다. 쓸 문구를 `Scripts/strings.json` 에 더하고 `python3 Scripts/strings.py` 를 돌린다.
+- 제목 서체는 앱에서 쓰는 글자만 남긴 Noto Serif 다. 국가 목록이나 제목 문구가 바뀌면 `Scripts/title-fonts.sh` 를 돌린다.
+  두 스크립트는 옆 폴더의 `../iOS` 저장소를 읽는다.
+
 ## 검사
 
 ```bash

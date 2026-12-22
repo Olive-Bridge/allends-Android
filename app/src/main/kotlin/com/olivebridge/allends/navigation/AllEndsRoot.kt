@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -24,6 +23,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.navigation.Route
 
 /** 탭 막대와 지금 고른 탭의 화면. Route 를 실제 화면으로 바꾸는 곳은 여기뿐이다. */
@@ -77,6 +77,6 @@ private fun TabBar(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
 @Composable
 private fun TabPlaceholder(tab: AppTab) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(stringResource(tab.title), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(tab.title), style = AppTypography.display)
     }
 }

@@ -1,0 +1,30 @@
+{
+  "app": {
+    "catalog": "App",
+    "strings": {
+      "tab_today": "오늘",
+      "tab_world": "세계 현황",
+      "tab_my_prayer": "나의 기도",
+      "tab_settings": "설정"
+    }
+  },
+  "core/designsystem": {
+    "catalog": "Modules/Core/DesignSystem",
+    "strings": {
+      "ds_cancel": "취소",
+      "ds_retry": "다시 시도",
+      "ds_in_progress": "진행 중",
+      "ds_loading": "불러오는 중",
+      "ds_error_title": "문제가 발생했습니다",
+      "ds_no_results_title": "결과 없음",
+      "ds_no_results_message": "'%@'에 해당하는 항목을 찾지 못했습니다.",
+      "ds_offline_title": "연결할 수 없습니다",
+      "ds_offline_message": "네트워크 상태를 확인한 뒤 다시 시도해 주세요.",
+      "ds_clear_search": "검색어 지우기",
+      "ds_kind_info": "알림",
+      "ds_kind_success": "완료",
+      "ds_kind_warning": "주의",
+      "ds_kind_error": "오류"
+    }
+  }
+}

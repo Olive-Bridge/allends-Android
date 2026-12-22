@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
 <resources>
-    <string name="app_name">AllEnds</string>
     <string name="tab_today">Hoje</string>
     <string name="tab_world">Mundo</string>
     <string name="tab_my_prayer">Minhas orações</string>

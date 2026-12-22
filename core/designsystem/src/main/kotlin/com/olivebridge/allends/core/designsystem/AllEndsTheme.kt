@@ -1,40 +1,74 @@
 package com.olivebridge.allends.core.designsystem
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 
-// 기획서 "디자인" 표의 값. 전체 색 토큰은 디자인 시스템 단계에서 옮긴다.
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF566FB3),
-    onPrimary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFF3F5FC),
-    onSecondaryContainer = Color(0xFF566FB3),
-    background = Color(0xFFFBF6EF),
-    onBackground = Color(0xFF2A2D3A),
-    surface = Color(0xFFFBF6EF),
-    onSurface = Color(0xFF2A2D3A),
-    onSurfaceVariant = Color(0xFF74706A),
-    surfaceContainer = Color(0xFFFFFFFF),
-)
+private val LocalAppColors = staticCompositionLocalOf { LightAppColors }
 
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFFA7B4DA),
-    onPrimary = Color(0xFF161513),
-    secondaryContainer = Color(0xFF272830),
-    onSecondaryContainer = Color(0xFFA7B4DA),
-    background = Color(0xFF161513),
-    onBackground = Color(0xFFECE8E1),
-    surface = Color(0xFF161513),
-    onSurface = Color(0xFFECE8E1),
-    onSurfaceVariant = Color(0xFFA8A29A),
-    surfaceContainer = Color(0xFF201F1C),
-)
+object AllEndsTheme {
+    val colors: AppColors
+        @Composable @ReadOnlyComposable
+        get() = LocalAppColors.current
+}
 
 @Composable
 fun AllEndsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (darkTheme) DarkColors else LightColors, content = content)
+    val colors = if (darkTheme) DarkAppColors else LightAppColors
+    MaterialTheme(colorScheme = colors.toMaterial(darkTheme), typography = MaterialTypography) {
+        CompositionLocalProvider(
+            LocalAppColors provides colors,
+            // Material 의 기본값은 검정이라, 색을 지정하지 않은 글자가 다크에서 보이지 않는다.
+            LocalContentColor provides colors.textPrimary,
+            content = content,
+        )
+    }
 }
+
+/** Material 컴포넌트(탭 막대, 스위치, 대화상자)가 따로 지정하지 않아도 앱 색으로 보이게 한다. */
+private fun AppColors.toMaterial(darkTheme: Boolean) = (if (darkTheme) darkColorScheme() else lightColorScheme()).copy(
+    primary = accent,
+    onPrimary = if (darkTheme) background else onAccent,
+    primaryContainer = accentTint,
+    onPrimaryContainer = accent,
+    secondary = accent,
+    secondaryContainer = accentTint,
+    onSecondaryContainer = accent,
+    background = background,
+    onBackground = textPrimary,
+    surface = background,
+    onSurface = textPrimary,
+    surfaceVariant = surfaceMuted,
+    onSurfaceVariant = textSecondary,
+    surfaceTint = accent,
+    surfaceContainerLowest = surface,
+    surfaceContainerLow = backgroundElevated,
+    surfaceContainer = surface,
+    surfaceContainerHigh = backgroundElevated,
+    surfaceContainerHighest = surfaceMuted,
+    error = danger,
+    errorContainer = dangerSubtle,
+    onErrorContainer = danger,
+    outline = borderStrong,
+    outlineVariant = border,
+)
+
+private val MaterialTypography = Typography(
+    headlineSmall = AppTypography.titleLarge,
+    titleLarge = AppTypography.titleMedium,
+    titleMedium = AppTypography.titleSmall,
+    titleSmall = AppTypography.label,
+    bodyLarge = AppTypography.bodyLarge,
+    bodyMedium = AppTypography.bodyMedium,
+    bodySmall = AppTypography.bodySmall,
+    labelLarge = AppTypography.label,
+    labelMedium = AppTypography.caption,
+    labelSmall = AppTypography.footnote,
+)

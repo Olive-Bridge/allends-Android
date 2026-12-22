@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="ds_cancel">Cancel</string>
+    <string name="ds_retry">Try Again</string>
+    <string name="ds_in_progress">In Progress</string>
+    <string name="ds_loading">Loading</string>
+    <string name="ds_error_title">Something Went Wrong</string>
+    <string name="ds_no_results_title">No Results</string>
+    <string name="ds_no_results_message">No results for “%1$s”.</string>
+    <string name="ds_offline_title">Can’t Connect</string>
+    <string name="ds_offline_message">Check your network connection and try again.</string>
+    <string name="ds_clear_search">Clear Search</string>
+    <string name="ds_kind_info">Notice</string>
+    <string name="ds_kind_success">Success</string>
+    <string name="ds_kind_warning">Warning</string>
+    <string name="ds_kind_error">Error</string>
+</resources>
