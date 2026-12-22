@@ -7,4 +7,13 @@
     <string name="tab_settings">Réglages</string>
     <string name="reminder_channel">Rappels de prière</string>
     <string name="reminder_text">Priez pour le pays du jour</string>
+    <string name="gate_required_title">Mise à jour requise</string>
+    <string name="gate_required_message">Veuillez installer la dernière version pour continuer à utiliser l’app.</string>
+    <string name="gate_open_store">Ouvrir Google Play</string>
+    <string name="gate_recommended_title">Une nouvelle version est disponible</string>
+    <string name="gate_recommended_message">Installez la dernière version.</string>
+    <string name="gate_update">Mettre à jour</string>
+    <string name="gate_later">Plus tard</string>
+    <string name="gate_details">Détails</string>
+    <string name="gate_close">Fermer</string>
 </resources>

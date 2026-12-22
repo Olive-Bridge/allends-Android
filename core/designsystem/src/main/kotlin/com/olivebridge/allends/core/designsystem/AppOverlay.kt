@@ -14,10 +14,17 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
+
+/**
+ * 시트와 대화상자를 그려도 되는지. 업데이트 안내나 공지가 떠 있는 동안 끈다.
+ * 화면을 돌리면 창이 새로 만들어지는데, 그때 안내보다 나중에 뜨면 안내를 덮는다.
+ */
+val LocalOverlaysAllowed = compositionLocalOf { true }
 
 /** 되돌릴 수 없는 일을 하기 전에 묻는 대화상자. [onDismiss] 는 확인을 누른 뒤에도 불린다. */
 @Composable
@@ -30,6 +37,7 @@ fun AppDialog(
     destructive: Boolean = false,
     dismissTitle: String = stringResource(R.string.ds_cancel),
 ) {
+    if (!LocalOverlaysAllowed.current) return
     val colors = AllEndsTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -64,6 +72,7 @@ fun AppBottomSheet(
     scrollable: Boolean = true,
     content: @Composable ColumnScope.(close: () -> Unit) -> Unit,
 ) {
+    if (!LocalOverlaysAllowed.current) return
     // 반만 올라온 상태로 멈추면 내용이 잘려 보인다.
     val sheetState = rememberBottomSheetState(
         SheetValue.Hidden,

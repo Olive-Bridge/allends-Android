@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -132,12 +131,3 @@ internal val AppLanguage.endonym: String
         AppLanguage.TRADITIONAL_CHINESE -> "繁體中文"
         AppLanguage.FRENCH -> "Français"
     }
-
-/** 다른 앱에서 연다. 열 앱이 없으면 아무 일도 하지 않는다. */
-internal fun UriHandler.openOrIgnore(uri: String) {
-    try {
-        openUri(uri)
-    } catch (_: IllegalArgumentException) {
-        // 브라우저나 메일 앱이 없는 기기다.
-    }
-}

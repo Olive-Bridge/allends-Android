@@ -10,7 +10,24 @@
         "Modules/Features/MyPrayer",
         "기도 알림"
       ],
-      "reminder_text": "오늘의 나라를 위해 기도해요"
+      "reminder_text": "오늘의 나라를 위해 기도해요",
+      "gate_required_title": "업데이트가 필요해요",
+      "gate_required_message": "계속 쓰려면 최신 버전으로 업데이트해 주세요.",
+      "gate_open_store": {
+        "ko": "Google Play 열기",
+        "en": "Open Google Play",
+        "es": "Abrir Google Play",
+        "pt": "Abrir o Google Play",
+        "zh-Hans": "打开 Google Play",
+        "zh-Hant": "打開 Google Play",
+        "fr": "Ouvrir Google Play"
+      },
+      "gate_recommended_title": "새 버전이 나왔어요",
+      "gate_recommended_message": "최신 버전으로 업데이트해 보세요.",
+      "gate_update": "업데이트",
+      "gate_later": "나중에",
+      "gate_details": "자세히",
+      "gate_close": "닫기"
     }
   },
   "core/designsystem": {

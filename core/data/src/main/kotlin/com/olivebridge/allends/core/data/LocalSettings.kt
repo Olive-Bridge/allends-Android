@@ -28,6 +28,7 @@ import kotlinx.serialization.Serializable
 internal data class SettingsValues(
     val pinnedCountries: List<String> = emptyList(),
     val dismissedNoticeIds: Set<Int> = emptySet(),
+    val dismissedUpdate: String? = null,
     val lastReportSentAtMillis: Long? = null,
     val isReminderEnabled: Boolean = ReminderSettings.DEFAULT.isEnabled,
     /** 알림 시각. 자정부터 센 분이다. */

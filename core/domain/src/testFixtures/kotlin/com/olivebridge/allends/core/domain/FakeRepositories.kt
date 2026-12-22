@@ -118,15 +118,28 @@ class FakeDisplayPreferencesRepository : DisplayPreferencesRepository {
     }
 }
 
-class FakeConfigRepository(var saved: AppConfig? = null) : ConfigRepository {
+/** [server] 가 null 이면 받지 못한다. */
+class FakeConfigRepository(var saved: AppConfig? = null, var server: AppConfig? = null) : ConfigRepository {
+    val dismissedNotices = mutableSetOf<Int>()
+    private var dismissedUpdate: AppVersion? = null
+
     override suspend fun cachedConfig() = saved
 
     override suspend fun refreshConfig(language: AppLanguage) =
-        saved?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
+        server?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
 
-    override suspend fun visibleNotices(config: AppConfig, now: Instant) = config.notices
+    override suspend fun visibleNotices(config: AppConfig, now: Instant) =
+        config.notices.filter { it.isActiveAt(now) && it.id !in dismissedNotices }
 
-    override suspend fun dismissNotice(id: Int) = Unit
+    override suspend fun dismissNotice(id: Int) {
+        dismissedNotices += id
+    }
+
+    override suspend fun dismissedUpdate() = dismissedUpdate
+
+    override suspend fun dismissUpdate(latest: AppVersion) {
+        dismissedUpdate = latest
+    }
 }
 
 /** [error] 가 null 이면 보낸 것으로 한다. */

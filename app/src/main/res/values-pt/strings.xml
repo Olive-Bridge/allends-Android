@@ -7,4 +7,13 @@
     <string name="tab_settings">Ajustes</string>
     <string name="reminder_channel">Lembretes de oração</string>
     <string name="reminder_text">Ore pelo país de hoje</string>
+    <string name="gate_required_title">É preciso atualizar</string>
+    <string name="gate_required_message">Atualize para a versão mais recente para continuar usando o app.</string>
+    <string name="gate_open_store">Abrir o Google Play</string>
+    <string name="gate_recommended_title">Há uma nova versão</string>
+    <string name="gate_recommended_message">Atualize para a versão mais recente.</string>
+    <string name="gate_update">Atualizar</string>
+    <string name="gate_later">Mais tarde</string>
+    <string name="gate_details">Mais</string>
+    <string name="gate_close">Fechar</string>
 </resources>

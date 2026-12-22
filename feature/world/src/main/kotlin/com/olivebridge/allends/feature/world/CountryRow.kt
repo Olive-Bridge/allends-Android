@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.IconSize
+import com.olivebridge.allends.core.designsystem.LocalOverlaysAllowed
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
 import com.olivebridge.allends.core.domain.countryFlag
@@ -100,7 +101,7 @@ internal fun CountryRow(
                     )
                 }
             }
-            DropdownMenu(isMenuOpen, onDismissRequest = { isMenuOpen = false }) {
+            DropdownMenu(isMenuOpen && LocalOverlaysAllowed.current, onDismissRequest = { isMenuOpen = false }) {
                 DropdownMenuItem(
                     text = { Text(action) },
                     onClick = {

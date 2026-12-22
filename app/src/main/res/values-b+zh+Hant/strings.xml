@@ -7,4 +7,13 @@
     <string name="tab_settings">設定</string>
     <string name="reminder_channel">禱告提醒</string>
     <string name="reminder_text">為今天的國家禱告</string>
+    <string name="gate_required_title">需要更新</string>
+    <string name="gate_required_message">請更新至最新版本以繼續使用。</string>
+    <string name="gate_open_store">打開 Google Play</string>
+    <string name="gate_recommended_title">有新版本了</string>
+    <string name="gate_recommended_message">歡迎更新至最新版本。</string>
+    <string name="gate_update">更新</string>
+    <string name="gate_later">稍後再說</string>
+    <string name="gate_details">詳情</string>
+    <string name="gate_close">關閉</string>
 </resources>
