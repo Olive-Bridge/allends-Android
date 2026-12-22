@@ -40,9 +40,17 @@ class FakeCountryRepository : CountryRepository {
     val requests = mutableListOf<Pair<String, AppLanguage>>()
     var beforeReply: suspend () -> Unit = {}
 
-    override suspend fun cachedCountries(): List<CountrySummary>? = null
+    var serverList: List<CountrySummary>? = null
+    var savedList: List<CountrySummary>? = null
+    var listRequests = 0
 
-    override suspend fun refreshCountries() = Outcome.Failure(FetchError.UNAVAILABLE)
+    override suspend fun cachedCountries() = savedList
+
+    override suspend fun refreshCountries(): Outcome<List<CountrySummary>, FetchError> {
+        listRequests++
+        beforeReply()
+        return serverList?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
+    }
 
     override suspend fun cachedDetail(iso2: String, language: AppLanguage) = saved[iso2 to language]
 
@@ -50,6 +58,21 @@ class FakeCountryRepository : CountryRepository {
         requests += iso2 to language
         beforeReply()
         return server[iso2 to language]?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
+    }
+}
+
+class FakeWorldRepository : WorldRepository {
+    var server: WorldStats? = null
+    var saved: WorldStats? = null
+    var requests = 0
+    var beforeReply: suspend () -> Unit = {}
+
+    override suspend fun cachedStats() = saved
+
+    override suspend fun refreshStats(): Outcome<WorldStats, FetchError> {
+        requests++
+        beforeReply()
+        return server?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
     }
 }
 
@@ -66,7 +89,7 @@ class FakePrayerRecordRepository : PrayerRecordRepository {
 class FakePinnedCountryRepository(vararg iso2s: String) : PinnedCountryRepository {
     override val pinned = MutableStateFlow(iso2s.toList())
 
-    override suspend fun setPinned(iso2s: List<String>) {
-        pinned.value = iso2s
+    override suspend fun updatePinned(change: (List<String>) -> List<String>) {
+        pinned.value = change(pinned.value).distinct()
     }
 }

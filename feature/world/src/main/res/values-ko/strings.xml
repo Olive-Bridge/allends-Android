@@ -4,4 +4,36 @@
     <string name="world_pin">고정</string>
     <string name="world_unpin">고정 해제</string>
     <string name="world_back">뒤로</string>
+    <string name="world_title">세계 현황</string>
+    <plurals name="world_country_count">
+        <item quantity="other">%1$d개 나라를 위한 기도</item>
+    </plurals>
+    <plurals name="world_count">
+        <item quantity="other">%1$d개국</item>
+    </plurals>
+    <plurals name="world_result_count">
+        <item quantity="other">검색 결과 %1$d개국</item>
+    </plurals>
+    <string name="world_no_results">검색 결과가 없어요</string>
+    <string name="world_search">나라 이름으로 검색</string>
+    <string name="world_all">전체</string>
+    <string name="world_pinned">고정한 나라</string>
+    <string name="world_reorder">순서 바꾸기</string>
+    <string name="world_done">완료</string>
+    <string name="world_index">색인</string>
+    <string name="world_unreached_population">미전도 인구</string>
+    <string name="world_unreached_groups">미전도 종족</string>
+    <string name="world_languages">사역 자원이 없는 언어</string>
+    <string name="world_christians">세계 기독교인 비율</string>
+    <string name="world_fraction">%1$s / %2$s %3$s</string>
+    <string name="world_unit_people">명</string>
+    <string name="world_unit_groups">종족</string>
+    <string name="world_unit_languages">개</string>
+    <string name="world_source">Joshua Project 기준</string>
+    <string name="world_stats_loading">세계 현황을 불러오는 중</string>
+    <string name="world_stats_failed">세계 현황을 불러오지 못했어요</string>
+    <string name="world_retry">다시 시도</string>
+    <string name="world_continent_source">" · 대륙 구분: 유엔 M49"</string>
+    <string name="world_move_up">위로 옮기기</string>
+    <string name="world_move_down">아래로 옮기기</string>
 </resources>

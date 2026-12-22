@@ -4,4 +4,42 @@
     <string name="world_pin">Épingler</string>
     <string name="world_unpin">Désépingler</string>
     <string name="world_back">Retour</string>
+    <string name="world_title">Vue d’ensemble</string>
+    <plurals name="world_country_count">
+        <item quantity="one">Prier pour %1$d pays</item>
+        <item quantity="many">Prier pour %1$d pays</item>
+        <item quantity="other">Prier pour %1$d pays</item>
+    </plurals>
+    <plurals name="world_count">
+        <item quantity="one">%1$d pays</item>
+        <item quantity="many">%1$d pays</item>
+        <item quantity="other">%1$d pays</item>
+    </plurals>
+    <plurals name="world_result_count">
+        <item quantity="one">%1$d pays trouvé</item>
+        <item quantity="many">%1$d pays trouvés</item>
+        <item quantity="other">%1$d pays trouvés</item>
+    </plurals>
+    <string name="world_no_results">Aucun résultat</string>
+    <string name="world_search">Rechercher un pays</string>
+    <string name="world_all">Tous</string>
+    <string name="world_pinned">Pays épinglés</string>
+    <string name="world_reorder">Réorganiser</string>
+    <string name="world_done">Terminé</string>
+    <string name="world_index">Index</string>
+    <string name="world_unreached_population">Population non atteinte</string>
+    <string name="world_unreached_groups">Peuples non atteints</string>
+    <string name="world_languages">Langues sans ressources missionnaires</string>
+    <string name="world_christians">Chrétiens dans le monde</string>
+    <string name="world_fraction">%1$s / %2$s %3$s</string>
+    <string name="world_unit_people">personnes</string>
+    <string name="world_unit_groups">peuples</string>
+    <string name="world_unit_languages">langues</string>
+    <string name="world_source">Selon Joshua Project</string>
+    <string name="world_stats_loading">Chargement de la vue d’ensemble</string>
+    <string name="world_stats_failed">Impossible de charger la vue d’ensemble</string>
+    <string name="world_retry">Réessayer</string>
+    <string name="world_continent_source">" · Régions : ONU M49"</string>
+    <string name="world_move_up">Déplacer vers le haut</string>
+    <string name="world_move_down">Déplacer vers le bas</string>
 </resources>

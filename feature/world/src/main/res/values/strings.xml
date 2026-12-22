@@ -4,4 +4,39 @@
     <string name="world_pin">Pin</string>
     <string name="world_unpin">Unpin</string>
     <string name="world_back">Back</string>
+    <string name="world_title">World Overview</string>
+    <plurals name="world_country_count">
+        <item quantity="one">Praying for %1$d country</item>
+        <item quantity="other">Praying for %1$d countries</item>
+    </plurals>
+    <plurals name="world_count">
+        <item quantity="one">%1$d country</item>
+        <item quantity="other">%1$d countries</item>
+    </plurals>
+    <plurals name="world_result_count">
+        <item quantity="one">%1$d country found</item>
+        <item quantity="other">%1$d countries found</item>
+    </plurals>
+    <string name="world_no_results">No results</string>
+    <string name="world_search">Search by country name</string>
+    <string name="world_all">All</string>
+    <string name="world_pinned">Pinned Countries</string>
+    <string name="world_reorder">Reorder</string>
+    <string name="world_done">Done</string>
+    <string name="world_index">Index</string>
+    <string name="world_unreached_population">Unreached Population</string>
+    <string name="world_unreached_groups">Unreached People Groups</string>
+    <string name="world_languages">Languages Without Ministry Resources</string>
+    <string name="world_christians">Christians Worldwide</string>
+    <string name="world_fraction">%1$s / %2$s %3$s</string>
+    <string name="world_unit_people">people</string>
+    <string name="world_unit_groups">people groups</string>
+    <string name="world_unit_languages">languages</string>
+    <string name="world_source">Per Joshua Project</string>
+    <string name="world_stats_loading">Loading world overview</string>
+    <string name="world_stats_failed">Couldn’t load the world overview</string>
+    <string name="world_retry">Try Again</string>
+    <string name="world_continent_source">" · Regions: UN M49"</string>
+    <string name="world_move_up">Move up</string>
+    <string name="world_move_down">Move down</string>
 </resources>

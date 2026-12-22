@@ -55,7 +55,7 @@ class LocalRepositoriesTest {
 
     @Test
     fun `고정한 나라는 순서대로 남고 중복은 처음 것만 남는다`() = runTest {
-        session { LocalPinnedCountryRepository(fixture.settings(it)).setPinned(listOf("MM", "KR", "MM")) }
+        session { LocalPinnedCountryRepository(fixture.settings(it)).updatePinned { listOf("MM", "KR", "MM") } }
         val pinned = session { LocalPinnedCountryRepository(fixture.settings(it)).pinned.first() }
         assertEquals(listOf("MM", "KR"), pinned)
     }

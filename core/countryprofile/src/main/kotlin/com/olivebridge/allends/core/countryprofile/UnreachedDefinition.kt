@@ -6,11 +6,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -21,8 +26,22 @@ import androidx.compose.ui.text.withStyle
 import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppButton
 import com.olivebridge.allends.core.designsystem.AppTypography
+import com.olivebridge.allends.core.designsystem.IconSize
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
+
+/** 미전도 기준 안내를 여는 i 버튼. */
+@Composable
+fun DefinitionInfoButton(tint: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(onClick, modifier) {
+        Icon(
+            painterResource(R.drawable.cp_ic_info),
+            stringResource(R.string.cp_show_definition),
+            Modifier.size(IconSize.md),
+            tint,
+        )
+    }
+}
 
 /** 미전도 종족의 기준과 두 수치를 읽는 법. `AppBottomSheet` 안에 넣는다. */
 @Composable

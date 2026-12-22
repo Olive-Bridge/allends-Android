@@ -46,7 +46,10 @@
       "cp_pray_eul": "%@을 위해 기도했어요",
       "cp_pray_reul": "%@를 위해 기도했어요",
       "cp_prayed": "기도했어요",
-      "cp_pray_failed": ["Modules/Features/Today", "기도를 저장하지 못했어요"],
+      "cp_pray_failed": [
+        "Modules/Features/Today",
+        "기도를 저장하지 못했어요"
+      ],
       "cp_source": "출처: %@",
       "cp_source_date": "출처: %@ · 작성일 %@",
       "cp_date": "작성일 %@",
@@ -110,7 +113,52 @@
     "strings": {
       "world_pin": "고정",
       "world_unpin": "고정 해제",
-      "world_back": ["Modules/Features/Settings", "뒤로"]
+      "world_back": [
+        "Modules/Features/Settings",
+        "뒤로"
+      ],
+      "world_title": "세계 현황",
+      "world_country_count": "%lld개 나라를 위한 기도",
+      "world_count": "%lld개국",
+      "world_result_count": "검색 결과 %lld개국",
+      "world_no_results": "검색 결과가 없어요",
+      "world_search": "나라 이름으로 검색",
+      "world_all": "전체",
+      "world_pinned": "고정한 나라",
+      "world_reorder": "순서 바꾸기",
+      "world_done": "완료",
+      "world_index": "색인",
+      "world_unreached_population": "미전도 인구",
+      "world_unreached_groups": "미전도 종족",
+      "world_languages": "사역 자원이 없는 언어",
+      "world_christians": "세계 기독교인 비율",
+      "world_fraction": "%@ / %@ %@",
+      "world_unit_people": "명",
+      "world_unit_groups": "종족",
+      "world_unit_languages": "개",
+      "world_source": "Joshua Project 기준",
+      "world_stats_loading": "세계 현황을 불러오는 중",
+      "world_stats_failed": "세계 현황을 불러오지 못했어요",
+      "world_retry": "다시 시도",
+      "world_continent_source": " · 대륙 구분: 유엔 M49",
+      "world_move_up": {
+        "ko": "위로 옮기기",
+        "en": "Move up",
+        "es": "Mover hacia arriba",
+        "pt": "Mover para cima",
+        "fr": "Déplacer vers le haut",
+        "zh-Hans": "上移",
+        "zh-Hant": "上移"
+      },
+      "world_move_down": {
+        "ko": "아래로 옮기기",
+        "en": "Move down",
+        "es": "Mover hacia abajo",
+        "pt": "Mover para baixo",
+        "fr": "Déplacer vers le bas",
+        "zh-Hans": "下移",
+        "zh-Hant": "下移"
+      }
     }
   }
 }

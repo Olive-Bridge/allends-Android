@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -84,8 +83,7 @@ class CountryDetailViewModel(
     /** 고정했으면 풀고, 아니면 고정한 나라의 맨 뒤에 더한다. */
     fun togglePin() {
         viewModelScope.launch {
-            val pinned = pinnedCountries.pinned.first()
-            pinnedCountries.setPinned(if (iso2 in pinned) pinned - iso2 else pinned + iso2)
+            pinnedCountries.updatePinned { if (iso2 in it) it - iso2 else it + iso2 }
         }
     }
 
