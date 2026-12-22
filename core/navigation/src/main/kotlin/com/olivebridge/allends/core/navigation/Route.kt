@@ -22,6 +22,18 @@ sealed interface Route : NavKey {
     @Serializable
     data object PrayedCountries : Route
 
+    /** 앱 언어 고르기. */
+    @Serializable
+    data object Language : Route
+
+    /** 오류 신고. */
+    @Serializable
+    data object Report : Route
+
+    /** 개인정보 처리방침. */
+    @Serializable
+    data object PrivacyPolicy : Route
+
     /** 나라 상세. */
     @Serializable
     data class Country(val iso2: String) : Route

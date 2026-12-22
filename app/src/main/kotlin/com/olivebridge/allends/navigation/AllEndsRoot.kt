@@ -1,10 +1,8 @@
 package com.olivebridge.allends.navigation
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -15,9 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -33,13 +31,20 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.olivebridge.allends.AppContainer
-import com.olivebridge.allends.core.designsystem.AppTypography
+import com.olivebridge.allends.BuildConfig
+import com.olivebridge.allends.core.designsystem.AppToastState
 import com.olivebridge.allends.core.designsystem.LimitedFontScale
 import com.olivebridge.allends.core.navigation.Route
 import com.olivebridge.allends.feature.myprayer.MyPrayerScreen
 import com.olivebridge.allends.feature.myprayer.MyPrayerViewModel
 import com.olivebridge.allends.feature.myprayer.PrayedCountriesScreen
 import com.olivebridge.allends.feature.myprayer.PrayedCountriesViewModel
+import com.olivebridge.allends.feature.settings.LanguageScreen
+import com.olivebridge.allends.feature.settings.PrivacyPolicyScreen
+import com.olivebridge.allends.feature.settings.ReportScreen
+import com.olivebridge.allends.feature.settings.ReportViewModel
+import com.olivebridge.allends.feature.settings.SettingsScreen
+import com.olivebridge.allends.feature.settings.SettingsViewModel
 import com.olivebridge.allends.feature.today.TodayScreen
 import com.olivebridge.allends.feature.today.TodayViewModel
 import com.olivebridge.allends.feature.world.CountryDetailScreen
@@ -53,8 +58,10 @@ fun AllEndsRoot(container: AppContainer) {
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.TODAY) }
     val backStacks = AppTab.entries.associateWith { rememberNavBackStack(it.root) }
     val backStack = backStacks.getValue(selectedTab)
+    // 신고를 보낸 화면이 닫힌 뒤 설정 화면에 뜨는 알림이라 두 화면이 함께 쓴다.
+    val reportToasts = remember { AppToastState() }
     // 보이지 않는 탭의 화면도 기억해 두어야 다른 탭에 갔다 와도 ViewModel 과 스크롤 위치가 남는다.
-    val entries = backStacks.mapValues { (tab, stack) -> rememberTabEntries(tab, stack, container) }
+    val entries = backStacks.mapValues { (tab, stack) -> rememberTabEntries(tab, stack, container, reportToasts) }
 
     Scaffold(
         bottomBar = { TabBar(selectedTab, onSelect = { selectedTab = it }) },
@@ -83,6 +90,7 @@ private fun rememberTabEntries(
     tab: AppTab,
     backStack: NavBackStack<NavKey>,
     container: AppContainer,
+    reportToasts: AppToastState,
 ): List<NavEntry<NavKey>> = rememberDecoratedNavEntries(
     backStack = backStack,
     entryDecorators = listOf(
@@ -121,7 +129,26 @@ private fun rememberTabEntries(
                 onOpenCountry = { backStack.add(Route.Country(it)) },
             )
         }
-        entry<Route.Settings> { TabPlaceholder(AppTab.SETTINGS) }
+        entry<Route.Settings> {
+            SettingsScreen(
+                viewModel { with(container) { SettingsViewModel(BuildConfig.VERSION_NAME, display, config) } },
+                reportToasts,
+                onOpenLanguage = { backStack.add(Route.Language) },
+                onOpenReport = { backStack.add(Route.Report) },
+                onOpenPrivacyPolicy = { backStack.add(Route.PrivacyPolicy) },
+            )
+        }
+        entry<Route.Language> {
+            LanguageScreen(onSelect = container::selectLanguage, onBack = { backStack.removeLastOrNull() })
+        }
+        entry<Route.Report> {
+            ReportScreen(
+                viewModel { with(container) { ReportViewModel(reports, countries, dates) } },
+                sentToasts = reportToasts,
+                onBack = { backStack.removeLastOrNull() },
+            )
+        }
+        entry<Route.PrivacyPolicy> { PrivacyPolicyScreen(onBack = { backStack.removeLastOrNull() }) }
         // 같은 나라를 두 탭에서 열어도 ViewModel 을 나눠 쓰지 않게 탭까지 넣어 구분한다.
         entry<Route.Country>(clazzContentKey = { "$tab/${it.iso2}" }) { route ->
             CountryDetailScreen(
@@ -152,13 +179,5 @@ private fun TabBar(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
                 },
             )
         }
-    }
-}
-
-/** 피처 화면이 생기기 전까지 쓰는 자리. */
-@Composable
-private fun TabPlaceholder(tab: AppTab) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(stringResource(tab.title), style = AppTypography.display)
     }
 }

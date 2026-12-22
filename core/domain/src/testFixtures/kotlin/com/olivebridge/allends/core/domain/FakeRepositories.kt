@@ -1,5 +1,6 @@
 package com.olivebridge.allends.core.domain
 
+import java.time.Instant
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -107,6 +108,42 @@ class FakeNotificationPermissionRepository : NotificationPermissionRepository {
     override suspend fun markAsked() {
         isAsked = true
     }
+}
+
+class FakeDisplayPreferencesRepository : DisplayPreferencesRepository {
+    override val preferences = MutableStateFlow(DisplayPreferences())
+
+    override suspend fun update(change: (DisplayPreferences) -> DisplayPreferences) {
+        preferences.value = change(preferences.value)
+    }
+}
+
+class FakeConfigRepository(var saved: AppConfig? = null) : ConfigRepository {
+    override suspend fun cachedConfig() = saved
+
+    override suspend fun refreshConfig(language: AppLanguage) =
+        saved?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
+
+    override suspend fun visibleNotices(config: AppConfig, now: Instant) = config.notices
+
+    override suspend fun dismissNotice(id: Int) = Unit
+}
+
+/** [error] 가 null 이면 보낸 것으로 한다. */
+class FakeReportRepository(private val now: () -> Instant) : ReportRepository {
+    var error: ReportError? = null
+    var sentAt: Instant? = null
+    val sent = mutableListOf<ReportDraft>()
+    var beforeReply: suspend () -> Unit = {}
+
+    override suspend fun submit(draft: ReportDraft, language: AppLanguage): ReportError? {
+        sent += draft
+        beforeReply()
+        if (error == null) sentAt = now()
+        return error
+    }
+
+    override suspend fun lastSentAt() = sentAt
 }
 
 class FakePinnedCountryRepository(vararg iso2s: String) : PinnedCountryRepository {

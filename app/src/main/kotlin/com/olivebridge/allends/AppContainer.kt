@@ -3,7 +3,9 @@ package com.olivebridge.allends
 import android.content.Context
 import android.os.Build
 import android.util.Log
+import com.olivebridge.allends.core.countryprofile.appLanguage
 import com.olivebridge.allends.core.data.DailyContentPreparer
+import com.olivebridge.allends.core.data.LocalDisplayPreferencesRepository
 import com.olivebridge.allends.core.data.LocalPinnedCountryRepository
 import com.olivebridge.allends.core.data.LocalPrayerRecordRepository
 import com.olivebridge.allends.core.data.LocalReminderSettingsRepository
@@ -17,9 +19,11 @@ import com.olivebridge.allends.core.data.RemoteWorldRepository
 import com.olivebridge.allends.core.data.Snapshots
 import com.olivebridge.allends.core.diagnostics.DedupingReporter
 import com.olivebridge.allends.core.diagnostics.DiagnosticReporter
+import com.olivebridge.allends.core.domain.AppLanguage
 import com.olivebridge.allends.core.domain.ConfigRepository
 import com.olivebridge.allends.core.domain.CountryRepository
 import com.olivebridge.allends.core.domain.DateProvider
+import com.olivebridge.allends.core.domain.DisplayPreferencesRepository
 import com.olivebridge.allends.core.domain.NotificationPermissionRepository
 import com.olivebridge.allends.core.domain.PinnedCountryRepository
 import com.olivebridge.allends.core.domain.PrayerRecordRepository
@@ -34,9 +38,11 @@ import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /** 앱이 살아 있는 동안 하나뿐인 객체들을 조립한다. 화면에는 `:core:domain` 의 인터페이스로 넘긴다. */
-class AppContainer(context: Context) {
+class AppContainer(private val context: Context) {
     // 화면이 사라져도 이어질 일(겹친 요청, 저장)이 도는 곳.
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -64,6 +70,7 @@ class AppContainer(context: Context) {
     val notificationPermission: NotificationPermissionRepository by lazy {
         SystemNotificationPermission(context.applicationContext, NotificationPermissionHistory(settings))
     }
+    val display: DisplayPreferencesRepository by lazy { LocalDisplayPreferencesRepository(settings) }
     val reports: ReportRepository by lazy {
         val device = ReportDevice.of(
             BuildConfig.VERSION_NAME,
@@ -74,6 +81,15 @@ class AppContainer(context: Context) {
         RemoteReportRepository(api, settings, device, dates, reporter)
     }
     val dailyContent by lazy { DailyContentPreparer(today, countries, snapshots, dates, scope) }
+
+    /** 화면 밖에서 쓸 앱 언어. */
+    suspend fun language(): AppLanguage =
+        display.preferences.first().language ?: context.resources.configuration.appLanguage
+
+    /** 화면이 사라져도 끝까지 저장한다. */
+    fun selectLanguage(language: AppLanguage) {
+        scope.launch { display.update { it.copy(language = language) } }
+    }
 
     private companion object {
         const val TAG = "AllEnds"

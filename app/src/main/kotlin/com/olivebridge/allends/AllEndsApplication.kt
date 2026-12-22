@@ -5,7 +5,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
-import com.olivebridge.allends.core.countryprofile.appLanguage
 import kotlinx.coroutines.launch
 
 class AllEndsApplication : Application() {
@@ -17,7 +16,7 @@ class AllEndsApplication : Application() {
         ProcessLifecycleOwner.get().lifecycle.addObserver(
             object : DefaultLifecycleObserver {
                 override fun onStart(owner: LifecycleOwner) {
-                    owner.lifecycleScope.launch { container.dailyContent.prepare(resources.configuration.appLanguage) }
+                    owner.lifecycleScope.launch { container.dailyContent.prepare(container.language()) }
                 }
             },
         )

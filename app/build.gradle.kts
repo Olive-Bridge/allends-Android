@@ -37,9 +37,21 @@ android {
         buildConfig = true
     }
 
+    testOptions {
+        // 고른 설정이 화면의 리소스에 적용되는지는 안드로이드 위에서만 볼 수 있어 Robolectric 으로 시험한다.
+        unitTests.isIncludeAndroidResources = true
+    }
+
     // 지원하는 언어 목록을 res/values-* 에서 만들어 시스템의 앱별 언어 설정(Android 13 이상)에 보여 준다.
     androidResources {
         generateLocaleConfig = true
+    }
+
+    // 앱 안에서 언어를 바꾸므로 스토어가 기기 언어의 문구만 골라 설치하지 않게 한다.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     compileOptions {
@@ -86,4 +98,5 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }

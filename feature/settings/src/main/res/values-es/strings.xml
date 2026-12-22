@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_app_name">AllEnds - Oración Misionera</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_system">Sistema</string>
+    <string name="settings_light">Claro</string>
+    <string name="settings_dark">Oscuro</string>
+    <string name="settings_text_size">Tamaño del texto</string>
+    <string name="settings_small">Pequeño</string>
+    <string name="settings_standard">Normal</string>
+    <string name="settings_large">Grande</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_app_language">Idioma de la app</string>
+    <string name="settings_support">Soporte</string>
+    <string name="settings_report">Informar de un problema</string>
+    <string name="settings_report_hint">Cuéntanos sobre problemas o información incorrecta</string>
+    <string name="settings_about">Información</string>
+    <string name="settings_version">Versión de la app</string>
+    <string name="settings_version_current">Actual: %1$s</string>
+    <string name="settings_version_latest">Actual: %1$s · Última: %2$s</string>
+    <string name="settings_update">Actualizar</string>
+    <string name="settings_up_to_date">Actualizada</string>
+    <string name="settings_data_source">Fuente de datos</string>
+    <string name="settings_photo_credit">Créditos de fotos</string>
+    <string name="settings_photographers">Fotógrafos de Unsplash</string>
+    <string name="settings_map">Mapas</string>
+    <string name="settings_privacy">Política de privacidad</string>
+    <string name="settings_report_category">Tipo</string>
+    <string name="settings_report_app_problem">Problema de la app</string>
+    <string name="settings_report_wrong_info">Información incorrecta</string>
+    <string name="settings_report_country">País (opcional)</string>
+    <string name="settings_report_no_country">Ninguno</string>
+    <string name="settings_report_choose_country">Elegir país</string>
+    <string name="settings_report_search_country">Buscar por nombre de país</string>
+    <string name="settings_report_no_list">La lista de países aún no se ha cargado. Escribe el nombre del país en el mensaje.</string>
+    <string name="settings_report_body">Mensaje</string>
+    <string name="settings_report_body_hint">Cuéntanos qué pasó.</string>
+    <plurals name="settings_report_too_short">
+        <item quantity="one">Escribe al menos %1$d carácter.</item>
+        <item quantity="many">Escribe al menos %1$d caracteres.</item>
+        <item quantity="other">Escribe al menos %1$d caracteres.</item>
+    </plurals>
+    <plurals name="settings_report_remaining">
+        <item quantity="one">Queda %1$d carácter</item>
+        <item quantity="many">Quedan %1$d caracteres</item>
+        <item quantity="other">Quedan %1$d caracteres</item>
+    </plurals>
+    <string name="settings_report_device">Se envían también la versión de la app, la versión de Android, el modelo del dispositivo y el idioma. No se envían datos personales.</string>
+    <string name="settings_report_send">Enviar</string>
+    <plurals name="settings_report_cooldown">
+        <item quantity="one">Acabas de enviarlo. Podrás enviar de nuevo en %1$d segundo.</item>
+        <item quantity="many">Acabas de enviarlo. Podrás enviar de nuevo en %1$d segundos.</item>
+        <item quantity="other">Acabas de enviarlo. Podrás enviar de nuevo en %1$d segundos.</item>
+    </plurals>
+    <string name="settings_report_sent">Informe enviado. ¡Gracias!</string>
+    <string name="settings_report_retry_later">Inténtalo de nuevo más tarde</string>
+    <string name="settings_report_offline">No hay conexión a internet</string>
+    <string name="settings_report_failed">No se pudo enviar el informe</string>
+    <string name="settings_report_rate_limited_message">Has enviado demasiados informes en poco tiempo. Tu mensaje se ha conservado.</string>
+    <string name="settings_report_offline_message">Revisa tu conexión y vuelve a enviarlo. Tu mensaje se ha conservado.</string>
+    <string name="settings_report_invalid_message">Hay caracteres que no se pueden enviar o no se pudo verificar el país. Corrige el mensaje y vuelve a enviarlo.</string>
+    <string name="settings_report_server_message">Inténtalo de nuevo más tarde. Tu mensaje se ha conservado.</string>
+    <string name="settings_discard_title">¿Salir sin guardar los cambios?</string>
+    <string name="settings_discard_message">Se perderá lo que escribiste.</string>
+    <string name="settings_discard">Salir</string>
+    <string name="settings_keep_editing">Seguir editando</string>
+</resources>

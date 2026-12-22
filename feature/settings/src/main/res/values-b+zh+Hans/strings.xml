@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="settings_title">设置</string>
+    <string name="settings_app_name">AllEnds - 宣教代祷</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_system">跟随系统</string>
+    <string name="settings_light">浅色</string>
+    <string name="settings_dark">深色</string>
+    <string name="settings_text_size">字体大小</string>
+    <string name="settings_small">小</string>
+    <string name="settings_standard">标准</string>
+    <string name="settings_large">大</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_app_language">应用语言</string>
+    <string name="settings_support">支持</string>
+    <string name="settings_report">报告问题</string>
+    <string name="settings_report_hint">告诉我们应用问题或错误信息</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_version">应用版本</string>
+    <string name="settings_version_current">当前 %1$s</string>
+    <string name="settings_version_latest">当前 %1$s · 最新 %2$s</string>
+    <string name="settings_update">更新</string>
+    <string name="settings_up_to_date">已是最新版本</string>
+    <string name="settings_data_source">数据来源</string>
+    <string name="settings_photo_credit">图片来源</string>
+    <string name="settings_photographers">Unsplash 摄影师</string>
+    <string name="settings_map">地图</string>
+    <string name="settings_privacy">隐私政策</string>
+    <string name="settings_report_category">类型</string>
+    <string name="settings_report_app_problem">应用问题</string>
+    <string name="settings_report_wrong_info">信息有误</string>
+    <string name="settings_report_country">国家（可选）</string>
+    <string name="settings_report_no_country">不选择</string>
+    <string name="settings_report_choose_country">选择国家</string>
+    <string name="settings_report_search_country">按国家名称搜索</string>
+    <string name="settings_report_no_list">国家列表尚未加载。请在内容中写上国家名称。</string>
+    <string name="settings_report_body">内容</string>
+    <string name="settings_report_body_hint">请描述遇到的问题。</string>
+    <plurals name="settings_report_too_short">
+        <item quantity="other">请至少输入 %1$d 个字。</item>
+    </plurals>
+    <plurals name="settings_report_remaining">
+        <item quantity="other">还可输入 %1$d 个字</item>
+    </plurals>
+    <string name="settings_report_device">将一并发送应用版本、Android 版本、设备型号和语言，不会发送个人信息。</string>
+    <string name="settings_report_send">发送</string>
+    <plurals name="settings_report_cooldown">
+        <item quantity="other">刚刚已发送。%1$d 秒后可以再次发送。</item>
+    </plurals>
+    <string name="settings_report_sent">报告已发送，谢谢！</string>
+    <string name="settings_report_retry_later">请稍后再发送</string>
+    <string name="settings_report_offline">未连接到互联网</string>
+    <string name="settings_report_failed">未能发送报告</string>
+    <string name="settings_report_rate_limited_message">短时间内发送次数过多。已写的内容仍会保留。</string>
+    <string name="settings_report_offline_message">请检查网络连接后重新发送。已写的内容仍会保留。</string>
+    <string name="settings_report_invalid_message">内容中有无法发送的字符，或无法确认国家。请修改后重新发送。</string>
+    <string name="settings_report_server_message">请稍后再发送。已写的内容仍会保留。</string>
+    <string name="settings_discard_title">不保存更改就离开吗？</string>
+    <string name="settings_discard_message">已输入的内容将会丢失。</string>
+    <string name="settings_discard">离开</string>
+    <string name="settings_keep_editing">继续编辑</string>
+</resources>

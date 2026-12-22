@@ -32,6 +32,7 @@ import com.olivebridge.allends.core.countryprofile.locale
 import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.IconSize
+import com.olivebridge.allends.core.designsystem.R as DesignR
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
 import java.util.Locale
@@ -60,7 +61,7 @@ internal fun PrayedCountriesCard(prayed: Int, total: Int, onShowDetail: () -> Un
                     fontWeight = FontWeight.Bold,
                     style = AppTypography.bodySmall,
                 )
-                Icon(painterResource(R.drawable.prayer_ic_forward), null, Modifier.size(IconSize.sm), colors.accent)
+                Icon(painterResource(DesignR.drawable.ds_ic_forward), null, Modifier.size(IconSize.sm), colors.accent)
             }
         }
         PrayedShare(prayed, total)
