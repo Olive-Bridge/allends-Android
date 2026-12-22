@@ -34,6 +34,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     // 지원하는 언어 목록을 res/values-* 에서 만들어 시스템의 앱별 언어 설정(Android 13 이상)에 보여 준다.
@@ -78,6 +79,7 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
+    implementation(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.junit)
 }
