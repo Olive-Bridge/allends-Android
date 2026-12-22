@@ -3,7 +3,6 @@
 <resources>
     <string name="world_pin">Fixar</string>
     <string name="world_unpin">Desafixar</string>
-    <string name="world_back">Voltar</string>
     <string name="world_title">Panorama mundial</string>
     <plurals name="world_country_count">
         <item quantity="one">Orando por %1$d país</item>

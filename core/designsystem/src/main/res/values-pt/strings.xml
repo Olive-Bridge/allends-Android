@@ -15,4 +15,5 @@
     <string name="ds_kind_success">Sucesso</string>
     <string name="ds_kind_warning">Atenção</string>
     <string name="ds_kind_error">Erro</string>
+    <string name="ds_back">Voltar</string>
 </resources>

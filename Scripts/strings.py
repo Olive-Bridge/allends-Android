@@ -64,7 +64,9 @@ def unit(node):
 def string(name, value):
     # "5% or less" 의 % 를 Lint 가 변수로 읽지 않게 한다.
     plain = ' formatted="false"' if "%" in value and not re.search(r"%\d+\$", value) else ""
-    return f'    <string name="{name}"{plain}>{value}</string>'
+    # 단수·복수를 나눌지는 iOS 번역에서 이미 정했다. "5 / 197 countries" 처럼 나누지 않은 문구를 Lint 가 다시 묻지 않게 한다.
+    counted = ' tools:ignore="PluralsCandidate"' if re.search(r"%\d+\$d", value) else ""
+    return f'    <string name="{name}"{plain}{counted}>{value}</string>'
 
 
 def render(name, key, entry, language):
@@ -127,10 +129,11 @@ def main():
                 except ValueError as error:
                     errors.append(f"{module} {name} ({language}): {error}")
             body = "\n".join(lines)
+            tools = ' xmlns:tools="http://schemas.android.com/tools"' if "tools:ignore" in body else ""
             outputs[ROOT / module / "src/main/res" / folder / "strings.xml"] = (
                 '<?xml version="1.0" encoding="utf-8"?>\n'
                 "<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->\n"
-                f"<resources>\n{body}\n</resources>\n"
+                f"<resources{tools}>\n{body}\n</resources>\n"
             )
     if errors:
         sys.exit("\n".join(dict.fromkeys(errors)))

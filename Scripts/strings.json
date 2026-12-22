@@ -24,7 +24,11 @@
       "ds_kind_info": "알림",
       "ds_kind_success": "완료",
       "ds_kind_warning": "주의",
-      "ds_kind_error": "오류"
+      "ds_kind_error": "오류",
+      "ds_back": [
+        "Modules/Features/Settings",
+        "뒤로"
+      ]
     }
   },
   "core/countryprofile": {
@@ -113,10 +117,6 @@
     "strings": {
       "world_pin": "고정",
       "world_unpin": "고정 해제",
-      "world_back": [
-        "Modules/Features/Settings",
-        "뒤로"
-      ],
       "world_title": "세계 현황",
       "world_country_count": "%lld개 나라를 위한 기도",
       "world_count": "%lld개국",
@@ -159,6 +159,53 @@
         "zh-Hans": "下移",
         "zh-Hant": "下移"
       }
+    }
+  },
+  "feature/myprayer": {
+    "catalog": "Modules/Features/MyPrayer",
+    "strings": {
+      "prayer_title": "나의 기도",
+      "prayer_streak_label": "하루도 빠짐없이",
+      "prayer_streak_days": "%lld일째",
+      "prayer_streak_suffix": "기도하고 있어요",
+      "prayer_start_label": "오늘부터 함께해요",
+      "prayer_start_title": "오늘 첫 기도를 시작해 보세요",
+      "prayer_today": "오늘",
+      "prayer_day_prayed": "기도함",
+      "prayer_day_not_yet": "아직 기도 안 함",
+      "prayer_day_missed": "기도 안 함",
+      "prayer_day_before": "기록 전",
+      "prayer_days_title": "기도한 날",
+      "prayer_days": "총 %lld일",
+      "prayer_count_title": "총 기도 횟수",
+      "prayer_count": "총 %lld번",
+      "prayer_countries": "기도한 나라",
+      "prayer_details": "자세히",
+      "prayer_fraction": "%lld / %lld개국",
+      "prayer_local_only": "기도 기록은 이 기기에만 저장됩니다.",
+      "prayer_no_countries": "아직 기도한 나라가 없어요",
+      "prayer_no_countries_hint": "오늘의 나라나 세계 탭에서 기도하면 여기에 쌓여요",
+      "prayer_sort_recent": "최신순",
+      "prayer_sort_count": "횟수순",
+      "prayer_last": "마지막 기도 %@",
+      "prayer_times": "%lld번",
+      "prayer_reminders": "기도 알림",
+      "prayer_reminders_toggle": "기도 알림 받기",
+      "prayer_permission_off": "알림 권한이 꺼져 있어요",
+      "prayer_open_settings": "설정 열기",
+      "prayer_reminder_time": "알림 시간",
+      "prayer_reminder_delete": "알림 삭제",
+      "prayer_reminder_add": "+ 알림 시간 추가",
+      "prayer_reminder_full": "알림 시간 추가 (최대 3개)",
+      "prayer_reminder_note": "알림을 받고도 기도하지 못했다면 다음 알림 시간에 다시 알려드려요. 기도하면 그날 남은 알림은 울리지 않아요.",
+      "prayer_ok": [
+        "Modules/Core/DesignSystem",
+        "확인"
+      ],
+      "prayer_cancel": [
+        "Modules/Core/DesignSystem",
+        "취소"
+      ]
     }
   }
 }

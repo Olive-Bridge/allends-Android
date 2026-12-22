@@ -4,9 +4,11 @@ import android.content.res.Resources
 import com.olivebridge.allends.core.domain.AppLanguage
 import com.olivebridge.allends.core.domain.Continent
 import java.time.LocalDate
+import java.time.LocalTime
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -69,6 +71,21 @@ class CountryTextTest {
         assertEquals("11月26日", monthAndDay(date, Locale.forLanguageTag("zh-Hans")))
         for (language in AppLanguage.entries) {
             assertEquals(language, AppLanguage.resolve(listOf(language.locale.toLanguageTag())))
+        }
+    }
+
+    @Test
+    fun `시각과 요일은 일곱 언어에서 모두 쓸 수 있다`() {
+        val evening = LocalTime.of(21, 5)
+        assertEquals("오후 9:05", formatTime(evening, korean, is24Hour = false))
+        assertEquals("21:05", formatTime(evening, korean, is24Hour = true))
+        assertEquals("12월 22일 화요일", dateWithWeekday(LocalDate.of(2026, 12, 22), korean))
+        // 언어에 따라 "밤 9:05" 처럼 하루의 때를 쓰는 형식이 나와도 멈추지 않아야 한다.
+        for (language in AppLanguage.entries) {
+            for (hour in 0..23) {
+                val text = formatTime(LocalTime.of(hour, 5), language.locale, is24Hour = false)
+                assertTrue("$language $text", "05" in text)
+            }
         }
     }
 

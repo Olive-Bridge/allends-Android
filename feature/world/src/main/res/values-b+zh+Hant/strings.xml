@@ -3,7 +3,6 @@
 <resources>
     <string name="world_pin">置頂</string>
     <string name="world_unpin">取消置頂</string>
-    <string name="world_back">返回</string>
     <string name="world_title">世界現況</string>
     <plurals name="world_country_count">
         <item quantity="other">為%1$d個國家禱告</item>

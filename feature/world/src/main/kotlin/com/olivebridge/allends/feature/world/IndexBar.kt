@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,11 +32,11 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppTypography
+import com.olivebridge.allends.core.designsystem.LimitedFontScale
 import com.olivebridge.allends.core.designsystem.Spacing
 import kotlin.math.roundToInt
 
@@ -89,10 +88,8 @@ private fun IndexColumn(
         selected = key
         onSelect(key)
     }
-    val density = LocalDensity.current
     // 칸 높이가 정해져 있어 글자를 끝까지 키우면 위아래 칸과 겹친다.
-    val limited = Density(density.density, minOf(density.fontScale, MAX_FONT_SCALE))
-    CompositionLocalProvider(LocalDensity provides limited) {
+    LimitedFontScale {
         Column(
             modifier.adjustable(stringResource(R.string.world_index), reachable, selected, select),
             verticalArrangement = Arrangement.spacedBy(SlotGap),
@@ -150,4 +147,3 @@ private fun Modifier.adjustable(
 internal val IndexBarWidth = 24.dp
 private val SlotHeight = 22.dp
 private val SlotGap = 2.dp
-private const val MAX_FONT_SCALE = 1.2f

@@ -15,4 +15,5 @@
     <string name="ds_kind_success">成功</string>
     <string name="ds_kind_warning">注意</string>
     <string name="ds_kind_error">錯誤</string>
+    <string name="ds_back">返回</string>
 </resources>

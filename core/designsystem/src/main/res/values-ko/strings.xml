@@ -15,4 +15,5 @@
     <string name="ds_kind_success">완료</string>
     <string name="ds_kind_warning">주의</string>
     <string name="ds_kind_error">오류</string>
+    <string name="ds_back">뒤로</string>
 </resources>

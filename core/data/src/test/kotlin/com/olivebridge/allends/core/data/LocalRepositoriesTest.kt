@@ -1,7 +1,9 @@
 package com.olivebridge.allends.core.data
 
 import com.olivebridge.allends.core.domain.PrayerRecord
+import com.olivebridge.allends.core.domain.ReminderSettings
 import java.time.LocalDate
+import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -58,5 +60,35 @@ class LocalRepositoriesTest {
         session { LocalPinnedCountryRepository(fixture.settings(it)).updatePinned { listOf("MM", "KR", "MM") } }
         val pinned = session { LocalPinnedCountryRepository(fixture.settings(it)).pinned.first() }
         assertEquals(listOf("MM", "KR"), pinned)
+    }
+
+    @Test
+    fun `알림 설정은 처음에 기본값이고 바꾸면 앱을 다시 켜도 남는다`() = runTest {
+        session { scope ->
+            val repository = LocalReminderSettingsRepository(fixture.settings(scope))
+            assertEquals(ReminderSettings.DEFAULT, repository.settings.first())
+            repository.update { it.copy(isEnabled = false).withTimes(listOf(LocalTime.of(23, 59), LocalTime.MIDNIGHT)) }
+        }
+        val saved = session { LocalReminderSettingsRepository(fixture.settings(it)).settings.first() }
+        assertEquals(ReminderSettings(false, listOf(LocalTime.MIDNIGHT, LocalTime.of(23, 59))), saved)
+    }
+
+    @Test
+    fun `저장된 알림 시각이 범위 밖이면 그 시각만 버린다`() = runTest {
+        fixture.file("settings").writeText("""{"reminderMinutes":[1440,-1,600],"pinnedCountries":["KR"]}""")
+        val settings = fixture.settings(backgroundScope)
+        val reminders = LocalReminderSettingsRepository(settings).settings.first()
+        assertEquals(ReminderSettings(true, listOf(LocalTime.of(10, 0))), reminders)
+        assertEquals(listOf("KR"), LocalPinnedCountryRepository(settings).pinned.first())
+    }
+
+    @Test
+    fun `권한을 물은 것은 앱을 다시 켜도 남는다`() = runTest {
+        session { scope ->
+            val history = NotificationPermissionHistory(fixture.settings(scope))
+            assertFalse(history.isAsked())
+            history.markAsked()
+        }
+        assertTrue(session { NotificationPermissionHistory(fixture.settings(it)).isAsked() })
     }
 }

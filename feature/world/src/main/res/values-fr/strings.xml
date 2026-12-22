@@ -3,7 +3,6 @@
 <resources>
     <string name="world_pin">Épingler</string>
     <string name="world_unpin">Désépingler</string>
-    <string name="world_back">Retour</string>
     <string name="world_title">Vue d’ensemble</string>
     <plurals name="world_country_count">
         <item quantity="one">Prier pour %1$d pays</item>
