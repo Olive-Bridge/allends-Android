@@ -5,6 +5,7 @@
     <string name="tab_world">世界現況</string>
     <string name="tab_my_prayer">我的禱告</string>
     <string name="tab_settings">設定</string>
+    <string name="emergency_channel">緊急代禱</string>
     <string name="reminder_channel">禱告提醒</string>
     <string name="reminder_text">為今天的國家禱告</string>
     <string name="gate_required_title">需要更新</string>

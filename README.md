@@ -53,6 +53,16 @@ adb shell am start -n com.olivebridge.allends.dev/com.olivebridge.allends.core.d
 - 제목 서체는 앱에서 쓰는 글자만 남긴 Noto Serif 다. 국가 목록이나 제목 문구가 바뀌면 `Scripts/title-fonts.sh` 를 돌린다.
   두 스크립트는 옆 폴더의 `../iOS` 저장소를 읽는다.
 
+## Firebase
+
+긴급 기도 요청 푸시(Messaging)와 오류 수집(Crashlytics)에만 쓴다. 사용 통계(Analytics)는 넣지 않는다.
+
+- 설정 파일 `google-services.json` 은 Firebase 콘솔(프로젝트 `allends-960e3`)에서 받아 `app/` 에 둔다. git 이 무시하는 파일이고,
+  정식 앱과 개발 앱이 한 파일에 들어 있다. 없으면(CI) 두 기능만 꺼진 채 빌드된다. 업로드 키가 있는데 이 파일이 없으면 빌드를 멈춘다.
+- 앱은 자기 언어의 토픽(`emergency_ko` 등) 하나를 구독하고, 알림을 누르면 그 나라의 상세를 연다.
+- 개발 앱도 실제 토픽을 구독한다. **토픽으로 시험 메시지를 보내지 않는다.** 출시된 iOS 앱에도 간다.
+- 오류 기록은 정식 앱만 보낸다. 나라 코드와 기도 기록은 넣지 않는다.
+
 ## 검사
 
 ```bash

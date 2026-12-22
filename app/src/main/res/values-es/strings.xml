@@ -5,6 +5,7 @@
     <string name="tab_world">Mundo</string>
     <string name="tab_my_prayer">Mis oraciones</string>
     <string name="tab_settings">Ajustes</string>
+    <string name="emergency_channel">Peticiones de oración urgentes</string>
     <string name="reminder_channel">Recordatorios de oración</string>
     <string name="reminder_text">Ora por el país de hoy</string>
     <string name="gate_required_title">Se necesita actualizar</string>

@@ -5,6 +5,7 @@
     <string name="tab_world">세계 현황</string>
     <string name="tab_my_prayer">나의 기도</string>
     <string name="tab_settings">설정</string>
+    <string name="emergency_channel">긴급 기도 요청</string>
     <string name="reminder_channel">기도 알림</string>
     <string name="reminder_text">오늘의 나라를 위해 기도해요</string>
     <string name="gate_required_title">업데이트가 필요해요</string>

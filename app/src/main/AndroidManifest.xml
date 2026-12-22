@@ -19,6 +19,32 @@
         android:supportsRtl="false"
         android:theme="@style/Theme.AllEnds">
 
+        <!-- 앱이 뒤에 있을 때는 Firebase 가 알림을 직접 띄운다. 그때 쓸 채널, 아이콘, 색. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/emergency_channel_id" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_accent" />
+        <!-- 등록 토큰 대신 Firebase 설치 ID 로 등록한다. 토큰 방식은 지원이 끝나 가는 방식이다. -->
+        <meta-data
+            android:name="firebase_messaging_installation_id_enabled"
+            android:value="true" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="${crashlyticsEnabled}" />
+
+        <service
+            android:name=".push.PushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -38,7 +38,16 @@ internal data class SettingsValues(
     val appearance: String? = null,
     val textSize: String? = null,
     val language: String? = null,
+    val pushTopics: PushTopics = PushTopics(),
 )
+
+/**
+ * 이 기기가 구독했을 수 있는 푸시 토픽들.
+ *
+ * [isSettled] 는 구독과 해지가 모두 끝난 것을 확인했는지다. 아니면 다시 맞춰야 한다.
+ */
+@Serializable
+data class PushTopics(val topics: Set<String> = emptySet(), val isSettled: Boolean = false)
 
 /** 읽지 못하면 보고하고 기본값으로 되돌린다. 기도 기록은 되돌리면 안 되므로 여기에 두지 않는다. */
 class LocalSettings(file: File, scope: CoroutineScope, private val reporter: DiagnosticReporter) {
@@ -116,6 +125,12 @@ class NotificationPermissionHistory(private val settings: LocalSettings) {
     suspend fun isAsked(): Boolean = settings.current().isNotificationPermissionAsked
 
     suspend fun markAsked() = settings.update { it.copy(isNotificationPermissionAsked = true) }
+}
+
+class PushTopicHistory(private val settings: LocalSettings) {
+    suspend fun current(): PushTopics = settings.current().pushTopics
+
+    suspend fun save(topics: PushTopics) = settings.update { it.copy(pushTopics = topics) }
 }
 
 private val LocalTime.minuteOfDay get() = hour * 60 + minute

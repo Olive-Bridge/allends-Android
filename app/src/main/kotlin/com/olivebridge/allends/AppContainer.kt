@@ -11,6 +11,7 @@ import com.olivebridge.allends.core.data.LocalPrayerRecordRepository
 import com.olivebridge.allends.core.data.LocalReminderSettingsRepository
 import com.olivebridge.allends.core.data.LocalSettings
 import com.olivebridge.allends.core.data.NotificationPermissionHistory
+import com.olivebridge.allends.core.data.PushTopicHistory
 import com.olivebridge.allends.core.data.RemoteConfigRepository
 import com.olivebridge.allends.core.data.RemoteCountryRepository
 import com.olivebridge.allends.core.data.RemoteReportRepository
@@ -34,6 +35,8 @@ import com.olivebridge.allends.core.domain.TodayRepository
 import com.olivebridge.allends.core.domain.WorldRepository
 import com.olivebridge.allends.core.network.PublicApi
 import com.olivebridge.allends.core.persistence.SnapshotStore
+import com.olivebridge.allends.push.EmergencyNotifications
+import com.olivebridge.allends.push.EmergencyTopics
 import com.olivebridge.allends.reminders.PrayerReminders
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -50,9 +53,15 @@ class AppContainer(private val context: Context) {
     // 백업과 기기 간 이전에서 늘 빠지는 폴더. 기도 기록은 이 기기에만 둔다.
     private val folder = context.noBackupFilesDir
 
-    // Crashlytics 는 푸시 단계에서 여기에 잇는다.
-    private val reporter: DiagnosticReporter = DedupingReporter({ Log.e(TAG, it.toString()) })
-    private val api = PublicApi(API_URL, { Log.i(TAG, it) })
+    private val firebase = FirebaseServices.of(context)
+    private val reporter: DiagnosticReporter = DedupingReporter({
+        Log.e(TAG, it.toString())
+        firebase?.report(it)
+    })
+    private val api = PublicApi(API_URL, {
+        Log.i(TAG, it)
+        firebase?.log(it)
+    })
     private val snapshots: Snapshots by lazy {
         Snapshots(SnapshotStore(File(folder, "snapshots")), dates, reporter)
     }
@@ -73,6 +82,12 @@ class AppContainer(private val context: Context) {
     }
     val prayerReminders by lazy {
         PrayerReminders(context.applicationContext, reminders, prayerRecords, display)
+    }
+    val emergencyNotifications by lazy { EmergencyNotifications(context.applicationContext, display) }
+
+    /** Firebase 설정이 없는 빌드에는 없다. */
+    val emergencyTopics: EmergencyTopics? by lazy {
+        firebase?.let { EmergencyTopics(PushTopicHistory(settings), it, reporter) }
     }
     val display: DisplayPreferencesRepository by lazy { LocalDisplayPreferencesRepository(settings) }
     val reports: ReportRepository by lazy {
