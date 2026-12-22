@@ -34,6 +34,7 @@ import com.olivebridge.allends.core.domain.TodayRepository
 import com.olivebridge.allends.core.domain.WorldRepository
 import com.olivebridge.allends.core.network.PublicApi
 import com.olivebridge.allends.core.persistence.SnapshotStore
+import com.olivebridge.allends.reminders.PrayerReminders
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -70,6 +71,9 @@ class AppContainer(private val context: Context) {
     val notificationPermission: NotificationPermissionRepository by lazy {
         SystemNotificationPermission(context.applicationContext, NotificationPermissionHistory(settings))
     }
+    val prayerReminders by lazy {
+        PrayerReminders(context.applicationContext, reminders, prayerRecords, display)
+    }
     val display: DisplayPreferencesRepository by lazy { LocalDisplayPreferencesRepository(settings) }
     val reports: ReportRepository by lazy {
         val device = ReportDevice.of(
@@ -86,9 +90,13 @@ class AppContainer(private val context: Context) {
     suspend fun language(): AppLanguage =
         display.preferences.first().language ?: context.resources.configuration.appLanguage
 
-    /** 화면이 사라져도 끝까지 저장한다. */
+    /** 화면이 사라져도 끝까지 할 일. */
+    fun launch(work: suspend () -> Unit) {
+        scope.launch { work() }
+    }
+
     fun selectLanguage(language: AppLanguage) {
-        scope.launch { display.update { it.copy(language = language) } }
+        launch { display.update { it.copy(language = language) } }
     }
 
     private companion object {

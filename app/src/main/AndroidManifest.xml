@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- 기도 알림과 긴급 기도 요청. Android 13 부터 사용자에게 묻는다. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 재부팅하면 예약한 알림이 지워져 다시 예약한다. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- 기도 기록은 종교 활동 정보라 이 기기에만 둔다. 클라우드 백업과 기기 간 이전을 모두 끈다.
          Android 12 이상은 allowBackup 을 꺼도 기기 간 이전을 할 수 있어 data_extraction_rules 로 막는다. -->
@@ -27,5 +29,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".reminders.ReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
