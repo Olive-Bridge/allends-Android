@@ -4,4 +4,36 @@
     <string name="world_pin">置顶</string>
     <string name="world_unpin">取消置顶</string>
     <string name="world_back">返回</string>
+    <string name="world_title">世界现况</string>
+    <plurals name="world_country_count">
+        <item quantity="other">为%1$d个国家祷告</item>
+    </plurals>
+    <plurals name="world_count">
+        <item quantity="other">%1$d 个国家</item>
+    </plurals>
+    <plurals name="world_result_count">
+        <item quantity="other">找到 %1$d 个国家</item>
+    </plurals>
+    <string name="world_no_results">没有搜索结果</string>
+    <string name="world_search">按国家名称搜索</string>
+    <string name="world_all">全部</string>
+    <string name="world_pinned">置顶的国家</string>
+    <string name="world_reorder">调整顺序</string>
+    <string name="world_done">完成</string>
+    <string name="world_index">索引</string>
+    <string name="world_unreached_population">未得之民人口</string>
+    <string name="world_unreached_groups">未得之民族群</string>
+    <string name="world_languages">没有事工资源的语言</string>
+    <string name="world_christians">全球基督徒比例</string>
+    <string name="world_fraction">%1$s / %2$s %3$s</string>
+    <string name="world_unit_people">人</string>
+    <string name="world_unit_groups">个族群</string>
+    <string name="world_unit_languages">种语言</string>
+    <string name="world_source">根据 Joshua Project</string>
+    <string name="world_stats_loading">正在加载世界现况</string>
+    <string name="world_stats_failed">未能加载世界现况</string>
+    <string name="world_retry">重试</string>
+    <string name="world_continent_source">" · 地区划分：联合国 M49"</string>
+    <string name="world_move_up">上移</string>
+    <string name="world_move_down">下移</string>
 </resources>

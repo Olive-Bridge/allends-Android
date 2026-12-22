@@ -58,6 +58,6 @@ internal fun DiagnosticReporter.reportStorage(operation: String, exception: Thro
 class LocalPinnedCountryRepository(private val settings: LocalSettings) : PinnedCountryRepository {
     override val pinned: Flow<List<String>> = settings.values.map { it.pinnedCountries }.distinctUntilChanged()
 
-    override suspend fun setPinned(iso2s: List<String>) =
-        settings.update { it.copy(pinnedCountries = iso2s.distinct()) }
+    override suspend fun updatePinned(change: (List<String>) -> List<String>) =
+        settings.update { it.copy(pinnedCountries = change(it.pinnedCountries).distinct()) }
 }

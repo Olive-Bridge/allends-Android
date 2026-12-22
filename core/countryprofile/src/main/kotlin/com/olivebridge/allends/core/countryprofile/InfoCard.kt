@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -26,7 +24,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -35,7 +32,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppTypography
-import com.olivebridge.allends.core.designsystem.IconSize
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
 import com.olivebridge.allends.core.domain.CountryStats
@@ -80,14 +76,11 @@ internal fun InfoCard(stats: CountryStats, onShowDefinition: () -> Unit, modifie
                     stringResource(R.string.cp_unit_groups),
                 )
                 // 누르는 자리는 48dp 로 두고 아이콘만 칸의 모서리에 맞춘다.
-                IconButton(onShowDefinition, Modifier.align(Alignment.TopEnd).offset(x = 14.dp, y = (-14).dp)) {
-                    Icon(
-                        painterResource(R.drawable.cp_ic_info),
-                        stringResource(R.string.cp_show_definition),
-                        Modifier.size(IconSize.md),
-                        colors.textTertiary,
-                    )
-                }
+                DefinitionInfoButton(
+                    colors.textTertiary,
+                    onShowDefinition,
+                    Modifier.align(Alignment.TopEnd).offset(x = 14.dp, y = (-14).dp),
+                )
             }
         }
         HorizontalDivider(color = colors.separator)

@@ -42,6 +42,8 @@ import com.olivebridge.allends.feature.today.TodayScreen
 import com.olivebridge.allends.feature.today.TodayViewModel
 import com.olivebridge.allends.feature.world.CountryDetailScreen
 import com.olivebridge.allends.feature.world.CountryDetailViewModel
+import com.olivebridge.allends.feature.world.WorldScreen
+import com.olivebridge.allends.feature.world.WorldViewModel
 
 /** 탭 막대와 지금 고른 탭의 화면. Route 를 실제 화면으로 바꾸는 곳은 여기뿐이다. */
 @Composable
@@ -94,7 +96,12 @@ private fun rememberTabEntries(
                 },
             )
         }
-        entry<Route.World> { TabPlaceholder(AppTab.WORLD) }
+        entry<Route.World> {
+            WorldScreen(
+                viewModel { with(container) { WorldViewModel(world, countries, pinnedCountries) } },
+                onOpenCountry = { backStack.add(Route.Country(it)) },
+            )
+        }
         entry<Route.MyPrayer> { TabPlaceholder(AppTab.MY_PRAYER) }
         entry<Route.Settings> { TabPlaceholder(AppTab.SETTINGS) }
         // 같은 나라를 두 탭에서 열어도 ViewModel 을 나눠 쓰지 않게 탭까지 넣어 구분한다.

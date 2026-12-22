@@ -90,6 +90,6 @@ interface PinnedCountryRepository {
     /** 고정한 나라의 ISO2. 앞이 위다. */
     val pinned: Flow<List<String>>
 
-    /** 고정한 나라를 이 순서로 바꾼다. 중복은 처음 것만 남긴다. */
-    suspend fun setPinned(iso2s: List<String>)
+    /** 지금 저장된 목록을 [change] 의 결과로 바꾼다. 중복은 처음 것만 남긴다. 잇달아 불러도 앞의 변경이 사라지지 않는다. */
+    suspend fun updatePinned(change: (List<String>) -> List<String>)
 }

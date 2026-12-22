@@ -27,7 +27,7 @@ data class AppColors(
     val accentFillPressed: Color,
     val accentFillDisabled: Color,
     val onAccent: Color,
-    /** accentFill 위의 보조 글자. 대비가 본문 기준보다 낮아 굵은 글자에만 쓴다. */
+    /** accentFill 위의 보조 글자. 시안 색이라 대비가 본문 기준보다 낮다(라이트 3.9:1). iOS 처럼 작은 글자에도 쓴다. */
     val onAccentSecondary: Color,
     val success: Color,
     val successSubtle: Color,

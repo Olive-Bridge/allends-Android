@@ -3,7 +3,7 @@
     python3 Scripts/strings.py
 
 옮길 문구와 안드로이드 이름은 Scripts/strings.json 에 적는다. 다른 모듈의 문구는
-["카탈로그", "문구"] 로 가져온다. 이름은 앱 전체에서 겹치면 덮어쓰이므로 모듈마다 접두사를 붙인다.
+["카탈로그", "문구"] 로 가져온다. iOS 에 없고 안드로이드에만 쓰는 문구는 {"ko": …} 로 7개 언어를 직접 적는다. 이름은 앱 전체에서 겹치면 덮어쓰이므로 모듈마다 접두사를 붙인다.
 번역이 빠졌거나 검토 전이면 아무 파일도 쓰지 않고 멈춘다. 번역은 iOS 에서 고치고 이 스크립트를 다시 돌린다.
 """
 
@@ -98,6 +98,12 @@ def main():
         for language, folder in FOLDERS.items():
             lines = []
             for name, source in config["strings"].items():
+                if isinstance(source, dict):
+                    if source.keys() != FOLDERS.keys():
+                        errors.append(f"{module} {name}: 7개 언어가 모두 있어야 합니다")
+                    else:
+                        lines.append(string(name, to_android(source[language])))
+                    continue
                 key = source if isinstance(source, str) else source[1]
                 try:
                     entry = (catalog if isinstance(source, str) else load(source[0]))[key]
