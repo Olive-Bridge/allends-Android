@@ -1,6 +1,8 @@
 package com.olivebridge.allends.core.domain
 
+import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.flow.Flow
 
@@ -34,6 +36,33 @@ data class ReminderSettings(val isEnabled: Boolean, val times: List<LocalTime>) 
         private fun normalized(times: List<LocalTime>) = times.distinct().sorted().take(MAX_TIMES)
     }
 }
+
+/**
+ * [now] 다음에 울릴 기도 알림의 시각. 오늘 기도했으면 내일부터 찾고, 울릴 것이 없으면 null 이다.
+ *
+ * 서머타임으로 없어진 시각은 그만큼 뒤로 밀린다.
+ */
+fun nextReminder(settings: ReminderSettings, prayedDates: Set<LocalDate>, now: ZonedDateTime): ZonedDateTime? {
+    if (!settings.isEnabled) return null
+    val today = now.toLocalDate()
+    return listOf(today, today.plusDays(1))
+        .filter { it !in prayedDates }
+        .flatMap { date -> settings.times.map { ZonedDateTime.of(date, it, now.zone) } }
+        .filter { it > now }
+        .minOrNull()
+}
+
+/**
+ * [scheduledOn] 에 울리기로 한 알림을 [today] 에 띄울지. 예약한 뒤에 기도했거나 껐으면 띄우지 않는다.
+ *
+ * 자정 직전의 알림은 다음 날 늦게 올 수 있어 두 날을 모두 본다.
+ */
+fun shouldRemind(
+    settings: ReminderSettings,
+    prayedDates: Set<LocalDate>,
+    scheduledOn: LocalDate,
+    today: LocalDate,
+): Boolean = settings.isEnabled && scheduledOn !in prayedDates && today !in prayedDates
 
 interface ReminderSettingsRepository {
     val settings: Flow<ReminderSettings>

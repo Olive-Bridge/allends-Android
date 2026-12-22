@@ -97,6 +97,8 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.kotlinx.coroutines.core)
 
+    testImplementation(testFixtures(project(":core:domain")))
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
 }

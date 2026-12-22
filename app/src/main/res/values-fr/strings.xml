@@ -5,4 +5,6 @@
     <string name="tab_world">Monde</string>
     <string name="tab_my_prayer">Mes prières</string>
     <string name="tab_settings">Réglages</string>
+    <string name="reminder_channel">Rappels de prière</string>
+    <string name="reminder_text">Priez pour le pays du jour</string>
 </resources>

@@ -5,7 +5,12 @@
       "tab_today": "오늘",
       "tab_world": "세계 현황",
       "tab_my_prayer": "나의 기도",
-      "tab_settings": "설정"
+      "tab_settings": "설정",
+      "reminder_channel": [
+        "Modules/Features/MyPrayer",
+        "기도 알림"
+      ],
+      "reminder_text": "오늘의 나라를 위해 기도해요"
     }
   },
   "core/designsystem": {
