@@ -1,5 +1,56 @@
 # AllEnds
 
-하루에 한 나라를 위해 기도하게 돕는 선교 기도 앱의 안드로이드 클라이언트.
+하루에 한 나라를 위해 기도하게 돕는 선교 기도 앱의 안드로이드 클라이언트. [iOS 앱](https://github.com/Olive-Bridge/allends-iOS)과
+같은 공개 API(`https://allends-api.olivebridge.net/v1/...`)를 쓴다. 기획서와 서버는 로컬 작업 폴더의 `../Product`, `../Server` 에 둔다.
+
+Android 8.0(API 26) 이상, Kotlin, Jetpack Compose. 만드는 순서와 iOS 와 다른 점은
+[계획 문서](docs/plans/2026-12-22-android-app.md)에 있다.
 
 코드는 [MIT 라이선스](LICENSE)다. 앱에 보여 주는 나라 수치는 Joshua Project 데이터이고, 이 저장소에는 들어 있지 않다.
+
+## 처음 실행
+
+1. Android Studio 를 설치하고 이 폴더를 연다. SDK 와 Gradle 은 필요한 버전을 알아서 받는다.
+2. 터미널에서 빌드하려면 Android Studio 에 들어 있는 Java 를 쓴다.
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+./gradlew :app:installDebug
+```
+
+개발 앱(`com.olivebridge.allends.dev`, 이름 뒤에 "Dev")과 정식 앱은 한 기기에 함께 설치된다.
+
+## 구조
+
+```
+app/                    조립, 탭과 화면 연결. 앱의 진입점
+core/
+  domain/               모델, Repository 인터페이스, 순수 규칙. 안드로이드를 모른다
+  data/                 Repository 구현 (domain, network, persistence, diagnostics 에 의존)
+  network/              공개 API 클라이언트
+  persistence/          기기 안 저장소
+  diagnostics/          오류 보고 인터페이스
+  navigation/           화면 이동 대상(Route)
+  designsystem/         테마, 공통 컴포넌트
+  countryprofile/       오늘의 나라와 국가 상세가 함께 쓰는 화면
+feature/                today, world, myprayer, settings
+build-logic/            모듈 공통 빌드 설정(allends.* 플러그인)
+gradle/libs.versions.toml   라이브러리·도구·SDK 버전
+```
+
+피처끼리는 의존하지 않고, 피처는 `data` 와 `network` 를 모른다. 구현을 꽂는 것은 `app` 이다.
+
+## 검사
+
+```bash
+./gradlew ktlintCheck lintDebug test :app:assembleRelease
+./gradlew ktlintFormat    # 코드 스타일 고치기
+```
+
+CI(`.github/workflows/ci.yml`)가 PR 과 `main` 푸시마다 같은 검사를 `lint`, `build-test`, `release-build` 세 잡으로 돌린다.
+컴파일러와 Android Lint 의 경고도 실패로 다룬다.
+
+## Git
+
+`main` 에 직접 커밋하지 않는다. `feat/…`, `fix/…`, `chore/…`, `docs/…` 브랜치에서 작업하고 PR 을 스쿼시 머지한다.
+커밋 메시지는 `feat: 세계 탭에 핀 고정을 넣는다` 처럼 쓰고 본문에 이유를 적는다.

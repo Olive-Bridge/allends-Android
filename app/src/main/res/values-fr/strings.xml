@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AllEnds</string>
+    <string name="tab_today">Aujourd’hui</string>
+    <string name="tab_world">Monde</string>
+    <string name="tab_my_prayer">Mes prières</string>
+    <string name="tab_settings">Réglages</string>
+</resources>

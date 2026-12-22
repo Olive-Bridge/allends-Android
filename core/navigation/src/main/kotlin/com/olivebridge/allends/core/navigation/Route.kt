@@ -1,0 +1,20 @@
+package com.olivebridge.allends.core.navigation
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+/** 이동할 수 있는 화면. 값에는 식별자만 담는다. 화면으로 바꾸는 것은 app 모듈이다. */
+@Serializable
+sealed interface Route : NavKey {
+    @Serializable
+    data object Today : Route
+
+    @Serializable
+    data object World : Route
+
+    @Serializable
+    data object MyPrayer : Route
+
+    @Serializable
+    data object Settings : Route
+}
