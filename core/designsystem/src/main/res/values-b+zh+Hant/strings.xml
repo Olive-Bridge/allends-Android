@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scripts/strings.py 가 만든다. 직접 고치지 않는다. -->
+<resources>
+    <string name="ds_cancel">取消</string>
+    <string name="ds_retry">再試一次</string>
+    <string name="ds_in_progress">進行中</string>
+    <string name="ds_loading">正在載入</string>
+    <string name="ds_error_title">發生問題</string>
+    <string name="ds_no_results_title">沒有結果</string>
+    <string name="ds_no_results_message">找不到與「%1$s」相關的結果。</string>
+    <string name="ds_offline_title">無法連線</string>
+    <string name="ds_offline_message">請檢查網路連線後再試一次。</string>
+    <string name="ds_clear_search">清除搜尋內容</string>
+    <string name="ds_kind_info">提示</string>
+    <string name="ds_kind_success">成功</string>
+    <string name="ds_kind_warning">注意</string>
+    <string name="ds_kind_error">錯誤</string>
+</resources>

@@ -5,6 +5,8 @@
 - 계획과 iOS 와 다르게 만드는 점: `docs/plans/2026-12-22-android-app.md`
 - 모듈 구조와 의존 방향: `README.md`. 버전은 `gradle/libs.versions.toml` 에만 적는다
 - 7개 언어(ko 원문, en, es, pt, zh-Hans, zh-Hant, fr). 기본 리소스(`values/`)는 영어다
+- `strings.xml` 은 생성물이다. `Scripts/strings.json` 을 고치고 `python3 Scripts/strings.py` 를 돌린다
+- 색·글자·간격은 `core/designsystem` 의 토큰만 쓴다
 
 ## 빌드·검사
 
