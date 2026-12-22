@@ -1,0 +1,83 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    namespace = "com.olivebridge.allends"
+    compileSdk {
+        version = release(catalogInt("compileSdk")) {
+            minorApiLevel = catalogInt("compileSdkMinor")
+        }
+    }
+
+    defaultConfig {
+        // 스토어에 올린 뒤에는 바꿀 수 없다. iOS 번들 ID 와 같다.
+        applicationId = "com.olivebridge.allends"
+        minSdk = catalogInt("minSdk")
+        targetSdk = catalogInt("targetSdk")
+        versionCode = 1
+        // 서버의 업데이트 정책과 비교하므로 항상 major.minor.patch 세 자리로 쓴다.
+        versionName = "1.0.0"
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".dev"
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    // 지원하는 언어 목록을 res/values-* 에서 만들어 시스템의 앱별 언어 설정(Android 13 이상)에 보여 준다.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = bytecodeVersion
+        targetCompatibility = bytecodeVersion
+    }
+
+    lint {
+        warningsAsErrors = true
+        checkDependencies = true
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
+    }
+}
+
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors = true
+    }
+}
+
+dependencies {
+    implementation(project(":core:domain"))
+    implementation(project(":core:data"))
+    implementation(project(":core:network"))
+    implementation(project(":core:persistence"))
+    implementation(project(":core:diagnostics"))
+    implementation(project(":core:navigation"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":feature:today"))
+    implementation(project(":feature:world"))
+    implementation(project(":feature:myprayer"))
+    implementation(project(":feature:settings"))
+
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.material3)
+    implementation(libs.compose.ui)
+
+    testImplementation(libs.junit)
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DesignSystem 의 background 와 같은 값. 첫 화면이 그려지기 전의 창 바탕이다. -->
+    <color name="window_background">#FBF6EF</color>
+    <!-- 앞 그림(ic_launcher_foreground)의 바탕과 같은 값이라 경계가 보이지 않는다. 다크에서도 바꾸지 않는다. -->
+    <color name="launcher_background">#FBF6EF</color>
+</resources>
