@@ -16,6 +16,7 @@ class PrayedCountriesTest {
                 PrayedCountry("MM", 1, day.minusDays(2)),
             ),
             countryCount = 197,
+            remaining = PrayedCountriesUiState.Remaining.Loading,
         )
         assertEquals(listOf("KR", "JP", "MM"), state.sorted(PrayedCountrySort.RECENT).map { it.iso2 })
         assertEquals(listOf("JP", "KR", "MM"), state.sorted(PrayedCountrySort.COUNT).map { it.iso2 })

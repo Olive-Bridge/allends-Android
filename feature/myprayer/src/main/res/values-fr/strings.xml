@@ -22,18 +22,27 @@
         <item quantity="many">%1$d jours</item>
         <item quantity="other">%1$d jours</item>
     </plurals>
-    <string name="prayer_count_title">Total des prières</string>
-    <plurals name="prayer_count">
-        <item quantity="one">%1$d fois</item>
-        <item quantity="many">%1$d fois</item>
-        <item quantity="other">%1$d fois</item>
+    <string name="prayer_month_title">Ce mois-ci</string>
+    <plurals name="prayer_month_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
     </plurals>
+    <string name="prayer_show_months">Par mois</string>
+    <string name="prayer_months_title">Prière par mois</string>
+    <string name="prayer_month_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d jours</string>
     <string name="prayer_countries">Pays pour lesquels j’ai prié</string>
     <string name="prayer_details">Détails</string>
     <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d pays</string>
     <string name="prayer_local_only">Votre historique de prière est enregistré uniquement sur cet appareil.</string>
+    <string name="prayer_by_country">Prière par pays</string>
+    <string name="prayer_tab_prayed" tools:ignore="PluralsCandidate">Déjà prié %1$d</string>
+    <string name="prayer_tab_remaining" tools:ignore="PluralsCandidate">Pas encore %1$d</string>
+    <string name="prayer_other_regions">Autres régions</string>
+    <string name="prayer_all_prayed">Vous avez prié pour tous les pays</string>
     <string name="prayer_no_countries">Aucun pays pour l’instant</string>
     <string name="prayer_no_countries_hint">Priez depuis Aujourd’hui ou l’onglet Monde, et les pays apparaîtront ici</string>
+    <string name="prayer_sort">Trier</string>
     <string name="prayer_sort_recent">Plus récents</string>
     <string name="prayer_sort_count">Plus de prières</string>
     <string name="prayer_last">Dernière prière : %1$s</string>

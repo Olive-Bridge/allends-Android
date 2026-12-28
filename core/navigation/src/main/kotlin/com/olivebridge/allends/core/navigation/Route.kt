@@ -18,9 +18,13 @@ sealed interface Route : NavKey {
     @Serializable
     data object Settings : Route
 
-    /** 기도한 나라(자세히). */
+    /** 나라별 기도(자세히). */
     @Serializable
     data object PrayedCountries : Route
+
+    /** 월별 기도(월별 보기). */
+    @Serializable
+    data object MonthlyPrayers : Route
 
     /** 앱 언어 고르기. */
     @Serializable

@@ -20,17 +20,26 @@
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
-    <string name="prayer_count_title">Total Prayers</string>
-    <plurals name="prayer_count">
-        <item quantity="one">%1$d time</item>
-        <item quantity="other">%1$d times</item>
+    <string name="prayer_month_title">This Month</string>
+    <plurals name="prayer_month_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
     </plurals>
+    <string name="prayer_show_months">Monthly</string>
+    <string name="prayer_months_title">Prayer by Month</string>
+    <string name="prayer_month_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d days</string>
     <string name="prayer_countries">Countries Prayed For</string>
     <string name="prayer_details">Details</string>
     <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d countries</string>
     <string name="prayer_local_only">Your prayer history is stored only on this device.</string>
+    <string name="prayer_by_country">Prayer by Country</string>
+    <string name="prayer_tab_prayed" tools:ignore="PluralsCandidate">Prayed %1$d</string>
+    <string name="prayer_tab_remaining" tools:ignore="PluralsCandidate">Not Yet %1$d</string>
+    <string name="prayer_other_regions">Other Regions</string>
+    <string name="prayer_all_prayed">You’ve prayed for every country</string>
     <string name="prayer_no_countries">No countries yet</string>
     <string name="prayer_no_countries_hint">Pray from Today or the World tab, and countries will appear here</string>
+    <string name="prayer_sort">Sort</string>
     <string name="prayer_sort_recent">Most Recent</string>
     <string name="prayer_sort_count">Most Prayed</string>
     <string name="prayer_last">Last prayed %1$s</string>

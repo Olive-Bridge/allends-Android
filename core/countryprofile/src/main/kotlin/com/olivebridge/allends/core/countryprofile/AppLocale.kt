@@ -13,6 +13,7 @@ import java.math.RoundingMode
 import java.text.DecimalFormatSymbols
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAccessor
 import java.util.Locale
@@ -37,6 +38,10 @@ fun monthAndDay(date: LocalDate, locale: Locale): String = format(date, "MMMd", 
 
 /** "12월 22일 화요일" */
 fun dateWithWeekday(date: LocalDate, locale: Locale): String = format(date, "MMMdEEEE", locale)
+
+/** "2026년 12월". 줄 첫머리에 쓰므로 달 이름이 소문자인 언어도 대문자로 시작한다("Décembre 2026"). */
+fun yearAndMonth(month: YearMonth, locale: Locale): String =
+    format(month, "yMMMM", locale).replaceFirstChar { it.titlecase(locale) }
 
 /** "오후 9:00". 기기가 24시간제면 "21:00". */
 fun formatTime(time: LocalTime, locale: Locale, is24Hour: Boolean): String =

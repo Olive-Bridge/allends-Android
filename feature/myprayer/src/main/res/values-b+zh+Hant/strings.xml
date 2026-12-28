@@ -18,16 +18,25 @@
     <plurals name="prayer_days">
         <item quantity="other">共 %1$d 天</item>
     </plurals>
-    <string name="prayer_count_title">禱告總次數</string>
-    <plurals name="prayer_count">
-        <item quantity="other">共 %1$d 次</item>
+    <string name="prayer_month_title">本月</string>
+    <plurals name="prayer_month_days">
+        <item quantity="other">%1$d 天</item>
     </plurals>
+    <string name="prayer_show_months">按月查看</string>
+    <string name="prayer_months_title">每月禱告</string>
+    <string name="prayer_month_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d 天</string>
     <string name="prayer_countries">已禱告的國家</string>
     <string name="prayer_details">詳情</string>
     <string name="prayer_fraction" tools:ignore="PluralsCandidate">%1$d / %2$d 個國家</string>
     <string name="prayer_local_only">禱告紀錄僅儲存在此裝置上。</string>
+    <string name="prayer_by_country">各國禱告</string>
+    <string name="prayer_tab_prayed" tools:ignore="PluralsCandidate">已禱告 %1$d</string>
+    <string name="prayer_tab_remaining" tools:ignore="PluralsCandidate">尚未禱告 %1$d</string>
+    <string name="prayer_other_regions">其他地區</string>
+    <string name="prayer_all_prayed">你已為所有國家禱告</string>
     <string name="prayer_no_countries">還沒有禱告過的國家</string>
     <string name="prayer_no_countries_hint">在「今天」或「世界」分頁禱告後，國家會顯示在這裡</string>
+    <string name="prayer_sort">排序</string>
     <string name="prayer_sort_recent">最近</string>
     <string name="prayer_sort_count">次數最多</string>
     <string name="prayer_last">上次禱告 %1$s</string>
