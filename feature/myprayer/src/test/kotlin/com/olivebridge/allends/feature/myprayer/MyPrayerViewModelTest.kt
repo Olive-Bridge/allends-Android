@@ -63,10 +63,10 @@ class MyPrayerViewModelTest {
 
     @Test
     fun `다른 화면에서 남긴 기도가 바로 요약에 들어간다`() = test {
-        assertEquals(0, state.summary.totalCount)
+        assertEquals(0, state.summary.monthDays)
         records.add(PrayerRecord("KR", today))
         runCurrent()
-        assertEquals(1, state.summary.streakDays)
+        assertEquals(1, state.summary.monthDays)
         assertEquals(1, state.summary.prayedCountryCount)
     }
 

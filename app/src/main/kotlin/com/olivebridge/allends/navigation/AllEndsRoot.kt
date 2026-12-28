@@ -36,6 +36,8 @@ import com.olivebridge.allends.BuildConfig
 import com.olivebridge.allends.core.designsystem.AppToastState
 import com.olivebridge.allends.core.designsystem.LimitedFontScale
 import com.olivebridge.allends.core.navigation.Route
+import com.olivebridge.allends.feature.myprayer.MonthlyPrayersScreen
+import com.olivebridge.allends.feature.myprayer.MonthlyPrayersViewModel
 import com.olivebridge.allends.feature.myprayer.MyPrayerScreen
 import com.olivebridge.allends.feature.myprayer.MyPrayerViewModel
 import com.olivebridge.allends.feature.myprayer.PrayedCountriesScreen
@@ -134,6 +136,13 @@ private fun rememberTabEntries(
                     }
                 },
                 onShowCountries = { backStack.add(Route.PrayedCountries) },
+                onShowMonths = { backStack.add(Route.MonthlyPrayers) },
+            )
+        }
+        entry<Route.MonthlyPrayers> {
+            MonthlyPrayersScreen(
+                viewModel { with(container) { MonthlyPrayersViewModel(prayerRecords, dates) } },
+                onBack = { backStack.removeLastOrNull() },
             )
         }
         entry<Route.PrayedCountries> {
