@@ -3,6 +3,8 @@
 <resources>
     <string name="world_pin">Fijar</string>
     <string name="world_unpin">Dejar de fijar</string>
+    <string name="world_not_found_title">País no encontrado</string>
+    <string name="world_not_found_message">Es posible que la dirección haya cambiado o sea incorrecta.</string>
     <string name="world_title">Panorama mundial</string>
     <plurals name="world_country_count">
         <item quantity="one">Orando por %1$d país</item>

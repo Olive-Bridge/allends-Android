@@ -18,6 +18,7 @@
     <string name="cp_pray_reul">我已為%1$s禱告</string>
     <string name="cp_prayed">已禱告</string>
     <string name="cp_pray_failed">無法儲存禱告</string>
+    <string name="cp_share">分享這個國家</string>
     <string name="cp_source">來源：%1$s</string>
     <string name="cp_source_date">來源：%1$s · 撰寫於 %2$s</string>
     <string name="cp_date">撰寫於 %1$s</string>

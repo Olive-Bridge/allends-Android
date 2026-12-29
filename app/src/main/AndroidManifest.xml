@@ -54,6 +54,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- 공유한 나라 주소. 점은 아무 글자 하나라서 두 글자 코드만 받고, 앱에 없는 주소는 브라우저에 남긴다. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="allends.olivebridge.net" />
+                <data android:pathPattern="/world/countries/.." />
+                <data android:pathPattern="/world/countries/../" />
+            </intent-filter>
         </activity>
 
         <receiver

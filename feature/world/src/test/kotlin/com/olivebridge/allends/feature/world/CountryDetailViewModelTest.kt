@@ -7,6 +7,7 @@ import com.olivebridge.allends.core.domain.DateProvider
 import com.olivebridge.allends.core.domain.FakeCountryRepository
 import com.olivebridge.allends.core.domain.FakePinnedCountryRepository
 import com.olivebridge.allends.core.domain.FakePrayerRecordRepository
+import com.olivebridge.allends.core.domain.FetchError
 import com.olivebridge.allends.core.domain.PrayerRecord
 import com.olivebridge.allends.core.domain.countryDetail
 import com.olivebridge.allends.feature.world.CountryDetailUiState.Content
@@ -77,6 +78,16 @@ class CountryDetailViewModelTest {
     fun `서버가 실패하면 저장본을 두고 저장본도 없으면 실패다`() = test {
         load()
         assertEquals(Content.Failed, state.content)
+        countries.saved["KR" to KOREAN] = countryDetail("KR", body = "저장본")
+        load()
+        assertEquals("저장본", body)
+    }
+
+    @Test
+    fun `없는 나라는 연결 실패와 구분하고 저장본이 있으면 그대로 둔다`() = test {
+        countries.detailError = FetchError.NOT_FOUND
+        load()
+        assertEquals(Content.NotFound, state.content)
         countries.saved["KR" to KOREAN] = countryDetail("KR", body = "저장본")
         load()
         assertEquals("저장본", body)

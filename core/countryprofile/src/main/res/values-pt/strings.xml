@@ -18,6 +18,7 @@
     <string name="cp_pray_reul">Orei por %1$s</string>
     <string name="cp_prayed">Já orei</string>
     <string name="cp_pray_failed">Não foi possível salvar sua oração</string>
+    <string name="cp_share">Compartilhar este país</string>
     <string name="cp_source">Fonte: %1$s</string>
     <string name="cp_source_date">Fonte: %1$s · Escrito em %2$s</string>
     <string name="cp_date">Escrito em %1$s</string>

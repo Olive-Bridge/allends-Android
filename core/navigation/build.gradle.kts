@@ -4,6 +4,7 @@ plugins {
 }
 
 dependencies {
+    api(project(":core:domain"))
     api(libs.androidx.navigation3.runtime)
     implementation(libs.kotlinx.serialization.core)
 }

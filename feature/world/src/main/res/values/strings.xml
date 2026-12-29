@@ -3,6 +3,8 @@
 <resources>
     <string name="world_pin">Pin</string>
     <string name="world_unpin">Unpin</string>
+    <string name="world_not_found_title">Country not found</string>
+    <string name="world_not_found_message">The address may have changed or is incorrect.</string>
     <string name="world_title">World Overview</string>
     <plurals name="world_country_count">
         <item quantity="one">Praying for %1$d country</item>

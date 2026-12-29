@@ -58,7 +58,7 @@ import com.olivebridge.allends.feature.world.WorldViewModel
 /**
  * 탭 막대와 지금 고른 탭의 화면. Route 를 실제 화면으로 바꾸는 곳은 여기뿐이다.
  *
- * @param linkedCountry 알림을 눌러 열 나라. 열고 나면 [onLinkOpened] 를 부른다.
+ * @param linkedCountry 알림이나 공유 링크를 눌러 열 나라. 열고 나면 [onLinkOpened] 를 부른다.
  */
 @Composable
 fun AllEndsRoot(container: AppContainer, linkedCountry: String?, onLinkOpened: () -> Unit) {

@@ -71,7 +71,7 @@ import kotlinx.coroutines.launch
 /**
  * 나라 하나의 화면. 오늘 탭과 국가 상세가 함께 쓴다. 사진이 상태 표시줄 뒤까지 올라간다.
  *
- * @param todayDate 있으면 사진 위에 "오늘의 나라 · 12월 22일"을 보인다(오늘 탭 전용).
+ * @param todayDate 있으면 사진 위에 "오늘의 나라 · 12월 22일"과 공유 버튼을 보인다(오늘 탭 전용).
  * @param onPray 기도했다고 남긴다. 저장하지 못했으면 false 를 돌려준다.
  */
 @Composable
@@ -93,7 +93,7 @@ fun CountryProfile(
 
     Box(modifier.fillMaxSize().background(colors.background)) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
-            Hero(detail.photo?.url, todayDate, heroHeight)
+            Hero(detail.iso2, detail.photo?.url, todayDate, heroHeight)
             Column(Modifier.readableWidth().padding(horizontal = Spacing.screenHorizontal)) {
                 Row(
                     Modifier.padding(top = Spacing.xl),
@@ -158,7 +158,7 @@ private fun StatusBarBackground(visible: Boolean, heroHeight: Dp, scrolled: () -
 }
 
 @Composable
-private fun Hero(url: String?, todayDate: LocalDate?, height: Dp) {
+private fun Hero(iso2: String, url: String?, todayDate: LocalDate?, height: Dp) {
     val colors = AllEndsTheme.colors
     Box(Modifier.fillMaxWidth().height(height).background(colors.surfaceMuted)) {
         // 사진을 받는 동안과 받지 못했을 때 보이고, 받으면 사진이 덮는다.
@@ -183,16 +183,25 @@ private fun Hero(url: String?, todayDate: LocalDate?, height: Dp) {
                 ),
         )
         if (todayDate != null) {
-            Text(
-                stringResource(R.string.cp_today_badge, monthAndDay(todayDate, currentAppLanguage.locale)),
+            Row(
                 Modifier
+                    .fillMaxWidth()
                     .statusBarsPadding()
-                    .padding(start = Spacing.screenHorizontal, top = Spacing.sm)
-                    .background(colors.surface.copy(alpha = OVERLAY_ALPHA), CircleShape)
-                    .padding(horizontal = Spacing.md, vertical = Spacing.sm),
-                color = colors.textPrimary,
-                style = AppTypography.caption,
-            )
+                    .padding(start = Spacing.screenHorizontal, end = Spacing.sm),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.cp_today_badge, monthAndDay(todayDate, currentAppLanguage.locale)),
+                    Modifier
+                        .weight(1f, fill = false)
+                        .background(colors.surface.copy(alpha = OVERLAY_ALPHA), CircleShape)
+                        .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                    color = colors.textPrimary,
+                    style = AppTypography.caption,
+                )
+                ShareCountryButton(iso2)
+            }
         }
     }
 }
@@ -251,5 +260,3 @@ private fun MapLayer(urls: Map<ImageScale, String>, color: Color) {
         colorFilter = ColorFilter.tint(color),
     )
 }
-
-private const val OVERLAY_ALPHA = 0.9f

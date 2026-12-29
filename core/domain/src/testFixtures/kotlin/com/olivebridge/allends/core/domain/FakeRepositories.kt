@@ -39,6 +39,7 @@ class FakeCountryRepository : CountryRepository {
     val server = mutableMapOf<Pair<String, AppLanguage>, CountryDetail>()
     val saved = mutableMapOf<Pair<String, AppLanguage>, CountryDetail>()
     val requests = mutableListOf<Pair<String, AppLanguage>>()
+    var detailError = FetchError.UNAVAILABLE
     var beforeReply: suspend () -> Unit = {}
 
     var serverList: List<CountrySummary>? = null
@@ -58,7 +59,7 @@ class FakeCountryRepository : CountryRepository {
     override suspend fun refreshDetail(iso2: String, language: AppLanguage): Outcome<CountryDetail, FetchError> {
         requests += iso2 to language
         beforeReply()
-        return server[iso2 to language]?.let { Outcome.Success(it) } ?: Outcome.Failure(FetchError.UNAVAILABLE)
+        return server[iso2 to language]?.let { Outcome.Success(it) } ?: Outcome.Failure(detailError)
     }
 }
 

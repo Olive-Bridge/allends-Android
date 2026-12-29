@@ -18,6 +18,7 @@
     <string name="cp_pray_reul">I prayed for %1$s</string>
     <string name="cp_prayed">Prayed</string>
     <string name="cp_pray_failed">Couldn’t save your prayer</string>
+    <string name="cp_share">Share this country</string>
     <string name="cp_source">Source: %1$s</string>
     <string name="cp_source_date">Source: %1$s · Written %2$s</string>
     <string name="cp_date">Written %1$s</string>

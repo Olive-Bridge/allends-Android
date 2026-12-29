@@ -6,10 +6,11 @@ import com.olivebridge.allends.core.domain.AppLanguage
 import com.olivebridge.allends.core.domain.CountryDetail
 import com.olivebridge.allends.core.domain.CountryRepository
 import com.olivebridge.allends.core.domain.DateProvider
+import com.olivebridge.allends.core.domain.FetchError
+import com.olivebridge.allends.core.domain.Outcome
 import com.olivebridge.allends.core.domain.PinnedCountryRepository
 import com.olivebridge.allends.core.domain.PrayerRecord
 import com.olivebridge.allends.core.domain.PrayerRecordRepository
-import com.olivebridge.allends.core.domain.valueOrNull
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -31,6 +32,9 @@ data class CountryDetailUiState(
         data class Loaded(val detail: CountryDetail) : Content
 
         data object Failed : Content
+
+        /** 서버에 없는 나라. 잘못된 링크로 들어올 수 있고, 다시 시도해도 같다. */
+        data object NotFound : Content
     }
 }
 
@@ -60,11 +64,15 @@ class CountryDetailViewModel(
         this.language = language
         loading = viewModelScope.launch {
             if (!isLoaded) countries.cachedDetail(iso2, language)?.let(::show)
-            val detail = countries.refreshDetail(iso2, language).valueOrNull()
-            if (detail != null) {
-                show(detail)
-            } else if (!isLoaded) {
-                content.value = CountryDetailUiState.Content.Failed
+            when (val result = countries.refreshDetail(iso2, language)) {
+                is Outcome.Success -> show(result.value)
+
+                is Outcome.Failure -> if (!isLoaded) {
+                    content.value = when (result.error) {
+                        FetchError.NOT_FOUND -> CountryDetailUiState.Content.NotFound
+                        else -> CountryDetailUiState.Content.Failed
+                    }
+                }
             }
         }
     }
