@@ -52,9 +52,10 @@ fun CountryDetailScreen(viewModel: CountryDetailViewModel, onBack: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             PhotoButton(DesignR.drawable.ds_ic_back, stringResource(DesignR.string.ds_back), onBack)
-            Row {
-                (state.content as? CountryDetailUiState.Content.Loaded)?.let { ShareCountryButton(it.detail.iso2) }
-                if (state.content != CountryDetailUiState.Content.NotFound) {
+            // 나라를 읽어 온 뒤에만 보인다. 없는 나라를 공유하거나 고정하지 않게 한다.
+            (state.content as? CountryDetailUiState.Content.Loaded)?.let { content ->
+                Row {
+                    ShareCountryButton(content.detail.iso2)
                     PhotoButton(
                         if (state.isPinned) R.drawable.world_ic_pin_filled else R.drawable.world_ic_pin,
                         stringResource(if (state.isPinned) R.string.world_unpin else R.string.world_pin),
