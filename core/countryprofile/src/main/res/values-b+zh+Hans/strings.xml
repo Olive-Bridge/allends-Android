@@ -18,6 +18,7 @@
     <string name="cp_pray_reul">我已为%1$s祷告</string>
     <string name="cp_prayed">已祷告</string>
     <string name="cp_pray_failed">未能保存祷告</string>
+    <string name="cp_share">分享这个国家</string>
     <string name="cp_source">来源：%1$s</string>
     <string name="cp_source_date">来源：%1$s · 撰写于 %2$s</string>
     <string name="cp_date">撰写于 %1$s</string>

@@ -30,6 +30,7 @@ import com.olivebridge.allends.gate.AppGateViewModel
 import com.olivebridge.allends.navigation.AllEndsRoot
 import com.olivebridge.allends.push.PushLinkViewModel
 import com.olivebridge.allends.push.emergencyCountry
+import com.olivebridge.allends.push.sharedCountry
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -84,7 +85,7 @@ class MainActivity : ComponentActivity() {
         }
         // 화면이 다시 만들어질 때는 묻는 창이 아직 떠 있을 수 있어 처음 열 때만 묻는다.
         if (savedInstanceState == null) lifecycleScope.launch { askForNotifications() }
-        // 최근 앱 목록에서 다시 열면 예전에 누른 알림의 인텐트가 그대로 온다.
+        // 최근 앱 목록에서 다시 열면 예전에 누른 알림이나 링크의 인텐트가 그대로 온다.
         val isFromRecents = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
         if (savedInstanceState == null && !isFromRecents) openLink(intent)
     }
@@ -95,7 +96,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openLink(intent: Intent) {
-        intent.emergencyCountry()?.let(linkViewModel::open)
+        (intent.emergencyCountry() ?: intent.sharedCountry())?.let(linkViewModel::open)
     }
 
     /** 기도 알림은 처음부터 켜져 있어, 아직 묻지 않았으면 앱을 처음 열 때 한 번 묻는다. */

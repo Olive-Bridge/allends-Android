@@ -63,6 +63,18 @@ adb shell am start -n com.olivebridge.allends.dev/com.olivebridge.allends.core.d
 - 개발 앱도 실제 토픽을 구독한다. **토픽으로 시험 메시지를 보내지 않는다.** 출시된 iOS 앱에도 간다.
 - 오류 기록은 정식 앱만 보낸다. 나라 코드와 기도 기록은 넣지 않는다.
 
+## 나라 공유와 앱 링크
+
+나라 화면의 공유 버튼은 `https://allends.olivebridge.net/world/countries/{ISO2}?lang={앱 언어}` 를 보낸다. 웹페이지는 서버 저장소의 `share/` 에 있다.
+주소를 만들고 읽는 규칙은 `core/navigation` 의 `CountryLink.kt` 한 곳에 있고, `AndroidManifest.xml` 의 앱 링크와 iOS 앱도 같은 형식을 쓴다.
+
+링크를 눌렀을 때 바로 앱이 열리려면 그 도메인에 `/.well-known/assetlinks.json` 이 있어야 한다. 여기에는 업로드 키가 아니라
+Play Console 의 **앱 서명 키** SHA-256 지문을 넣는다. 그 전에는 브라우저로 열리는 것이 정상이고, 앱이 여는지는 주소를 직접 넘겨 본다.
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d "https://allends.olivebridge.net/world/countries/MM?lang=ko" com.olivebridge.allends.dev
+```
+
 ## 검사
 
 ```bash

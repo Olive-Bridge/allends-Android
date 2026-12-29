@@ -18,6 +18,7 @@
     <string name="cp_pray_reul">%1$s를 위해 기도했어요</string>
     <string name="cp_prayed">기도했어요</string>
     <string name="cp_pray_failed">기도를 저장하지 못했어요</string>
+    <string name="cp_share">이 나라 공유하기</string>
     <string name="cp_source">출처: %1$s</string>
     <string name="cp_source_date">출처: %1$s · 작성일 %2$s</string>
     <string name="cp_date">작성일 %1$s</string>

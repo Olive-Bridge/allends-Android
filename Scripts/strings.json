@@ -85,6 +85,15 @@
         "Modules/Features/Today",
         "기도를 저장하지 못했어요"
       ],
+      "cp_share": {
+        "ko": "이 나라 공유하기",
+        "en": "Share this country",
+        "es": "Compartir este país",
+        "pt": "Compartilhar este país",
+        "zh-Hans": "分享这个国家",
+        "zh-Hant": "分享這個國家",
+        "fr": "Partager ce pays"
+      },
       "cp_source": "출처: %@",
       "cp_source_date": "출처: %@ · 작성일 %@",
       "cp_date": "작성일 %@",
