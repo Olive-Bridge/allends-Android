@@ -27,6 +27,9 @@ class CountryLinkTest {
             "https://allends.olivebridge.net/world/countries/mm",
             "https://allends.olivebridge.net/world/countries/MM/",
             "https://allends.olivebridge.net/world/countries/mm/?lang=zh-Hans&utm_source=x#top",
+            "https://allends.olivebridge.net/world/countries/MM?lang=ko&src=a|b",
+            "https://allends.olivebridge.net/world/countries/MM?src={a b}^100%",
+            "https://allends.olivebridge.net/world/countries/MM#a|b?c",
             "HTTPS://AllEnds.OliveBridge.net/world/countries/MM",
         ).forEach { assertEquals(it, "MM", linkedCountryOrNull(it)) }
     }
@@ -41,6 +44,8 @@ class CountryLinkTest {
             "allends://world/countries/MM",
             "https://example.com/world/countries/MM",
             "https://allends.olivebridge.net.example.com/world/countries/MM",
+            "https://example.com?https://allends.olivebridge.net/world/countries/MM",
+            "https://example.com#@allends.olivebridge.net/world/countries/MM",
             "https://allends.olivebridge.net@example.com/world/countries/MM",
             "https://allends.olivebridge.net",
             "https://allends.olivebridge.net/countries/MM",

@@ -157,6 +157,24 @@
     "strings": {
       "world_pin": "고정",
       "world_unpin": "고정 해제",
+      "world_not_found_title": {
+        "ko": "나라를 찾을 수 없어요",
+        "en": "Country not found",
+        "es": "País no encontrado",
+        "pt": "País não encontrado",
+        "zh-Hans": "找不到这个国家",
+        "zh-Hant": "找不到這個國家",
+        "fr": "Pays introuvable"
+      },
+      "world_not_found_message": {
+        "ko": "주소가 바뀌었거나 잘못되었어요.",
+        "en": "The address may have changed or is incorrect.",
+        "es": "Es posible que la dirección haya cambiado o sea incorrecta.",
+        "pt": "O endereço pode ter mudado ou está incorreto.",
+        "zh-Hans": "网址可能已更改或有误。",
+        "zh-Hant": "網址可能已變更或有誤。",
+        "fr": "L’adresse a peut-être changé ou est incorrecte."
+      },
       "world_title": "세계 현황",
       "world_country_count": "%lld개 나라를 위한 기도",
       "world_count": "%lld개국",

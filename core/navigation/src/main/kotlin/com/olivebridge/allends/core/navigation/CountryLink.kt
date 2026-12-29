@@ -15,7 +15,8 @@ fun countryLink(iso2: String, language: AppLanguage): String =
 /** [countryLink] 형식의 주소가 가리키는 나라의 ISO2. 외부 입력이라 형식이 다르면 `null`. 앱은 앱 언어로 보이므로 `lang` 은 쓰지 않는다. */
 fun linkedCountryOrNull(link: String): String? {
     val uri = try {
-        URI(link)
+        // 메신저나 추적 도구가 뒤에 붙인 글자(`|`, 공백)를 URI 가 거절해 나라까지 놓치지 않게 앞부분만 읽는다.
+        URI(link.substringBefore('?').substringBefore('#'))
     } catch (_: URISyntaxException) {
         return null
     }

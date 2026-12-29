@@ -20,6 +20,7 @@ import com.olivebridge.allends.core.countryprofile.ShareCountryButton
 import com.olivebridge.allends.core.countryprofile.currentAppLanguage
 import com.olivebridge.allends.core.designsystem.AppLoadingView
 import com.olivebridge.allends.core.designsystem.AppOfflineView
+import com.olivebridge.allends.core.designsystem.AppStatusView
 import com.olivebridge.allends.core.designsystem.R as DesignR
 import com.olivebridge.allends.core.designsystem.Spacing
 
@@ -37,6 +38,12 @@ fun CountryDetailScreen(viewModel: CountryDetailViewModel, onBack: () -> Unit) {
 
             CountryDetailUiState.Content.Failed -> AppOfflineView(onRetry = { viewModel.load(language) })
 
+            CountryDetailUiState.Content.NotFound -> AppStatusView(
+                DesignR.drawable.ds_ic_search,
+                stringResource(R.string.world_not_found_title),
+                message = stringResource(R.string.world_not_found_message),
+            )
+
             is CountryDetailUiState.Content.Loaded ->
                 CountryProfile(content.detail, todayDate = null, state.isPrayed, viewModel::pray)
         }
@@ -47,11 +54,13 @@ fun CountryDetailScreen(viewModel: CountryDetailViewModel, onBack: () -> Unit) {
             PhotoButton(DesignR.drawable.ds_ic_back, stringResource(DesignR.string.ds_back), onBack)
             Row {
                 (state.content as? CountryDetailUiState.Content.Loaded)?.let { ShareCountryButton(it.detail.iso2) }
-                PhotoButton(
-                    if (state.isPinned) R.drawable.world_ic_pin_filled else R.drawable.world_ic_pin,
-                    stringResource(if (state.isPinned) R.string.world_unpin else R.string.world_pin),
-                    viewModel::togglePin,
-                )
+                if (state.content != CountryDetailUiState.Content.NotFound) {
+                    PhotoButton(
+                        if (state.isPinned) R.drawable.world_ic_pin_filled else R.drawable.world_ic_pin,
+                        stringResource(if (state.isPinned) R.string.world_unpin else R.string.world_pin),
+                        viewModel::togglePin,
+                    )
+                }
             }
         }
     }
