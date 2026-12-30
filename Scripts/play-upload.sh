@@ -11,7 +11,7 @@ set -euo pipefail
 bundle="$1"
 version_code="$2"
 package="com.olivebridge.allends"
-track="qa" # API 에서 부르는 내부 테스트의 이름
+track="internal" # 내부 테스트. 구글 문서에는 qa 로 적혀 있지만 API 가 "Track not found: qa" 로 거부했다.
 api="https://androidpublisher.googleapis.com"
 app="androidpublisher/v3/applications/$package"
 
@@ -66,6 +66,10 @@ release() {
         -H "Content-Type: application/octet-stream" --data-binary "@$bundle" || return 1
     [[ "$(jq -r .versionCode "$work/response.json")" == "$version_code" ]] ||
         fail "올린 번들의 버전 코드가 $version_code 이 아닙니다."
+    # 트랙 이름이 틀렸을 때 바로 알 수 있도록 이 앱의 트랙 이름을 로그에 남긴다.
+    if call GET "$api/$app/edits/$edit/tracks"; then
+        echo "이 앱의 트랙: $(jq -r '[.tracks[]?.track] | join(", ")' "$work/response.json")"
+    fi
     call PUT "$api/$app/edits/$edit/tracks/$track" "${json[@]}" \
         -d "$(jq -nc --arg code "$version_code" --arg status "$status" '{releases: [{versionCodes: [$code], status: $status}]}')" || return 1
     call POST "$api/$app/edits/$edit:commit" -H "Content-Length: 0" || return 1
