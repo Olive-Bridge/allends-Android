@@ -88,7 +88,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://allends.olivebridge
 ALLENDS_LIVE=1 ./gradlew :core:data:testDebugUnitTest --tests '*LiveServerTest' --rerun
 ```
 
-CI(`.github/workflows/ci.yml`)가 PR 과 `main` 푸시마다 같은 검사를 `lint`, `build-test`, `release-build` 세 잡으로 돌린다.
+CI(`.github/workflows/ci.yml`)가 PR 과 `main`·`develop` 푸시마다 같은 검사를 `lint`, `build-test`, `release-build` 세 잡으로 돌린다.
 컴파일러와 Android Lint 의 경고도 실패로 다룬다.
 
 ## 스토어에 올리기
@@ -110,7 +110,7 @@ storePassword=<비밀번호>
 keyAlias=upload
 ```
 
-올릴 때마다 `app/build.gradle.kts` 의 `versionCode` 를 1 올리고(필요하면 `versionName` 도) 번들을 만든다.
+평소에는 배포 워크플로가 번들을 만들어 올린다(아래 "배포"). 처음 한 번은 손으로 만들어 Play Console 에 올린다.
 결과는 `app/build/outputs/bundle/release/app-release.aab` 다.
 
 ```bash
@@ -120,7 +120,56 @@ keyAlias=upload
 스토어 문구와 양식의 답은 `../Product/PlayStoreMetadata.md`, 그림은 `../Product/PlayStoreScreenshots/Store` 에 있다.
 화면이 바뀌면 에뮬레이터를 켜고 `Scripts/play-store/capture.sh`, `compose.py` 를 차례로 돌려 다시 만든다.
 
-## Git
+## 배포
 
-`main` 에 직접 커밋하지 않는다. `feat/…`, `fix/…`, `chore/…`, `docs/…` 브랜치에서 작업하고 PR 을 스쿼시 머지한다.
-커밋 메시지는 `feat: 세계 탭에 핀 고정을 넣는다` 처럼 쓰고 본문에 이유를 적는다.
+`main` 에 머지하면 `.github/workflows/deploy.yml` 이 업로드 키로 서명한 번들을 만들어 **Google Play 내부 테스트에 올린다**.
+심사 제출과 스토어 공개는 Play Console 에서 직접 한다.
+
+**출시 순서**
+
+1. `develop` 에서 `app/build.gradle.kts` 의 `versionName` 을 올린다(PR → `develop`).
+2. `develop` → `main` PR 을 올린다. 이미 출시한 버전(`v` 태그가 있는 버전)이면 `release-version` 검사가 실패한다.
+3. "Create a merge commit" 으로 머지하면 번들이 내부 테스트에 올라간다. 기기에서 확인한다.
+4. Play Console 에서 그 버전을 프로덕션으로 올려(Promote) 심사에 낸다.
+5. 스토어에 공개되면 그 번들의 커밋에 `v1.1.0` 처럼 태그를 단다. 태그를 달아야 2번 검사가 그 버전을 막는다.
+
+- 버전 코드는 `실행 번호 × 10 + 재시도 번호`(예: `121`)로 자동으로 붙는다. `build.gradle.kts` 의 기본값 1 은 바꾸지 않는다.
+- 심사에서 거절돼 고칠 때는 `versionName` 을 그대로 두고 다시 `main` 에 머지한다. 버전 코드만 커진다.
+- 스토어에 처음 공개하기 전에는 구글이 초안만 받을 수 있다. 그때는 초안으로 올리고 경고를 남기니 Play Console 에서 출시를 누른다.
+
+**설정** (저장소 Settings). 저장소 변수 `DEPLOY_ENABLED` 가 `true` 일 때만 돈다. 시크릿은 `main` 에서만 쓸 수 있는
+환경 `play-store` 에 둔다. PR 에서는 읽을 수 없다.
+
+| 시크릿 | 내용 |
+|---|---|
+| `UPLOAD_KEYSTORE` | 업로드 키 파일(.jks)의 base64 |
+| `UPLOAD_KEYSTORE_PASSWORD` | 그 파일의 비밀번호 |
+| `GOOGLE_SERVICES_JSON` | `app/google-services.json` 의 base64 |
+| `PLAY_SERVICE_ACCOUNT_JSON` | Play Console 에 초대한 서비스 계정의 JSON 키 내용 그대로 |
+
+## 브랜치 규칙
+
+iOS 저장소와 같다. `main` 은 스토어에 출시한 코드, `develop` 은 다음 버전에 들어갈 코드다.
+둘 다 직접 커밋하지 않고 PR 로만 바꾼다(예외는 아래 "develop 자동 맞추기" 하나).
+
+| 일 | 브랜치 | PR 대상 |
+|---|---|---|
+| 평소 작업 | `develop` 에서 `feat/…`, `fix/…`, `chore/…`, `docs/…` | `develop` |
+| 출시 | `develop` | `main`. 스토어에 공개되면 출시한 커밋에 `v1.0.1` 처럼 태그를 단다 |
+| 급한 수정 | `main` 에서 `hotfix/…` | `main`. `develop` 에 자동으로 들어가지 않았으면 `main` 을 `develop` 으로도 PR 을 올려 합친다 |
+
+- `main` 과 `develop` 사이의 PR 은 "Create a merge commit" 으로 머지한다. "Squash" 로 합치면 두 브랜치의 기록이 어긋나 다음 PR 부터 충돌한다.
+- GitHub 가 규칙을 강제한다. `main` 은 PR 과 CI 통과 없이는 바뀌지 않는다. `develop` 은 CI 를 통과한 커밋만 받고,
+  "PR 필수"는 자동 맞추기를 위해 꺼 둔다(그래도 작업은 PR 로 합친다). `main` 으로 가는 PR 은
+  `develop` 이나 `hotfix/…` 에서 온 것만 `main-source` 검사(`branch-rules.yml`)를 통과한다.
+- 기본 브랜치는 `develop` 이다. 새 PR 과 Dependabot 의 PR 이 `develop` 으로 간다.
+- 커밋 메시지는 `feat: 세계 탭에 핀 고정을 넣는다` 처럼 쓰고 본문에 이유를 적는다.
+
+### develop 자동 맞추기
+
+PR 을 `main` 에 머지하면 `main` 에만 머지 커밋이 생긴다. 그래서 `main` 의 CI 에서 `lint`·`build-test` 가 통과하면
+`sync-develop` 잡이 `develop` 을 `main` 과 같은 커밋으로 옮긴다.
+
+- 강제로 덮어쓰지 않는다. `develop` 에 `main` 에 없는 커밋이 있으면 건너뛴다.
+  출시 PR 을 머지한 뒤 이 잡이 끝날 때까지는 `develop` 에 다른 PR 을 머지하지 않는다.
+- 끝나면 로컬 `develop` 에서 `git pull` 을 한다.

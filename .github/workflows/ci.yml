@@ -3,13 +3,13 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# 같은 PR 에 새 커밋이 오면 이전 실행을 취소한다. main 은 커밋마다 결과를 남긴다.
+# 같은 PR 에 새 커밋이 오면 이전 실행을 취소한다. main·develop 은 커밋마다 결과를 남긴다.
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -43,3 +43,28 @@ jobs:
     env:
       TASKS: :app:assembleRelease :app:bundleRelease
     steps: *steps
+
+  # main 에 머지한 뒤 develop 을 같은 커밋으로 옮긴다. README "develop 자동 맞추기" 참고.
+  sync-develop:
+    needs: [lint, build-test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: develop 을 main 위치로 옮기기
+        run: |
+          if ! git merge-base --is-ancestor origin/develop HEAD; then
+            echo "::notice::develop 에 main 에 없는 커밋이 있어 그대로 둡니다. hotfix 였다면 main → develop PR 을 올리세요."
+            exit 0
+          fi
+          git push origin HEAD:refs/heads/develop || {
+            echo "::error::develop 을 옮기지 못했습니다. develop 보호 규칙의 'Require a pull request before merging' 이 꺼져 있는지 확인하세요."
+            exit 1
+          }
