@@ -5,6 +5,7 @@
 capture.sh 가 찍은 화면에 App Store 스크린샷의 문구와 배경을 입힌다. 구글은 긴 변이 짧은 변의 두 배를 넘는
 스크린샷을 받지 않아 App Store 그림을 그대로 쓸 수 없다. 소개 장(00)은 App Store 그림을 9:16 으로 자른다.
 글자는 Chrome 으로 그린다. 결과는 ../Product/PlayStoreScreenshots/Store/<언어>/ 에 둔다.
+태블릿 스크린샷은 이름이 tablet_ 으로 시작하고 7인치와 10인치 칸에 함께 쓴다. 소개 장은 휴대전화 것을 같이 쓴다.
 """
 
 import html
@@ -52,6 +53,8 @@ h1 { font-size: 68px; line-height: 1.25; font-weight: 700 }
 .phone { position: absolute; left: 130px; width: 820px; padding: 18px; background: #23252d; border-radius: 86px;
          box-shadow: 0 24px 60px rgba(40, 45, 80, .28) }
 .phone img { display: block; width: 100%; border-radius: 68px }
+.tablet { left: 90px; width: 900px; padding: 20px; border-radius: 52px }
+.tablet img { border-radius: 34px }
 .feature { display: flex; align-items: center; gap: 56px; height: 500px; padding: 0 84px }
 .feature img { width: 230px; border-radius: 52px; box-shadow: 0 14px 36px rgba(40, 45, 80, .22) }
 .feature h1 { font-size: 46px }
@@ -63,12 +66,13 @@ def page(language, body):
     return f'<!doctype html><html lang="{language}"><meta charset="utf-8"><style>{STYLE}</style><body>{body}</body></html>'
 
 
-def screenshot_page(language, text, image, hanging):
+def screenshot_page(language, text, image, hanging, tablet=False):
+    device, bottom, top = ("phone tablet", 240, 500) if tablet else ("phone", 200, 530)
     if hanging:
         # 화면의 아래쪽(기도제목과 버튼)이 보이게 위를 자른다.
-        return page(language, f'<div class="phone" style="bottom:200px"><img src="{image.as_uri()}"></div>')
+        return page(language, f'<div class="{device}" style="bottom:{bottom}px"><img src="{image.as_uri()}"></div>')
     caption = f'<div class="caption"><h1>{html.escape(text["title"])}</h1><p>{html.escape(text["sub"])}</p></div>'
-    return page(language, f'{caption}<div class="phone" style="top:530px"><img src="{image.as_uri()}"></div>')
+    return page(language, f'{caption}<div class="{device}" style="top:{top}px"><img src="{image.as_uri()}"></div>')
 
 
 def feature_page(language, name, tagline):
@@ -112,8 +116,10 @@ def main():
             crop = intro.convert("RGB").crop((0, top, intro.width, top + height))
             crop.resize((1080, 1920), Image.LANCZOS).save(folder / "00_intro.png", optimize=True)
         for index, screen in enumerate(SCREENS):
-            markup = screenshot_page(language, slides[index]["text"][studio], RAW / store / f"{screen}.png", index == 1)
-            jobs.append((markup, (1080, 1920), folder / f"{screen}.png"))
+            for name in (screen, f"tablet_{screen}"):
+                text, raw = slides[index]["text"][studio], RAW / store / f"{name}.png"
+                markup = screenshot_page(language, text, raw, index == 1, tablet=name != screen)
+                jobs.append((markup, (1080, 1920), folder / f"{name}.png"))
         feature = feature_page(language, app_name(resources), slides[0]["text"][studio]["title"])
         jobs.append((feature, (1024, 500), folder / "feature_graphic.png"))
     with ThreadPoolExecutor(4) as pool:

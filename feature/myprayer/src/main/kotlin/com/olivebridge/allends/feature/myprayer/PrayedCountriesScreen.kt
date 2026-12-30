@@ -43,7 +43,6 @@ import com.olivebridge.allends.core.designsystem.AppTopBar
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
-import com.olivebridge.allends.core.designsystem.readableWidth
 import com.olivebridge.allends.core.domain.PrayedCountry
 import com.olivebridge.allends.core.domain.countryFlag
 import com.olivebridge.allends.feature.myprayer.PrayedCountriesUiState.Remaining
@@ -69,7 +68,7 @@ fun PrayedCountriesScreen(viewModel: PrayedCountriesViewModel, onBack: () -> Uni
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         AppTopBar(stringResource(R.string.prayer_by_country), onBack)
         val loaded = state ?: return@Column
-        val rowWidth = Modifier.readableWidth().padding(horizontal = Spacing.screenHorizontal)
+        val rowWidth = Modifier.fillMaxWidth().padding(horizontal = Spacing.screenHorizontal)
         LazyColumn(Modifier.fillMaxSize()) {
             item("share") {
                 PrayedShare(

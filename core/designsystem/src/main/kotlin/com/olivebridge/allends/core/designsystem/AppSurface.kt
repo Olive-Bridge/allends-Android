@@ -7,11 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
@@ -44,12 +41,6 @@ fun AppCard(
         content = content,
     )
 }
-
-/** 넓은 화면에서 내용을 가운데에 두고 폭을 제한한다. */
-fun Modifier.readableWidth(maxWidth: Dp = ContentWidth.reading): Modifier = fillMaxWidth()
-    .wrapContentWidth(Alignment.CenterHorizontally)
-    .widthIn(max = maxWidth)
-    .fillMaxWidth()
 
 internal fun Modifier.cardShadow(shape: Shape): Modifier = shadow(shape, blur = 8.dp, y = 2.dp, alpha = 0.06f)
 
