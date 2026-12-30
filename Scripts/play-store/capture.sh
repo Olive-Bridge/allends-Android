@@ -7,7 +7,7 @@
 # App Store 스크린샷과 같은 데이터로 찍는다: 2026-12-02 9:41, 오늘의 나라는 대한민국, 예시 기도 기록(sample_records.py).
 # 서버는 지난 날짜의 나라를 주지 않아 오늘의 나라를 저장본에 직접 넣는다. 나라 내용과 수치는 서버에서 받은 그대로다.
 # 개발 앱의 데이터를 지우고 시작하고, 끝나면 다시 지우고 시계를 되돌린다.
-# 결과는 ../Product/PlayStoreScreenshots/Raw/<언어>/ 에 두고, 태블릿 파일은 이름 앞에 tablet_ 을 붙인다. 이어서 compose.py 를 돌린다.
+# 결과는 ../Product/PlayStoreScreenshots/Raw/<Phone|Tablet>/<언어>/ 에 둔다. 이어서 compose.py 를 돌린다.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -35,8 +35,8 @@ cleanup() {
 
 # 아래 탭의 자리(세계 현황, 나의 기도, 설정)와 넘겨 볼 때의 세로 구간
 case "$(on_device wm size)" in
-    *1080x2424*) prefix="" tab_y=2230 world_x=405 prayer_x=675 settings_x=950 swipe="540 2000 540 300" ;;
-    *1600x2560*) prefix="tablet_" tab_y=2400 world_x=598 prayer_x=1002 settings_x=1406 swipe="800 2100 800 300" ;;
+    *1080x2424*) device=Phone tab_y=2230 world_x=405 prayer_x=675 settings_x=950 swipe="540 2000 540 300" ;;
+    *1600x2560*) device=Tablet tab_y=2400 world_x=598 prayer_x=1002 settings_x=1406 swipe="800 2100 800 300" ;;
     *) echo "1080x2424 휴대전화나 1600x2560 태블릿 에뮬레이터가 필요하다" >&2; exit 1 ;;
 esac
 trap cleanup EXIT
@@ -66,9 +66,9 @@ on_device am force-stop "$app"
     python3 Scripts/play-store/sample_records.py "$day" | save prayer-records.json
 
 for pair in "${languages[@]}"; do
-    folder="$out/${pair#*:}"
+    folder="$out/$device/${pair#*:}"
     mkdir -p "$folder"
-    shot() { "$adb" exec-out screencap -p >"$folder/$prefix$1.png"; }
+    shot() { "$adb" exec-out screencap -p >"$folder/$1.png"; }
     # 알림 시각은 기기 설정을 따른다. 언어마다 App Store 스크린샷과 같은 표기로 맞춘다.
     case "${pair%%:*}" in ko|en|zh-Hant) hours=12 ;; *) hours=24 ;; esac
     on_device settings put system time_12_24 "$hours"
