@@ -56,7 +56,6 @@ import com.olivebridge.allends.core.designsystem.AppTopBar
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
-import com.olivebridge.allends.core.designsystem.readableWidth
 import com.olivebridge.allends.core.domain.ReportCategory
 import com.olivebridge.allends.core.domain.ReportDraft
 import com.olivebridge.allends.core.domain.ReportError
@@ -129,7 +128,6 @@ private fun Form(viewModel: ReportViewModel) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .readableWidth()
             .padding(horizontal = Spacing.screenHorizontal, vertical = Spacing.sm),
         verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {

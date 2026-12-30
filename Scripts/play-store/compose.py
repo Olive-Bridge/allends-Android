@@ -4,7 +4,9 @@
 
 capture.sh 가 찍은 화면에 App Store 스크린샷의 문구와 배경을 입힌다. 구글은 긴 변이 짧은 변의 두 배를 넘는
 스크린샷을 받지 않아 App Store 그림을 그대로 쓸 수 없다. 소개 장(00)은 App Store 그림을 9:16 으로 자른다.
-글자는 Chrome 으로 그린다. 결과는 ../Product/PlayStoreScreenshots/Store/<언어>/ 에 둔다.
+글자는 Chrome 으로 그린다. 결과는 ../Product/PlayStoreScreenshots/Store/ 에 App Store 그림처럼 나눠 둔다:
+Phone/<언어>/phone_<언어>_00.png, Tablet/<언어>/tablet_<언어>_00.png, FeatureGraphic/feature_<언어>.png, icon.png.
+태블릿 그림은 7인치와 10인치 칸에 함께 쓴다.
 """
 
 import html
@@ -52,6 +54,8 @@ h1 { font-size: 68px; line-height: 1.25; font-weight: 700 }
 .phone { position: absolute; left: 130px; width: 820px; padding: 18px; background: #23252d; border-radius: 86px;
          box-shadow: 0 24px 60px rgba(40, 45, 80, .28) }
 .phone img { display: block; width: 100%; border-radius: 68px }
+.tablet { left: 90px; width: 900px; padding: 20px; border-radius: 52px }
+.tablet img { border-radius: 34px }
 .feature { display: flex; align-items: center; gap: 56px; height: 500px; padding: 0 84px }
 .feature img { width: 230px; border-radius: 52px; box-shadow: 0 14px 36px rgba(40, 45, 80, .22) }
 .feature h1 { font-size: 46px }
@@ -63,12 +67,13 @@ def page(language, body):
     return f'<!doctype html><html lang="{language}"><meta charset="utf-8"><style>{STYLE}</style><body>{body}</body></html>'
 
 
-def screenshot_page(language, text, image, hanging):
+def screenshot_page(language, text, image, hanging, tablet=False):
+    device, bottom, top = ("phone tablet", 240, 500) if tablet else ("phone", 200, 530)
     if hanging:
         # 화면의 아래쪽(기도제목과 버튼)이 보이게 위를 자른다.
-        return page(language, f'<div class="phone" style="bottom:200px"><img src="{image.as_uri()}"></div>')
+        return page(language, f'<div class="{device}" style="bottom:{bottom}px"><img src="{image.as_uri()}"></div>')
     caption = f'<div class="caption"><h1>{html.escape(text["title"])}</h1><p>{html.escape(text["sub"])}</p></div>'
-    return page(language, f'{caption}<div class="phone" style="top:530px"><img src="{image.as_uri()}"></div>')
+    return page(language, f'{caption}<div class="{device}" style="top:{top}px"><img src="{image.as_uri()}"></div>')
 
 
 def feature_page(language, name, tagline):
@@ -104,23 +109,28 @@ def main():
     slides = json.loads((APP_STORE / "ProjectJson/screenshot-project.json").read_text())["slides"]
     jobs = []
     for store, (app_store, studio, resources, language) in LANGUAGES.items():
-        folder = OUT / store
-        folder.mkdir(parents=True, exist_ok=True)
+        shots = {device: OUT / device / store for device in ("Phone", "Tablet")}
+        for folder in (*shots.values(), OUT / "FeatureGraphic"):
+            folder.mkdir(parents=True, exist_ok=True)
         with Image.open(APP_STORE / f"Store/iPhone/{app_store}/iphone63_{app_store}_00.png") as intro:
             height = intro.width * 16 // 9
             top = (intro.height - height) // 2
             crop = intro.convert("RGB").crop((0, top, intro.width, top + height))
-            crop.resize((1080, 1920), Image.LANCZOS).save(folder / "00_intro.png", optimize=True)
-        for index, screen in enumerate(SCREENS):
-            markup = screenshot_page(language, slides[index]["text"][studio], RAW / store / f"{screen}.png", index == 1)
-            jobs.append((markup, (1080, 1920), folder / f"{screen}.png"))
+            crop = crop.resize((1080, 1920), Image.LANCZOS)
+        for device, folder in shots.items():
+            name = f"{device.lower()}_{store}"
+            crop.save(folder / f"{name}_00.png", optimize=True)
+            for index, screen in enumerate(SCREENS):
+                text, raw = slides[index]["text"][studio], RAW / device / store / f"{screen}.png"
+                markup = screenshot_page(language, text, raw, index == 1, tablet=device == "Tablet")
+                jobs.append((markup, (1080, 1920), folder / f"{name}_{index + 1:02}.png"))
         feature = feature_page(language, app_name(resources), slides[0]["text"][studio]["title"])
-        jobs.append((feature, (1024, 500), folder / "feature_graphic.png"))
+        jobs.append((feature, (1024, 500), OUT / "FeatureGraphic" / f"feature_{store}.png"))
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(render, jobs))
     with Image.open(ICON) as icon:
         icon.convert("RGBA").resize((512, 512), Image.LANCZOS).save(OUT / "icon.png", optimize=True)
-    print(f"{len(jobs) + len(LANGUAGES) + 1}개 파일을 썼습니다.")
+    print(f"{len(jobs) + 2 * len(LANGUAGES) + 1}개 파일을 썼습니다.")
 
 
 if __name__ == "__main__":

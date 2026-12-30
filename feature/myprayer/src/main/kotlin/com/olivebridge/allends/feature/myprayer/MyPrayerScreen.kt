@@ -26,7 +26,6 @@ import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppScreenHeader
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.Spacing
-import com.olivebridge.allends.core.designsystem.readableWidth
 
 /** 연속 기록, 기도한 날과 이번 달, 기도한 나라, 기도 알림. */
 @Composable
@@ -39,7 +38,6 @@ fun MyPrayerScreen(viewModel: MyPrayerViewModel, onShowCountries: () -> Unit, on
             .fillMaxSize()
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
-            .readableWidth()
             .padding(horizontal = Spacing.screenHorizontal, vertical = Spacing.sm),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {

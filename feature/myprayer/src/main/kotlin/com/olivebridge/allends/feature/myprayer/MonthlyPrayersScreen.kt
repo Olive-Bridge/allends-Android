@@ -27,7 +27,6 @@ import com.olivebridge.allends.core.designsystem.AllEndsTheme
 import com.olivebridge.allends.core.designsystem.AppTopBar
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.Spacing
-import com.olivebridge.allends.core.designsystem.readableWidth
 import com.olivebridge.allends.core.domain.MonthlyPrayer
 
 /** 달마다 기도한 날 수("10 / 31일")와 비율("32%"). 최근 달이 먼저다. */
@@ -38,7 +37,7 @@ fun MonthlyPrayersScreen(viewModel: MonthlyPrayersViewModel, onBack: () -> Unit)
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         AppTopBar(stringResource(R.string.prayer_months_title), onBack)
-        val rowWidth = Modifier.readableWidth().padding(horizontal = Spacing.screenHorizontal)
+        val rowWidth = Modifier.fillMaxWidth().padding(horizontal = Spacing.screenHorizontal)
         LazyColumn(Modifier.fillMaxSize()) {
             itemsIndexed(months, key = { _, it -> it.month.toString() }) { index, month ->
                 MonthRow(

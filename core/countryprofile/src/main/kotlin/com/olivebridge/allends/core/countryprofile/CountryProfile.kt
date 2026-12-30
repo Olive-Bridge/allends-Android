@@ -60,7 +60,6 @@ import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.IconSize
 import com.olivebridge.allends.core.designsystem.Radius
 import com.olivebridge.allends.core.designsystem.Spacing
-import com.olivebridge.allends.core.designsystem.readableWidth
 import com.olivebridge.allends.core.domain.CountryDetail
 import com.olivebridge.allends.core.domain.CountryMap
 import com.olivebridge.allends.core.domain.ImageScale
@@ -94,7 +93,7 @@ fun CountryProfile(
     Box(modifier.fillMaxSize().background(colors.background)) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
             Hero(detail.iso2, detail.photo?.url, todayDate, heroHeight)
-            Column(Modifier.readableWidth().padding(horizontal = Spacing.screenHorizontal)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.screenHorizontal)) {
                 Row(
                     Modifier.padding(top = Spacing.xl),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.md),
