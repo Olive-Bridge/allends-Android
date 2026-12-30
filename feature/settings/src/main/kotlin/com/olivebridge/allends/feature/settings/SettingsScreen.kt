@@ -34,7 +34,6 @@ import com.olivebridge.allends.core.designsystem.AppToastState
 import com.olivebridge.allends.core.designsystem.AppTypography
 import com.olivebridge.allends.core.designsystem.Spacing
 import com.olivebridge.allends.core.designsystem.openOrIgnore
-import com.olivebridge.allends.core.designsystem.readableWidth
 import com.olivebridge.allends.core.domain.AppLanguage
 import com.olivebridge.allends.core.domain.AppearanceMode
 import com.olivebridge.allends.core.domain.DisplayPreferences
@@ -61,7 +60,6 @@ fun SettingsScreen(
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .readableWidth()
                 .padding(horizontal = Spacing.screenHorizontal, vertical = Spacing.sm),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {

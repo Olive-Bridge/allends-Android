@@ -1,0 +1,97 @@
+# main 에 머지되면(= 출시) 업로드 키로 서명한 번들을 만들어 Google Play 내부 테스트에 올린다. README "배포" 참고.
+# 심사 제출과 스토어 공개는 Play Console 에서 사람이 한다.
+#
+# 저장소 변수 DEPLOY_ENABLED 가 "true" 일 때만 돈다(시크릿을 모두 넣은 뒤 켠다).
+# 시크릿은 main 에서만 쓸 수 있는 play-store 환경에 둔다. 공개 저장소이므로 저장소 시크릿으로 옮기지 않는다.
+# 시크릿은 쓰는 스텝에만 넘긴다.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 두 번들을 동시에 올리지 않는다. 진행 중인 업로드는 끊지 않는다.
+concurrency:
+  group: deploy-play
+  cancel-in-progress: false
+
+jobs:
+  internal-testing:
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: play-store
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # 버전 코드는 새 실행마다 앞자리가, 다시 실행(Re-run)마다 끝자리가 커져 같은 번호를 두 번 올리지 않는다.
+      - name: 버전 확인
+        id: version
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          [ "$RUN_ATTEMPT" -le 9 ] || { echo "::error::다시 실행은 9번까지입니다. Actions 탭에서 새로 실행하세요."; exit 1; }
+          name="$(Scripts/release-version.sh)"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$((RUN_NUMBER * 10 + RUN_ATTEMPT))" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+
+      - name: 서명 준비
+        env:
+          UPLOAD_KEYSTORE: ${{ secrets.UPLOAD_KEYSTORE }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          for name in UPLOAD_KEYSTORE UPLOAD_KEYSTORE_PASSWORD GOOGLE_SERVICES_JSON; do
+            [ -n "${!name}" ] || { echo "::error::play-store 환경에 시크릿 $name 이 없습니다."; exit 1; }
+          done
+          umask 077
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$UPLOAD_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/signing/upload.jks"
+          printf '%s' "$GOOGLE_SERVICES_JSON" | base64 --decode > app/google-services.json
+          # .properties 는 역슬래시를 특수 문자로 읽으므로 두 번 쓴다.
+          {
+            printf 'storeFile=%s\n' "$RUNNER_TEMP/signing/upload.jks"
+            printf 'storePassword=%s\n' "${UPLOAD_KEYSTORE_PASSWORD//\\/\\\\}"
+            printf 'keyAlias=upload\n'
+          } > keystore.properties
+
+      # 설정 캐시에는 서명 비밀번호가 남을 수 있어 끈다.
+      - name: 번들 만들기
+        env:
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+        run: ./gradlew :app:bundleRelease -PversionCode="$VERSION_CODE" --no-configuration-cache
+
+      - name: 내부 테스트에 올리기
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+        run: Scripts/play-upload.sh app/build/outputs/bundle/release/app-release.aab "$VERSION_CODE"
+
+      - name: 요약
+        env:
+          VERSION: ${{ steps.version.outputs.name }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+        run: |
+          {
+            echo "### Google Play 내부 테스트 업로드: $VERSION ($VERSION_CODE)"
+            echo
+            echo "스토어에 공개되면 이 커밋에 태그를 단다: \`git tag -a v$VERSION $GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 서명 자료 지우기
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/signing" keystore.properties app/google-services.json

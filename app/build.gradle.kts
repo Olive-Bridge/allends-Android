@@ -24,8 +24,8 @@ android {
         applicationId = "com.olivebridge.allends"
         minSdk = catalogInt("minSdk")
         targetSdk = catalogInt("targetSdk")
-        // 스토어에 올릴 때마다 1 씩 올린다. 한 번 올린 번호는 다시 쓸 수 없다.
-        versionCode = 1
+        // 스토어는 올릴 때마다 더 큰 번호를 요구한다. 배포 워크플로가 -PversionCode 로 넘기므로 여기서 올리지 않는다.
+        versionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: 1
         // 서버의 업데이트 정책과 비교하므로 항상 major.minor.patch 세 자리로 쓴다.
         versionName = "1.0.0"
     }

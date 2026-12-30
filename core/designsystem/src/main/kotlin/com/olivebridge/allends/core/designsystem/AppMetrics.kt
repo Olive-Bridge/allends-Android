@@ -42,9 +42,6 @@ object IconSize {
 }
 
 object ContentWidth {
-    /** 본문의 최대 폭. 한 줄이 너무 길면 다음 줄 첫 글자를 찾기 어렵다. */
-    val reading = 680.dp
-
     /** 입력과 안내의 최대 폭. */
     val form = 480.dp
 }

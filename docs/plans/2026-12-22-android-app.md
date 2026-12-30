@@ -92,7 +92,7 @@ Navigation 3 1.2.2(여기까지 함께 빌드되는 것을 확인), OkHttp 5.5.1
 
 iOS와 같다.
 
-- `main`에 직접 커밋하지 않는다. 작업 브랜치 `feat/…`, `fix/…`, `chore/…`, `docs/…`를 만들고 PR을 스쿼시 머지한다.
+- `main`·`develop`에 직접 커밋하지 않는다. `develop`에서 작업 브랜치 `feat/…`, `fix/…`, `chore/…`, `docs/…`를 만들고 `develop`으로 PR을 올린다(2026-12-30부터 iOS와 같은 규칙. README "브랜치 규칙").
 - 커밋 메시지와 PR은 한국어로, `feat: 세계 탭에 핀 고정을 넣는다`처럼 쓴다. 본문에는 이유를 쓴다.
 - 비밀값(`google-services.json`, 서명 키)은 올리지 않는다. 공개 저장소다.
 
